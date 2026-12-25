@@ -11,6 +11,7 @@
   "member_count": 16,
   "total_elo": 93543,
   "total_elo_delta": 188,
+  "total_gain_today": 188,
   "total_item_points": 20171,
   "gainers": [
     {
@@ -505,6 +506,7 @@
           "SunEyeS": 1746
         },
         "guild_delta": 0,
+        "interval_gain": 0,
         "total_gain": 0,
         "gainers_count": 0,
         "sleepers_count": 16
@@ -568,6 +570,7 @@
           "SunEyeS": 1746
         },
         "guild_delta": 0,
+        "interval_gain": 0,
         "total_gain": 0,
         "gainers_count": 0,
         "sleepers_count": 16
@@ -631,6 +634,7 @@
           "SunEyeS": 1746
         },
         "guild_delta": 0,
+        "interval_gain": 0,
         "total_gain": 0,
         "gainers_count": 0,
         "sleepers_count": 16
@@ -694,6 +698,7 @@
           "SunEyeS": 1746
         },
         "guild_delta": 0,
+        "interval_gain": 0,
         "total_gain": 0,
         "gainers_count": 0,
         "sleepers_count": 16
@@ -757,6 +762,7 @@
           "SunEyeS": 1746
         },
         "guild_delta": 188,
+        "interval_gain": 188,
         "total_gain": 188,
         "gainers_count": 9,
         "sleepers_count": 7
@@ -1084,5 +1090,30 @@
         "gainers_count": 9
       }
     ]
-  }
+  },
+  "daily_archive": [
+    {
+      "date": "2026-12-26",
+      "total_gain": 188,
+      "net_delta": 0,
+      "gainers_count": 9,
+      "losers_count": 0,
+      "sleepers_count": 7,
+      "member_count": 16,
+      "snapshots_count": 5,
+      "first_at": "2026-12-26T00:35:27+02:00",
+      "last_at": "2026-12-26T00:59:51+02:00",
+      "top_gainer": {
+        "character": "JungleRules",
+        "status": "up",
+        "delta": 108,
+        "prev_elo": 5650,
+        "elo": 5758,
+        "level": 107,
+        "item_points": 1270,
+        "grant_name": "NoRiskNoFun"
+      },
+      "has_baseline": false
+    }
+  ]
 }

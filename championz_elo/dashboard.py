@@ -119,7 +119,6 @@ def render_dashboard(
                   </div>
                 </div>
               </td>
-              <td class="num elo-now">{_e(r.get('elo') or 0)}</td>
               <td class="gain-cell">
                 <div class="gain-value">+{_e(r.get('delta') or 0)}</div>
                 <div class="gain-bar"><span style="width:{pct}%"></span></div>
@@ -129,7 +128,7 @@ def render_dashboard(
         )
     if not rows_html:
         rows_html.append(
-            "<tr><td colspan='5' class='empty-state'>لسه محدش كسب Elo النهارده — الكل نايم 😴</td></tr>"
+            "<tr><td colspan='4' class='empty-state'>لسه محدش زاد Elo النهارده — الكل نايم 😴</td></tr>"
         )
 
     # ---- Sleepers ----
@@ -155,8 +154,8 @@ def render_dashboard(
                 <div class="sleeper-last">آخر زيادة: {_e(last)}</div>
               </div>
               <div class="sleeper-elo">
-                <span>{_e(r.get('elo') or 0)}</span>
-                <small>ELO</small>
+                <span class="delta-flat">0</span>
+                <small>زيادة</small>
               </div>
             </div>"""
         )
@@ -165,36 +164,24 @@ def render_dashboard(
             "<div class='empty-state'>مفيش حد نايم النهارده — الجيلد كله شغال 🔥</div>"
         )
 
-    # ---- Losers ----
-    losers_section = ""
-    if losers:
-        loser_rows = "\n".join(
-            f"""
-            <tr>
-              <td><div class="player-cell"><div class="avatar avatar-dim">{_e(_initials(r['character']))}</div>
-                <div class="player-meta"><div class="player-name">{_e(r['character'])}</div>
-                <div class="player-sub">Lv. {_e(r.get('level') or '—')}</div></div></div></td>
-              <td class="num elo-now">{_e(r.get('elo') or 0)}</td>
-              <td class="num delta-down big-delta">{_signed(r.get('delta'))}</td>
-              <td class="muted">{_e(r.get('grant_name') or '—')}</td>
-            </tr>"""
-            for r in losers
+    # ---- Daily archive (total gain per day) ----
+    archive = report.get("daily_archive") or []
+    archive_rows = []
+    for day in archive:
+        top = day.get("top_gainer")
+        top_text = f"{top['character']} (+{_e(top.get('delta') or 0)})" if top else "—"
+        baseline_note = "" if day.get("has_baseline") else " <span class='muted'>(أول يوم)</span>"
+        archive_rows.append(
+            f"<tr><td>{_e(day.get('date'))}{baseline_note}</td>"
+            f"<td class='num delta-up big-delta'>+{_e(day.get('total_gain') or 0)}</td>"
+            f"<td class='num'>{_e(day.get('gainers_count') or 0)}</td>"
+            f"<td class='num'>{_e(day.get('sleepers_count') or 0)}</td>"
+            f"<td>{top_text}</td>"
+            f"<td class='num muted'>{_e(day.get('snapshots_count') or 0)}</td></tr>"
         )
-        losers_section = f"""
-        <section class="panel panel-danger">
-          <div class="panel-head">
-            <div>
-              <h2><span class="dot dot-red"></span> ناس نزلت Elo النهارده</h2>
-              <p class="panel-sub">أعضاء الـ Elo بتاعهم قلّ عن بداية اليوم</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>التغير</th><th>Grant</th></tr></thead>
-              <tbody>{loser_rows}</tbody>
-            </table>
-          </div>
-        </section>"""
+    archive_body = "\n".join(archive_rows) or (
+        "<tr><td colspan='6' class='empty-state'>مفيش أيام مسجلة لسه</td></tr>"
+    )
 
     # ---- Hourly matrix ----
     timeline = report.get("timeline") or {}
@@ -205,10 +192,10 @@ def render_dashboard(
     if labels:
         strip = "".join(
             f"""
-            <div class="interval-chip {'chip-up' if (t.get('guild_delta') or 0) > 0 else ''}">
+            <div class="interval-chip {'chip-up' if (t.get('total_gain') or 0) > 0 else ''}">
               <span class="chip-time">{_e(t.get('label'))}</span>
-              <span class="chip-delta">{_signed(t.get('guild_delta'))}</span>
-              <span class="chip-sub">+{_e(t.get('total_gain') or 0)} خام • {_e(t.get('gainers_count') or 0)} لاعب</span>
+              <span class="chip-delta">+{_e(t.get('total_gain') or 0)}</span>
+              <span class="chip-sub">{_e(t.get('gainers_count') or 0)} لاعب زاد</span>
             </div>"""
             for t in t_totals
         )
@@ -232,7 +219,7 @@ def render_dashboard(
             f"<tr><td colspan='{len(labels) + 1}' class='empty-state'>لا توجد قراءات كافية</td></tr>"
         )
         total_cells = "".join(
-            f"<td class='num heat {_delta_class(t.get('guild_delta'))}'>{_signed(t.get('guild_delta'))}</td>"
+            f"<td class='num heat {_delta_class(t.get('total_gain'))}'>{_signed(t.get('total_gain'))}</td>"
             for t in t_totals
         )
         awake_cells = "".join(f"<td class='num'>{_e(t.get('gainers_count'))}</td>" for t in t_totals)
@@ -240,8 +227,8 @@ def render_dashboard(
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-gold"></span> حركة الـ Elo بالساعة</h2>
-              <p class="panel-sub">كل عمود = قراءة جديدة، والأرقام = الفرق عن القراءة السابقة</p>
+              <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
+              <p class="panel-sub">كل عمود = قراءة جديدة (كل 10 دقايق)، والأرقام = قد إيه كل لاعب زاد عن القراءة اللي قبلها</p>
             </div>
             <div class="legend">
               <span><i class="lg lg-up"></i> زيادة</span>
@@ -255,7 +242,7 @@ def render_dashboard(
               <thead><tr><th class="sticky">اللاعب</th>{matrix_head}</tr></thead>
               <tbody>
                 {matrix_body}
-                <tr class="totals-row"><td class="sticky">إجمالي الجيلد</td>{total_cells}</tr>
+                <tr class="totals-row"><td class="sticky">إجمالي الزيادة</td>{total_cells}</tr>
                 <tr class="totals-row"><td class="sticky">عدد اللي زادوا</td>{awake_cells}</tr>
               </tbody>
             </table>
@@ -266,8 +253,8 @@ def render_dashboard(
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-gold"></span> حركة الـ Elo بالساعة</h2>
-              <p class="panel-sub">محتاج قراءتين على الأقل عشان يظهر جدول الساعات</p>
+              <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
+              <p class="panel-sub">محتاج قراءتين على الأقل عشان يظهر الجدول</p>
             </div>
           </div>
           <div class="empty-state">سيب المراقبة شغالة كل ساعة والجدول هيتملي تلقائيًا.</div>
@@ -280,14 +267,15 @@ def render_dashboard(
         top_text = "—"
         if top:
             top_text = f"{top['character']} ({_signed(top['delta'])})"
+        gain = h.get("gain")
+        gain_text = f"+{int(gain)}" if gain else "0"
         history_rows.append(
             f"<tr><td>{_time_short(h['at_local'])}</td>"
-            f"<td class='num'>{_e(h['total_elo'])}</td>"
-            f"<td class='num {_delta_class(h.get('delta'))}'>{_signed(h.get('delta'))}</td>"
+            f"<td class='num {_delta_class(gain)}'>{gain_text}</td>"
             f"<td>{_e(top_text)}</td><td class='num'>{_e(h['member_count'])}</td></tr>"
         )
     history_html = "\n".join(history_rows) or (
-        "<tr><td colspan='5' class='empty-state'>لا توجد قراءات لسه</td></tr>"
+        "<tr><td colspan='4' class='empty-state'>لا توجد قراءات لسه</td></tr>"
     )
 
     # ---- Main body ----
@@ -296,20 +284,19 @@ def render_dashboard(
         <section class="panel empty-panel">
           <div class="empty-icon">⏳</div>
           <h2>لسه مفيش قراءات النهارده ({_e(date_str)})</h2>
-          <p>اضغط زر <b>فحص Elo الآن</b> فوق أو استنى المراقبة التلقائية كل ساعة.</p>
+          <p>اضغط زر <b>فحص Elo الآن</b> فوق أو استنى المراقبة التلقائية كل 10 دقايق.</p>
           <p class="muted">آخر قراءة موجودة: {_e(_time_short(report.get('last_local')))}</p>
         </section>"""
-        cards_html = ""
     else:
         body_main = f"""
         <section class="cards">
           <div class="card card-gold">
-            <div class="card-top"><span>إجمالي Elo الجيلد</span><span class="card-icon">👑</span></div>
-            <div class="card-value" id="statTotalElo">{_e(report.get('total_elo'))}</div>
-            <div class="card-sub {_delta_class(report.get('total_elo_delta'))}">النهارده {_signed(report.get('total_elo_delta'))}</div>
+            <div class="card-top"><span>إجمالي الزيادة النهارده</span><span class="card-icon">👑</span></div>
+            <div class="card-value" id="statTotalGain">+{_e(report.get('total_gain_today') or 0)}</div>
+            <div class="card-sub muted">مجموع زيادات اللاعبين من آخر ريسيت</div>
           </div>
           <div class="card card-green">
-            <div class="card-top"><span>عملوا Elo النهارده</span><span class="card-icon">🔥</span></div>
+            <div class="card-top"><span>زادوا Elo النهارده</span><span class="card-icon">🔥</span></div>
             <div class="card-value green" id="statAwake">{len(gainers)}</div>
             <div class="card-sub muted">من <span id="statMembers">{_e(report.get('member_count'))}</span> عضو</div>
           </div>
@@ -336,7 +323,7 @@ def render_dashboard(
           <div class="cards cards-mini" id="liveCards"></div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>تغير النهارده</th><th>Grant</th></tr></thead>
+              <thead><tr><th>اللاعب</th><th>الزيادة عن آخر ريسيت</th><th>Grant</th></tr></thead>
               <tbody id="liveTableBody"></tbody>
             </table>
           </div>
@@ -345,15 +332,15 @@ def render_dashboard(
         <section class="panel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-green"></span> اللي عملوا Elo النهارده</h2>
-              <p class="panel-sub">ترتيب من الأكثر زيادة في الـ Elo</p>
+              <h2><span class="dot dot-green"></span> اللي زادوا Elo النهارده</h2>
+              <p class="panel-sub">ترتيب من الأكثر زيادة عن آخر ريسيت</p>
             </div>
-            <span class="badge badge-green">{len(gainers)} لاعب نشط</span>
+            <span class="badge badge-green">{len(gainers)} لاعب زاد</span>
           </div>
           <div class="table-wrap">
             <table class="leaderboard">
               <thead>
-                <tr><th>#</th><th>اللاعب</th><th>Elo الحالي</th><th>+ النهارده</th><th>آخر زيادة</th></tr>
+                <tr><th>#</th><th>اللاعب</th><th>الزيادة عن آخر ريسيت</th><th>آخر زيادة</th></tr>
               </thead>
               <tbody>{"".join(rows_html)}</tbody>
             </table>
@@ -365,7 +352,7 @@ def render_dashboard(
             <div class="panel-head">
               <div>
                 <h2><span class="dot dot-amber"></span> نايمين النهارده</h2>
-                <p class="panel-sub">موجودين في الجيلد لكن الـ Elo مازادش من بداية اليوم</p>
+                <p class="panel-sub">موجودين في الجيلد لكن مازادوش أي Elo من آخر ريسيت</p>
               </div>
               <span class="badge badge-amber">{len(sleepers)} نايم</span>
             </div>
@@ -378,35 +365,49 @@ def render_dashboard(
               </div>
             </div>
             <ul class="info-list">
-              <li><b>عمل Elo:</b> الـ Elo زاد عن أول قراءة في اليوم.</li>
-              <li><b>نايم:</b> الـ Elo مازادش خالص النهارده.</li>
-              <li><b>نزل Elo:</b> الـ Elo قلّ عن بداية اليوم.</li>
-              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ساعة</b>، وزر الفحص بيعمل فحص مباشر فوري.</li>
+              <li><b>الزيادة:</b> الفرق بين Elo اللاعب دلوقتي وآخر قراءة قبل بداية اليوم (آخر ريسيت).</li>
+              <li><b>إجمالي الزيادة:</b> مجموع زيادات كل اللاعبين النهارده — مش إجمالي Elo الجيلد.</li>
+              <li><b>نايم:</b> مازادش خالص من آخر ريسيت.</li>
+              <li>مش بنعتمد على إجمالي Elo الجيلد لأنه بيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
+              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل 10 دقايق</b>، وزر الفحص بيعمل فحص مباشر فوري.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
             </ul>
           </section>
         </div>
 
-        {losers_section}
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-gold"></span> إجمالي اللي زاد كل يوم</h2>
+              <p class="panel-sub">مجموع زيادات اللاعبين في كل يوم من آخر ريسيت — من غير إجمالي Elo الجيلد</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>اليوم</th><th>إجمالي الزيادة</th><th>لاعبين زادوا</th><th>نايمين</th><th>أعلى لاعب</th><th>قراءات</th></tr></thead>
+              <tbody>{archive_body}</tbody>
+            </table>
+          </div>
+        </section>
+
         {matrix_section}
 
         <section class="panel">
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-muted"></span> آخر القراءات</h2>
-              <p class="panel-sub">آخر 24 قراءة مسجلة</p>
+              <p class="panel-sub">آخر 24 قراءة مسجلة (كل 10 دقايق)</p>
             </div>
           </div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>الوقت</th><th>إجمالي Elo</th><th>التغير</th><th>أعلى زيادة</th><th>الأعضاء</th></tr></thead>
+              <thead><tr><th>الوقت</th><th>الزيادة في الفترة</th><th>أعلى زيادة</th><th>الأعضاء</th></tr></thead>
               <tbody>{history_html}</tbody>
             </table>
           </div>
         </section>"""
-        cards_html = ""
 
-    refresh_tag = '<meta http-equiv="refresh" content="300">' if auto_refresh else ""
+    refresh_tag = '<meta http-equiv="refresh" content="600">' if auto_refresh else ""
     report_json = _safe_json(report)
     favicon = logo if logo else ""
 
@@ -432,7 +433,7 @@ _TEMPLATE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   __REFRESH__
   <title>ChampionZ Elo Tracker — __GUILD__</title>
-  <meta name="description" content="مراقبة الـ Elo اليومية والساعية لجيلد ChampionZ على Electus Online">
+  <meta name="description" content="متابعة زيادة الـ Elo اليومية لكل لاعب في جيلد ChampionZ على Electus Online كل 10 دقايق">
   <link rel="icon" href="__FAVICON__">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -877,7 +878,7 @@ _TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
       <div class="top-actions">
-        <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل ساعة</span>
+        <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل 10 دقايق</span>
         <button class="btn-check" id="checkEloBtn" type="button" title="فحص Elo مباشر الآن">
           <span class="btn-icon">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -891,7 +892,7 @@ _TEMPLATE = """<!DOCTYPE html>
 
     <footer>
       <b>CHAMPIONZ ELO TRACKER</b> — بيانات جيلد ChampionZ من Electus Online<br>
-      المراقبة التلقائية كل ساعة • الفحص المباشر بيعرض أحدث Elo من السيرفر من غير ما يعدّل السجل المحفوظ
+      المراقبة التلقائية كل 10 دقايق • كل الأرقام = زيادة كل لاعب عن آخر ريسيت، مش إجمالي Elo الجيلد
     </footer>
   </div>
 
@@ -1037,22 +1038,19 @@ _TEMPLATE = """<!DOCTYPE html>
 
       var gainers = rows.filter(function (r) { return r.delta > 0; });
       var sleepers = rows.filter(function (r) { return r.delta === 0; });
-      var totalElo = rows.reduce(function (s, r) { return s + r.elo; }, 0);
-      var totalDelta = rows.reduce(function (s, r) { return s + r.delta; }, 0);
-      var startTotal = rows.reduce(function (s, r) { return s + r.start_elo; }, 0);
+      var totalGain = gainers.reduce(function (s, r) { return s + r.delta; }, 0);
       var now = new Date();
       var timeText = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
       liveMeta.textContent = "آخر فحص مباشر: " + timeText + " • المصدر: " + result.via + " • " + rows.length + " عضو";
       liveCards.innerHTML =
-        '<div class="card card-gold"><div class="card-top"><span>إجمالي Elo الآن</span><span class="card-icon">👑</span></div><div class="card-value">' + esc(totalElo) + '</div><div class="card-sub ' + (totalDelta > 0 ? "delta-up" : "delta-flat") + '">النهارده ' + esc(signed(totalDelta)) + ' (بداية اليوم ' + esc(startTotal) + ')</div></div>' +
-        '<div class="card card-green"><div class="card-top"><span>عملوا Elo النهارده</span><span class="card-icon">🔥</span></div><div class="card-value green">' + gainers.length + '</div><div class="card-sub muted">من ' + rows.length + ' عضو</div></div>' +
+        '<div class="card card-gold"><div class="card-top"><span>إجمالي الزيادة النهارده</span><span class="card-icon">👑</span></div><div class="card-value">+' + esc(totalGain) + '</div><div class="card-sub muted">مجموع زيادات اللاعبين من آخر ريسيت</div></div>' +
+        '<div class="card card-green"><div class="card-top"><span>زادوا Elo النهارده</span><span class="card-icon">🔥</span></div><div class="card-value green">' + gainers.length + '</div><div class="card-sub muted">من ' + rows.length + ' عضو</div></div>' +
         '<div class="card card-amber"><div class="card-top"><span>نايمين النهارده</span><span class="card-icon">🌙</span></div><div class="card-value amber">' + sleepers.length + '</div><div class="card-sub muted">مفيش Elo زيادة</div></div>';
 
       liveBody.innerHTML = rows.map(function (r) {
         var cls = r.delta > 0 ? "delta-up" : (r.delta < 0 ? "delta-down" : "delta-flat");
         var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + '</span>' : '<span class="muted">—</span>';
-        return '<tr><td><div class="player-cell"><div class="avatar ' + (r.delta > 0 ? "" : "avatar-dim") + '">' + esc(String(r.character).slice(0, 2).toUpperCase()) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + ' ' + grant + '</div></div></div></td>' +
-          '<td class="num elo-now">' + esc(r.elo) + '</td>' +
+        return '<tr><td><div class="player-cell"><div class="avatar ' + (r.delta > 0 ? "" : "avatar-dim") + '">' + esc(String(r.character).slice(0, 2).toUpperCase()) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + '</div></div></div></td>' +
           '<td class="num ' + cls + ' big-delta">' + esc(signed(r.delta)) + '</td>' +
           '<td>' + grant + '</td></tr>';
       }).join("");
@@ -1060,12 +1058,12 @@ _TEMPLATE = """<!DOCTYPE html>
       livePanel.style.display = "";
       livePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-      var elTotal = document.getElementById("statTotalElo");
+      var elTotal = document.getElementById("statTotalGain");
       var elAwake = document.getElementById("statAwake");
       var elSleep = document.getElementById("statSleeping");
       var elMembers = document.getElementById("statMembers");
       var elUpdated = document.getElementById("statUpdated");
-      if (elTotal) elTotal.textContent = String(totalElo);
+      if (elTotal) elTotal.textContent = "+" + totalGain;
       if (elAwake) elAwake.textContent = String(gainers.length);
       if (elSleep) elSleep.textContent = String(sleepers.length);
       if (elMembers) elMembers.textContent = String(rows.length);
@@ -1124,6 +1122,7 @@ _TEMPLATE = """<!DOCTYPE html>
 
 def build_full_report(conn: sqlite3.Connection, date_str: str | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     report = reports.build_today_report(conn, date_str=date_str)
+    report["daily_archive"] = reports.build_daily_archive(conn, limit=30)
     history = reports.build_history(conn, limit=72)
     return report, history
 

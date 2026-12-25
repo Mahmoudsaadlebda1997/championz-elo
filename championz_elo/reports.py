@@ -205,6 +205,7 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
             "member_count": latest.member_count if latest else 0,
             "total_elo": latest.total_elo if latest else 0,
             "total_elo_delta": 0,
+            "total_gain_today": 0,
             "gainers": [],
             "losers": [],
             "sleepers": [],
@@ -267,6 +268,7 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
                 name: row.get("elo") for name, row in curr_members.items()
             },
             "guild_delta": curr_snap.total_elo - prev_snap.total_elo,
+            "interval_gain": sum(v for v in (r["delta"] for r in delta_rows) if v and v > 0),
             "total_gain": sum(v for v in (r["delta"] for r in delta_rows) if v and v > 0),
             "gainers_count": sum(1 for r in delta_rows if r["status"] == "up"),
             "sleepers_count": sum(1 for r in delta_rows if r["status"] == "same"),
@@ -276,7 +278,7 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
         interval_totals.append(
             {
                 "label": curr_label,
-                "guild_delta": column["guild_delta"],
+                "guild_delta": column["interval_gain"],
                 "total_gain": column["total_gain"],
                 "gainers_count": column["gainers_count"],
             }
@@ -310,6 +312,8 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
     new_members = [r for r in present_rows if r["status"] == "new"]
     left_members = [r for r in rows if r["status"] == "left"]
 
+    total_gain_today = sum(int(r["delta"] or 0) for r in gainers)
+
     return {
         "date": date_str,
         "guild": latest.guild,
@@ -323,6 +327,7 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
         "member_count": latest.member_count,
         "total_elo": latest.total_elo,
         "total_elo_delta": latest.total_elo - start.total_elo,
+        "total_gain_today": total_gain_today,
         "total_item_points": latest.total_item_points,
         "gainers": gainers,
         "losers": losers,
@@ -416,6 +421,7 @@ def build_history(conn: sqlite3.Connection, limit: int = 48) -> list[dict[str, A
 
     for snap in selected:
         delta = None
+        gain = None
         top_gainer = None
         if prev_snapshot is not None:
             prev_members = db.get_members(conn, prev_snapshot.id)
@@ -423,6 +429,7 @@ def build_history(conn: sqlite3.Connection, limit: int = 48) -> list[dict[str, A
             rows = diff_members(prev_members, curr_members)
             delta = snap.total_elo - prev_snapshot.total_elo
             up = [r for r in rows if r["status"] == "up"]
+            gain = sum(int(r["delta"] or 0) for r in up)
             if up:
                 top_gainer = max(up, key=lambda r: r["delta"] or 0)
         out.append(
@@ -434,9 +441,60 @@ def build_history(conn: sqlite3.Connection, limit: int = 48) -> list[dict[str, A
                 "total_elo": snap.total_elo,
                 "member_count": snap.member_count,
                 "delta": delta,
+                "gain": gain,
                 "top_gainer": top_gainer,
             }
         )
         prev_snapshot = snap
 
     return out
+
+
+def build_daily_archive(conn: sqlite3.Connection, limit: int = 30) -> list[dict[str, Any]]:
+    """Daily total Elo gained (gross positive gains) since the last reset.
+
+    The baseline of each day is the last snapshot taken before that day, i.e. the
+    state right before the daily reset. Days are returned newest first.
+    """
+    snapshots = db.list_snapshots(conn)
+    dates: list[str] = []
+    by_date: dict[str, list[db.SnapshotRow]] = {}
+    for snap in snapshots:
+        if snap.local_date not in by_date:
+            by_date[snap.local_date] = []
+            dates.append(snap.local_date)
+        by_date[snap.local_date].append(snap)
+
+    days: list[dict[str, Any]] = []
+    prev_last: db.SnapshotRow | None = None
+    for date_str in dates:
+        day_snaps = by_date[date_str]
+        has_baseline = prev_last is not None
+        baseline = prev_last if prev_last is not None else day_snaps[0]
+        latest = day_snaps[-1]
+        baseline_members = db.get_members(conn, baseline.id)
+        latest_members = db.get_members(conn, latest.id)
+        rows = diff_members(baseline_members, latest_members)
+        up = [r for r in rows if r["status"] == "up"]
+        down = [r for r in rows if r["status"] == "down"]
+        same = [r for r in rows if r["status"] == "same"]
+        top = max(up, key=lambda r: r["delta"] or 0) if up else None
+        days.append(
+            {
+                "date": date_str,
+                "total_gain": sum(int(r["delta"] or 0) for r in up),
+                "net_delta": latest.total_elo - baseline.total_elo if has_baseline else 0,
+                "gainers_count": len(up),
+                "losers_count": len(down),
+                "sleepers_count": len(same),
+                "member_count": latest.member_count,
+                "snapshots_count": len(day_snaps),
+                "first_at": day_snaps[0].captured_at_local,
+                "last_at": latest.captured_at_local,
+                "top_gainer": top,
+                "has_baseline": has_baseline,
+            }
+        )
+        prev_last = latest
+
+    return list(reversed(days[-limit:]))
