@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import tz
 from .client import GuildSnapshot
 
 
@@ -81,7 +82,7 @@ def insert_snapshot(
 ) -> tuple[int, SnapshotRow | None]:
     """Insert a new snapshot and return (new_id, previous_snapshot_row)."""
     now_utc = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
-    now_local = now_utc.astimezone()
+    now_local = tz.to_local(now_utc)
 
     prev_row = conn.execute(
         "SELECT * FROM snapshots ORDER BY captured_at DESC, id DESC LIMIT 1"

@@ -6,7 +6,7 @@ import sqlite3
 from datetime import datetime
 from typing import Any
 
-from . import db
+from . import db, tz
 from .client import GuildSnapshot, Member
 
 
@@ -187,7 +187,7 @@ def _last_gain_map(conn: sqlite3.Connection, up_to_snapshot_id: int) -> dict[str
 
 
 def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) -> dict[str, Any]:
-    date_str = date_str or datetime.now().astimezone().strftime("%Y-%m-%d")
+    date_str = date_str or tz.local_now().strftime("%Y-%m-%d")
     today_snapshots = db.list_snapshots(conn, "local_date = ?", (date_str,))
     baseline = db.latest_snapshot(conn, before_date=date_str)
 
