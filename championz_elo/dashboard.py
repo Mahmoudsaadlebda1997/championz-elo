@@ -326,12 +326,7 @@ def render_dashboard(
             <button class="btn-ghost" id="closeLiveBtn" type="button">إغلاق</button>
           </div>
           <div class="cards cards-mini" id="liveCards"></div>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>الزيادة عن آخر ريسيت</th><th>Grant</th></tr></thead>
-              <tbody id="liveTableBody"></tbody>
-            </table>
-          </div>
+          <div class="live-list" id="liveTableBody"></div>
         </section>
 
         <section class="panel">
@@ -823,6 +818,67 @@ _TEMPLATE = """<!DOCTYPE html>
     .last-cell { color: var(--muted); font-size: 12px; }
     .big-delta { font-weight: 700; font-size: 20px; }
 
+    /* Live guild search results */
+    .live-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .live-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(155deg, rgba(24, 21, 15, .96), rgba(11, 10, 8, .98));
+      box-shadow: 0 12px 30px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.03);
+    }
+    .live-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 11px;
+      margin-bottom: 9px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .live-rows { display: grid; gap: 7px; }
+    .live-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.045);
+    }
+    .live-row-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .live-row-value {
+      font-family: "Rajdhani", "Cairo", sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #f2e4bd;
+      direction: ltr;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    .live-row-value.delta-up { color: var(--green); }
+    .live-row-value.delta-down { color: var(--red); }
+    .live-row-value.delta-flat { color: var(--muted); }
+    .live-row-value.grant-text {
+      font-family: "Rajdhani", "Cairo", sans-serif;
+      font-size: 13px;
+      color: #e8d8ad;
+    }
+    @media (max-width: 560px) {
+      .live-list { grid-template-columns: 1fr; }
+    }
+
     /* Sleepers */
     .sleepers-list { display: grid; gap: 9px; max-height: 430px; overflow-y: auto; padding-inline-end: 4px; }
     .sleeper-card {
@@ -1160,11 +1216,15 @@ _TEMPLATE = """<!DOCTYPE html>
 
       liveBody.innerHTML = rows.map(function (r) {
         var cls = r.delta > 0 ? "delta-up" : (r.delta < 0 ? "delta-down" : "delta-flat");
-        var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + '</span>' : '<span class="muted">—</span>';
-        return '<tr><td><div class="player-cell"><div class="avatar ' + (r.delta > 0 ? "" : "avatar-dim") + '">' + esc(String(r.character).slice(0, 2).toUpperCase()) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + '</div></div></div></td>' +
-          '<td class="num">' + esc(r.elo) + '</td>' +
-          '<td class="num ' + cls + ' big-delta">' + esc(signed(r.delta)) + '</td>' +
-          '<td>' + grant + '</td></tr>';
+        var grant = r.grant_name ? esc(r.grant_name) : "—";
+        return '<div class="live-card">' +
+          '<div class="live-card-head"><div class="player-cell"><div class="avatar ' + (r.delta > 0 ? "" : "avatar-dim") + '">' + esc(String(r.character).slice(0, 2).toUpperCase()) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + '</div></div></div></div>' +
+          '<div class="live-rows">' +
+            '<div class="live-row"><span class="live-row-label">Elo الحالي</span><span class="live-row-value">' + esc(r.elo) + '</span></div>' +
+            '<div class="live-row"><span class="live-row-label">الزيادة عن آخر ريسيت</span><span class="live-row-value ' + cls + '">' + esc(signed(r.delta)) + '</span></div>' +
+            '<div class="live-row"><span class="live-row-label">Grant</span><span class="live-row-value grant-text">' + grant + '</span></div>' +
+          '</div>' +
+        '</div>';
       }).join("");
 
       livePanel.style.display = "";
