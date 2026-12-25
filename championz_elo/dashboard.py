@@ -1044,25 +1044,38 @@ _TEMPLATE = """<!DOCTYPE html>
       var translateUrl = TRANSLATE_BASE + slug + TRANSLATE_SUFFIX;
       var encoded = encodeURIComponent(directUrl);
       var encodedT = encodeURIComponent(translateUrl);
+      function microlink(target) {
+        return "https://api.microlink.io/?url=" + encodeURIComponent(target)
+          + "&meta=false&data.html.selector=" + encodeURIComponent("body");
+      }
       var candidates = [
         { url: directUrl, via: "direct" },
+        { url: microlink(translateUrl), extract: "microlink", via: "translate-proxy" },
+        { url: microlink(directUrl), extract: "microlink", via: "microlink" },
         { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy", retry: true },
         { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins", retry: true },
+        { url: "https://api.allorigins.win/get?url=" + encodedT, extract: "allorigins", via: "translate-proxy" },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encodedT, via: "translate-proxy" },
-        { url: "https://api.allorigins.win/get?url=" + encodedT, json: true, via: "translate-proxy" },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encoded, via: "codetabs" }
       ];
       var i = 0;
-      var deadline = Date.now() + 24000;
+      var deadline = Date.now() + 30000;
       function next() {
         if (i >= candidates.length || Date.now() > deadline) return Promise.resolve(null);
         var c = candidates[i++];
         return attempt(c, c.retry ? 2 : 1);
       }
       function attempt(c, left) {
-        var timeout = Math.min(c.json ? 8000 : 7000, Math.max(1500, deadline - Date.now()));
+        var timeout = Math.min(c.extract === "microlink" ? 11000 : 7000, Math.max(1500, deadline - Date.now()));
         return fetchText(c.url, timeout).then(function (text) {
-          if (c.json) {
+          if (c.extract === "microlink") {
+            try {
+              var data = (JSON.parse(text).data || {});
+              var html = data.html;
+              if (Array.isArray(html)) html = html.map(function (x) { return x && x.html ? x.html : ""; }).join("");
+              text = typeof html === "string" ? html : "";
+            } catch (e) { text = ""; }
+          } else if (c.extract === "allorigins") {
             try { text = JSON.parse(text).contents || ""; } catch (e) { text = ""; }
           }
           var members = /eth-guild-members|box-bg-/.test(text) ? parseMembers(text) : [];
