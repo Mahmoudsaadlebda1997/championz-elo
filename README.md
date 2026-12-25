@@ -9,6 +9,14 @@
 
 كل البيانات بتتخزن محليًا في SQLite (`data/elo.db`) من غير أي خدمات خارجية.
 
+## الموقع المنشور (مجاني)
+
+- الرابط العام: **https://mahmoudsaadlebda1997.github.io/championz-elo/**
+- الموقع ثابت (GitHub Pages) ومبني من فولدر `docs/`.
+- **GitHub Actions** بيشغّل `python monitor.py collect --no-dashboard` + `python monitor.py build-site` **كل ساعة** (ملف `.github/workflows/hourly.yml`)، وبعدها بيعمل commit تلقائي لـ `data/elo.db` و `docs/` فالموقع بيتحدث لوحده.
+- زر **فحص Elo الآن** في الموقع بيحاول يجيب أحدث Elo مباشرة من Electus (عن طريق بروكسي قراءة عام)، ولو الفحص المباشر مش متاح من المتصفح بيوريك آخر قراءة محفوظة.
+- كل الأوقات والتقارير بتتحسب بتوقيت القاهرة (`Africa/Cairo`).
+
 ## التشغيل السريع
 
 ```powershell
@@ -95,7 +103,10 @@ championz-elo/
 │   ├── client.py           # fetch + anti-bot challenge + parser
 │   ├── db.py               # SQLite schema & queries
 │   ├── reports.py          # حساب الفروقات والتقارير
+│   ├── tz.py               # توقيت القاهرة للتقارير
 │   └── dashboard.py        # داشبورد HTML + سيرفر
+├── docs/                   # الموقع الثابت المنشور على GitHub Pages
+├── .github/workflows/      # تشغيل تلقائي كل ساعة
 ├── run_hourly.ps1          # تشغيل القراءة + اللوج
 ├── install_task.ps1        # تسجيل مهمة كل ساعة
 ├── uninstall_task.ps1      # إلغاء المهمة

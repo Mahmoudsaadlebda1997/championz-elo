@@ -978,24 +978,35 @@ _TEMPLATE = """<!DOCTYPE html>
       var encodedT = encodeURIComponent(translateUrl);
       var candidates = [
         { url: GUILD_URL, via: "direct" },
-        { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy" },
-        { url: "https://api.allorigins.win/get?url=" + encodedT, json: true, via: "translate-proxy" },
-        { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins" },
+        { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy", retry: true },
+        { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins", retry: true },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encodedT, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/get?url=" + encodedT, json: true, via: "translate-proxy" },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encoded, via: "codetabs" }
       ];
       var i = 0;
+      var deadline = Date.now() + 24000;
       function next() {
-        if (i >= candidates.length) return Promise.resolve(null);
+        if (i >= candidates.length || Date.now() > deadline) return Promise.resolve(null);
         var c = candidates[i++];
-        return fetchText(c.url, c.json ? 8000 : 6500).then(function (text) {
+        return attempt(c, c.retry ? 2 : 1);
+      }
+      function attempt(c, left) {
+        var timeout = Math.min(c.json ? 8000 : 7000, Math.max(1500, deadline - Date.now()));
+        return fetchText(c.url, timeout).then(function (text) {
           if (c.json) {
             try { text = JSON.parse(text).contents || ""; } catch (e) { text = ""; }
           }
           var members = /eth-guild-members|box-bg-/.test(text) ? parseMembers(text) : [];
           if (members.length) return { html: text, members: members, via: c.via };
+          if (left > 1) return attempt(c, left - 1);
           return next();
-        }).catch(function () { return next(); });
+        }).catch(function () {
+          if (left > 1 && Date.now() < deadline) {
+            return new Promise(function (res) { setTimeout(res, 700); }).then(function () { return attempt(c, left - 1); });
+          }
+          return next();
+        });
       }
       return next();
     }
