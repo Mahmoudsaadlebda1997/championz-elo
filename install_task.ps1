@@ -1,15 +1,17 @@
 $ErrorActionPreference = "Stop"
 
-$taskName = "Championz Elo Every 10 Minutes"
-$legacyTask = "Championz Elo Hourly"
+$taskName = "Championz Elo Every 31 Minutes"
+$legacyTasks = @("Championz Elo Hourly", "Championz Elo Every 10 Minutes")
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $runner = Join-Path $root "run_hourly.ps1"
 
-# Remove the old hourly task if it exists.
-$old = Get-ScheduledTask -TaskName $legacyTask -ErrorAction SilentlyContinue
-if ($old) {
-    Unregister-ScheduledTask -TaskName $legacyTask -Confirm:$false
-    Write-Host "Removed old task '$legacyTask'."
+# Remove any old task names if they exist.
+foreach ($legacy in $legacyTasks) {
+    $old = Get-ScheduledTask -TaskName $legacy -ErrorAction SilentlyContinue
+    if ($old) {
+        Unregister-ScheduledTask -TaskName $legacy -Confirm:$false
+        Write-Host "Removed old task '$legacy'."
+    }
 }
 
 $action = New-ScheduledTaskAction `
@@ -17,12 +19,11 @@ $action = New-ScheduledTaskAction `
     -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$runner`"" `
     -WorkingDirectory $root
 
-$now = Get-Date
-$nextRun = $now.Date.AddHours($now.Hour).AddMinutes(([math]::Floor($now.Minute / 10) + 1) * 10)
+$nextRun = (Get-Date).AddMinutes(31)
 $trigger = New-ScheduledTaskTrigger `
     -Once `
     -At $nextRun `
-    -RepetitionInterval (New-TimeSpan -Minutes 10) `
+    -RepetitionInterval (New-TimeSpan -Minutes 31) `
     -RepetitionDuration (New-TimeSpan -Days 3650)
 
 $settings = New-ScheduledTaskSettingsSet `
@@ -36,7 +37,7 @@ Register-ScheduledTask `
     -Action $action `
     -Trigger $trigger `
     -Settings $settings `
-    -Description "Collects ChampionZ guild ELO snapshot every 10 minutes and updates the dashboard." `
+    -Description "Collects ChampionZ guild ELO snapshot every 31 minutes (right after Electus 30-minute updates) and updates the dashboard." `
     -Force | Out-Null
 
 Write-Host "Scheduled task '$taskName' installed. First run: $($nextRun.ToString('yyyy-MM-dd HH:mm'))"

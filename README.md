@@ -1,11 +1,15 @@
 # Championz Elo Monitor
 
-سكريبت بيراقب جيلد **ChampionZ** على `https://electus.online/en/guild/ChampionZ` كل ساعة، بيسجّل الـ Elo بتاع كل لاعب، وبيحسب:
+سكريبت بيراقب جيلد **ChampionZ** على `https://electus.online/en/guild/ChampionZ` **كل 31 دقيقة**، بيسجّل الـ Elo بتاع كل لاعب، وبيحسب:
 
-- كل لاعب زاد كام في كل ساعة (من ساعة كام لكام).
-- مين اللي عمل Elo النهارده.
-- مين "نايم" النهارده (الـ Elo بتاعه مازادش من بداية اليوم).
+- كل لاعب زاد كام عن **آخر ريسيت** (آخر قراءة قبل بداية اليوم).
+- **إجمالي اللي زاد النهارده** = مجموع زيادات اللاعبين (مش إجمالي Elo الجيلد).
+- **إجمالي اللي زاد كل يوم** في أرشيف يومي.
+- مين "نايم" النهارده (مازادش خالص من آخر ريسيت).
 - آخر مرة كل لاعب زاد فيها Elo.
+- حركة الزيادة مع كل قراءة (كل 31 دقيقة).
+
+> إجمالي Elo الجيلد مش معروض في الموقع لأنه بيتأثر باللاعبين اللي مش أونلاين/مش في الجيلد؛ التركيز على مقدار الزيادة فقط.
 
 كل البيانات بتتخزن محليًا في SQLite (`data/elo.db`) من غير أي خدمات خارجية.
 
@@ -13,7 +17,7 @@
 
 - الرابط العام: **https://mahmoudsaadlebda1997.github.io/championz-elo/**
 - الموقع ثابت (GitHub Pages) ومبني من فولدر `docs/`.
-- **GitHub Actions** بيشغّل `python monitor.py collect --no-dashboard` + `python monitor.py build-site` **كل ساعة** (ملف `.github/workflows/hourly.yml`)، وبعدها بيعمل commit تلقائي لـ `data/elo.db` و `docs/` فالموقع بيتحدث لوحده.
+- **GitHub Actions** بيشغّل `python monitor.py collect --no-dashboard` + `python monitor.py build-site` **كل 31 دقيقة تقريبًا** (بعد تحديث Electus اللي بيحصل كل 30 دقيقة: الساعة :01 و :32) — ملف `.github/workflows/elo-check.yml`، وبعدها بيعمل commit تلقائي لـ `data/elo.db` و `docs/` فالموقع بيتحدث لوحده.
 - زر **فحص Elo الآن** في الموقع بيحاول يجيب أحدث Elo مباشرة من Electus (عن طريق بروكسي قراءة عام)، ولو الفحص المباشر مش متاح من المتصفح بيوريك آخر قراءة محفوظة.
 - كل الأوقات والتقارير بتتحسب بتوقيت القاهرة (`Africa/Cairo`).
 
@@ -40,7 +44,7 @@ python monitor.py serve
 
 الداشبورد بيتولد تلقائيًا في `data/report.html` بعد كل `collect`، وبيتحدث كل 60 ثانية لما يكون مفتوح.
 
-## المراقبة كل ساعة (Windows Task Scheduler)
+## المراقبة كل 31 دقيقة (Windows Task Scheduler)
 
 شغّل مرة واحدة:
 
@@ -48,7 +52,7 @@ python monitor.py serve
 powershell -ExecutionPolicy Bypass -File "C:\laragon\www\championz-elo\install_task.ps1"
 ```
 
-ده بيسجّل مهمة اسمها **Championz Elo Hourly** بتشتغل كل ساعة وتاخد قراءة وتكتب اللوج في `data/logs/monitor.log`.
+ده بيسجّل مهمة اسمها **Championz Elo Every 31 Minutes** بتشتغل كل 31 دقيقة وتاخد قراءة وتكتب اللوج في `data/logs/monitor.log` (وبيشيل أي مهمة قديمة زي `Championz Elo Hourly` أو `Championz Elo Every 10 Minutes` لو موجودة).
 
 - تشغيل يدوي فوري:
   ```powershell
@@ -60,16 +64,17 @@ powershell -ExecutionPolicy Bypass -File "C:\laragon\www\championz-elo\install_t
   ```
 - تتأكد إنها متسجلة:
   ```powershell
-  Get-ScheduledTask -TaskName "Championz Elo Hourly"
+  Get-ScheduledTask -TaskName "Championz Elo Every 31 Minutes"
   ```
 
-> **مهم:** أول قراءة بتتسجل كـ baseline ومفيش تغييرات تظهر إلا بعد القراءة اللي بعدها. يعني بعد أول ساعة هتبدأ تشوف مين زاد كام.
+> **مهم:** أول قراءة بتتسجل كـ baseline ومفيش تغييرات تظهر إلا بعد القراءة اللي بعدها. يعني بعد أول 31 دقيقة هتبدأ تشوف مين زاد كام.
 
-## معنى "نايم"
+## معنى "نايم" و"آخر ريسيت"
 
-- **عمل Elo:** الـ Elo بتاعه زاد عن آخر قراءة قبل بداية اليوم.
-- **نايم:** موجود في الجيلد لكن الـ Elo بتاعه مازادش خالص النهارده (التغير = 0).
-- **نزل Elo:** الـ Elo بتاعه قلّ عن بداية اليوم.
+- **آخر ريسيت:** آخر قراءة اتسجلت قبل بداية اليوم (بتوقيت القاهرة).
+- **الزيادة:** الفرق بين Elo اللاعب دلوقتي وآخر ريسيت.
+- **إجمالي الزيادة:** مجموع زيادات كل اللاعبين النهارده (مش إجمالي Elo الجيلد).
+- **نايم:** موجود في الجيلد لكن مازادش خالص من آخر ريسيت (الزيادة = 0).
 
 ## الإعدادات (اختيارية)
 

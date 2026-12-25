@@ -8,7 +8,7 @@ New-Item -ItemType Directory -Force -Path $logDir | Out-Null
 $log = Join-Path $logDir "monitor.log"
 
 $stamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-"[ $stamp ] Starting collect (every 10 minutes)" | Out-File -FilePath $log -Append -Encoding utf8
+"[ $stamp ] Starting collect (every 31 minutes)" | Out-File -FilePath $log -Append -Encoding utf8
 
 $pythonCmd = Get-Command python -ErrorAction SilentlyContinue
 if (-not $pythonCmd) {

@@ -228,7 +228,7 @@ def render_dashboard(
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
-              <p class="panel-sub">كل عمود = قراءة جديدة (كل 10 دقايق)، والأرقام = قد إيه كل لاعب زاد عن القراءة اللي قبلها</p>
+              <p class="panel-sub">كل عمود = قراءة جديدة (كل ~31 دقيقة)، والأرقام = قد إيه كل لاعب زاد عن القراءة اللي قبلها</p>
             </div>
             <div class="legend">
               <span><i class="lg lg-up"></i> زيادة</span>
@@ -284,7 +284,7 @@ def render_dashboard(
         <section class="panel empty-panel">
           <div class="empty-icon">⏳</div>
           <h2>لسه مفيش قراءات النهارده ({_e(date_str)})</h2>
-          <p>اضغط زر <b>فحص Elo الآن</b> فوق أو استنى المراقبة التلقائية كل 10 دقايق.</p>
+          <p>اضغط زر <b>فحص Elo الآن</b> فوق أو استنى المراقبة التلقائية كل ~31 دقيقة.</p>
           <p class="muted">آخر قراءة موجودة: {_e(_time_short(report.get('last_local')))}</p>
         </section>"""
     else:
@@ -369,7 +369,7 @@ def render_dashboard(
               <li><b>إجمالي الزيادة:</b> مجموع زيادات كل اللاعبين النهارده — مش إجمالي Elo الجيلد.</li>
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت.</li>
               <li>مش بنعتمد على إجمالي Elo الجيلد لأنه بيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
-              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل 10 دقايق</b>، وزر الفحص بيعمل فحص مباشر فوري.</li>
+              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>، وزر الفحص بيعمل فحص مباشر فوري.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
             </ul>
           </section>
@@ -396,7 +396,7 @@ def render_dashboard(
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-muted"></span> آخر القراءات</h2>
-              <p class="panel-sub">آخر 24 قراءة مسجلة (كل 10 دقايق)</p>
+              <p class="panel-sub">آخر 24 قراءة مسجلة (كل ~31 دقيقة)</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -433,7 +433,7 @@ _TEMPLATE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   __REFRESH__
   <title>ChampionZ Elo Tracker — __GUILD__</title>
-  <meta name="description" content="متابعة زيادة الـ Elo اليومية لكل لاعب في جيلد ChampionZ على Electus Online كل 10 دقايق">
+  <meta name="description" content="متابعة زيادة الـ Elo اليومية لكل لاعب في جيلد ChampionZ على Electus Online كل ~31 دقيقة">
   <link rel="icon" href="__FAVICON__">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -878,7 +878,7 @@ _TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
       <div class="top-actions">
-        <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل 10 دقايق</span>
+        <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل ~31 دقيقة</span>
         <button class="btn-check" id="checkEloBtn" type="button" title="فحص Elo مباشر الآن">
           <span class="btn-icon">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
@@ -892,7 +892,7 @@ _TEMPLATE = """<!DOCTYPE html>
 
     <footer>
       <b>CHAMPIONZ ELO TRACKER</b> — بيانات جيلد ChampionZ من Electus Online<br>
-      المراقبة التلقائية كل 10 دقايق • كل الأرقام = زيادة كل لاعب عن آخر ريسيت، مش إجمالي Elo الجيلد
+      المراقبة التلقائية كل ~31 دقيقة • كل الأرقام = زيادة كل لاعب عن آخر ريسيت، مش إجمالي Elo الجيلد
     </footer>
   </div>
 
