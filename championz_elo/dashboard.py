@@ -328,7 +328,7 @@ def render_dashboard(
           <div class="cards cards-mini" id="liveCards"></div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>اللاعب</th><th>الزيادة عن آخر ريسيت</th><th>Grant</th></tr></thead>
+              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>الزيادة عن آخر ريسيت</th><th>Grant</th></tr></thead>
               <tbody id="liveTableBody"></tbody>
             </table>
           </div>
@@ -1162,6 +1162,7 @@ _TEMPLATE = """<!DOCTYPE html>
         var cls = r.delta > 0 ? "delta-up" : (r.delta < 0 ? "delta-down" : "delta-flat");
         var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + '</span>' : '<span class="muted">—</span>';
         return '<tr><td><div class="player-cell"><div class="avatar ' + (r.delta > 0 ? "" : "avatar-dim") + '">' + esc(String(r.character).slice(0, 2).toUpperCase()) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + '</div></div></div></td>' +
+          '<td class="num">' + esc(r.elo) + '</td>' +
           '<td class="num ' + cls + ' big-delta">' + esc(signed(r.delta)) + '</td>' +
           '<td>' + grant + '</td></tr>';
       }).join("");
