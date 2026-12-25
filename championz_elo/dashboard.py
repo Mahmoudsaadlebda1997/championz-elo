@@ -1,0 +1,1169 @@
+"""Premium Arabic HTML dashboard + tiny HTTP server."""
+
+from __future__ import annotations
+
+import base64
+import html
+import json
+import mimetypes
+import sqlite3
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+from . import reports
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+LOGO_PATH = BASE_DIR / "assets" / "championz-logo.jpg"
+
+
+def _e(value: Any) -> str:
+    return html.escape("" if value is None else str(value))
+
+
+def _signed(value: Any) -> str:
+    if value is None:
+        return "—"
+    value = int(value)
+    return f"+{value}" if value > 0 else str(value)
+
+
+def _time_short(value: str | None) -> str:
+    if not value:
+        return "—"
+    return value.replace("T", " ")[:16]
+
+
+def _delta_class(value: Any, status: str | None = None) -> str:
+    if status == "new":
+        return "delta-new"
+    if value is None:
+        return "delta-none"
+    if value > 0:
+        return "delta-up"
+    if value < 0:
+        return "delta-down"
+    return "delta-flat"
+
+
+def _initials(name: str) -> str:
+    clean = "".join(ch for ch in name if ch.isalnum())
+    return (clean[:2] or "?").upper()
+
+
+def _logo_data_uri() -> str:
+    if not LOGO_PATH.exists():
+        return ""
+    mime = mimetypes.guess_type(str(LOGO_PATH))[0] or "image/jpeg"
+    encoded = base64.b64encode(LOGO_PATH.read_bytes()).decode("ascii")
+    return f"data:{mime};base64,{encoded}"
+
+
+def _safe_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, default=str).replace("</", "<\\/")
+
+
+def _share_percent(delta: int, max_delta: int) -> int:
+    if max_delta <= 0 or delta <= 0:
+        return 0
+    return max(8, int(round(delta / max_delta * 100)))
+
+
+def render_dashboard(
+    report: dict[str, Any],
+    history: list[dict[str, Any]] | None = None,
+    auto_refresh: bool = True,
+) -> str:
+    guild = report.get("guild") or "ChampionZ"
+    date_str = report.get("date") or ""
+    has_data = bool(report.get("has_data"))
+    logo = _logo_data_uri()
+    logo_tag = (
+        f'<img src="{logo}" alt="ChampionZ Guild Logo" class="brand-logo">'
+        if logo
+        else '<div class="brand-logo brand-logo-fallback">C</div>'
+    )
+
+    gainers = report.get("gainers", [])
+    sleepers = report.get("sleepers", [])
+    losers = report.get("losers", [])
+    max_delta = max([int(r.get("delta") or 0) for r in gainers] or [0])
+
+    # ---- Leaderboard ----
+    rows_html = []
+    for idx, r in enumerate(gainers, start=1):
+        rank_cls = f"rank-{idx}" if idx <= 3 else ""
+        medal = f"<span class='medal'>{idx}</span>"
+        pct = _share_percent(int(r.get("delta") or 0), max_delta)
+        last = "—"
+        if r.get("last_gain_at"):
+            last = _time_short(r["last_gain_at"])
+            if r.get("last_gain_hours_ago") is not None:
+                last += f" <span class='muted'>(منذ {r['last_gain_hours_ago']} س)</span>"
+        grant = (
+            f"<span class='grant-pill'>{_e(r['grant_name'])}</span>"
+            if r.get("grant_name")
+            else "<span class='muted'>—</span>"
+        )
+        rows_html.append(
+            f"""
+            <tr class="lb-row {rank_cls}">
+              <td class="rank-cell">{medal}</td>
+              <td>
+                <div class="player-cell">
+                  <div class="avatar">{_e(_initials(r['character']))}</div>
+                  <div class="player-meta">
+                    <div class="player-name">{_e(r['character'])}</div>
+                    <div class="player-sub">Lv. {_e(r.get('level') or '—')} {grant}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="num elo-now">{_e(r.get('elo') or 0)}</td>
+              <td class="gain-cell">
+                <div class="gain-value">+{_e(r.get('delta') or 0)}</div>
+                <div class="gain-bar"><span style="width:{pct}%"></span></div>
+              </td>
+              <td class="last-cell">{last}</td>
+            </tr>"""
+        )
+    if not rows_html:
+        rows_html.append(
+            "<tr><td colspan='5' class='empty-state'>لسه محدش كسب Elo النهارده — الكل نايم 😴</td></tr>"
+        )
+
+    # ---- Sleepers ----
+    sleepers_html = []
+    for r in sleepers:
+        if r.get("last_gain_at"):
+            last = _time_short(r["last_gain_at"])
+            if r.get("last_gain_hours_ago") is not None:
+                last += f" (منذ {r['last_gain_hours_ago']} س)"
+        else:
+            last = "مفيش زيادة مسجلة"
+        grant = (
+            f"<span class='grant-pill'>{_e(r['grant_name'])}</span>"
+            if r.get("grant_name")
+            else ""
+        )
+        sleepers_html.append(
+            f"""
+            <div class="sleeper-card">
+              <div class="avatar avatar-dim">{_e(_initials(r['character']))}</div>
+              <div class="sleeper-info">
+                <div class="sleeper-name">{_e(r['character'])} {grant}</div>
+                <div class="sleeper-last">آخر زيادة: {_e(last)}</div>
+              </div>
+              <div class="sleeper-elo">
+                <span>{_e(r.get('elo') or 0)}</span>
+                <small>ELO</small>
+              </div>
+            </div>"""
+        )
+    if not sleepers_html:
+        sleepers_html.append(
+            "<div class='empty-state'>مفيش حد نايم النهارده — الجيلد كله شغال 🔥</div>"
+        )
+
+    # ---- Losers ----
+    losers_section = ""
+    if losers:
+        loser_rows = "\n".join(
+            f"""
+            <tr>
+              <td><div class="player-cell"><div class="avatar avatar-dim">{_e(_initials(r['character']))}</div>
+                <div class="player-meta"><div class="player-name">{_e(r['character'])}</div>
+                <div class="player-sub">Lv. {_e(r.get('level') or '—')}</div></div></div></td>
+              <td class="num elo-now">{_e(r.get('elo') or 0)}</td>
+              <td class="num delta-down big-delta">{_signed(r.get('delta'))}</td>
+              <td class="muted">{_e(r.get('grant_name') or '—')}</td>
+            </tr>"""
+            for r in losers
+        )
+        losers_section = f"""
+        <section class="panel panel-danger">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-red"></span> ناس نزلت Elo النهارده</h2>
+              <p class="panel-sub">أعضاء الـ Elo بتاعهم قلّ عن بداية اليوم</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>التغير</th><th>Grant</th></tr></thead>
+              <tbody>{loser_rows}</tbody>
+            </table>
+          </div>
+        </section>"""
+
+    # ---- Hourly matrix ----
+    timeline = report.get("timeline") or {}
+    labels = timeline.get("labels") or []
+    t_rows = timeline.get("rows") or []
+    t_totals = timeline.get("interval_totals") or []
+
+    if labels:
+        strip = "".join(
+            f"""
+            <div class="interval-chip {'chip-up' if (t.get('guild_delta') or 0) > 0 else ''}">
+              <span class="chip-time">{_e(t.get('label'))}</span>
+              <span class="chip-delta">{_signed(t.get('guild_delta'))}</span>
+              <span class="chip-sub">+{_e(t.get('total_gain') or 0)} خام • {_e(t.get('gainers_count') or 0)} لاعب</span>
+            </div>"""
+            for t in t_totals
+        )
+        matrix_head = "".join(f"<th class='num'>{_e(label)}</th>" for label in labels)
+        matrix_rows = []
+        for row in t_rows:
+            values = row.get("values") or []
+            statuses = row.get("statuses") or []
+            cells = []
+            for i, value in enumerate(values):
+                status = statuses[i] if i < len(statuses) else None
+                cells.append(
+                    f"<td class='num heat {_delta_class(value, status)}'>{_signed(value)}</td>"
+                )
+            matrix_rows.append(
+                f"<tr><td class='player sticky'><div class='matrix-name'>{_e(row['character'])}</div>"
+                f"<div class='matrix-elo'>{_e(row.get('elo') or 0)}</div></td>"
+                f"{''.join(cells)}</tr>"
+            )
+        matrix_body = "\n".join(matrix_rows) or (
+            f"<tr><td colspan='{len(labels) + 1}' class='empty-state'>لا توجد قراءات كافية</td></tr>"
+        )
+        total_cells = "".join(
+            f"<td class='num heat {_delta_class(t.get('guild_delta'))}'>{_signed(t.get('guild_delta'))}</td>"
+            for t in t_totals
+        )
+        awake_cells = "".join(f"<td class='num'>{_e(t.get('gainers_count'))}</td>" for t in t_totals)
+        matrix_section = f"""
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-gold"></span> حركة الـ Elo بالساعة</h2>
+              <p class="panel-sub">كل عمود = قراءة جديدة، والأرقام = الفرق عن القراءة السابقة</p>
+            </div>
+            <div class="legend">
+              <span><i class="lg lg-up"></i> زيادة</span>
+              <span><i class="lg lg-down"></i> نقصان</span>
+              <span><i class="lg lg-flat"></i> ثابت</span>
+            </div>
+          </div>
+          <div class="interval-strip">{strip}</div>
+          <div class="table-wrap matrix-wrap">
+            <table class="matrix">
+              <thead><tr><th class="sticky">اللاعب</th>{matrix_head}</tr></thead>
+              <tbody>
+                {matrix_body}
+                <tr class="totals-row"><td class="sticky">إجمالي الجيلد</td>{total_cells}</tr>
+                <tr class="totals-row"><td class="sticky">عدد اللي زادوا</td>{awake_cells}</tr>
+              </tbody>
+            </table>
+          </div>
+        </section>"""
+    else:
+        matrix_section = """
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-gold"></span> حركة الـ Elo بالساعة</h2>
+              <p class="panel-sub">محتاج قراءتين على الأقل عشان يظهر جدول الساعات</p>
+            </div>
+          </div>
+          <div class="empty-state">سيب المراقبة شغالة كل ساعة والجدول هيتملي تلقائيًا.</div>
+        </section>"""
+
+    # ---- History ----
+    history_rows = []
+    for h in (history or [])[-24:]:
+        top = h.get("top_gainer")
+        top_text = "—"
+        if top:
+            top_text = f"{top['character']} ({_signed(top['delta'])})"
+        history_rows.append(
+            f"<tr><td>{_time_short(h['at_local'])}</td>"
+            f"<td class='num'>{_e(h['total_elo'])}</td>"
+            f"<td class='num {_delta_class(h.get('delta'))}'>{_signed(h.get('delta'))}</td>"
+            f"<td>{_e(top_text)}</td><td class='num'>{_e(h['member_count'])}</td></tr>"
+        )
+    history_html = "\n".join(history_rows) or (
+        "<tr><td colspan='5' class='empty-state'>لا توجد قراءات لسه</td></tr>"
+    )
+
+    # ---- Main body ----
+    if not has_data:
+        body_main = f"""
+        <section class="panel empty-panel">
+          <div class="empty-icon">⏳</div>
+          <h2>لسه مفيش قراءات النهارده ({_e(date_str)})</h2>
+          <p>اضغط زر <b>فحص Elo الآن</b> فوق أو استنى المراقبة التلقائية كل ساعة.</p>
+          <p class="muted">آخر قراءة موجودة: {_e(_time_short(report.get('last_local')))}</p>
+        </section>"""
+        cards_html = ""
+    else:
+        body_main = f"""
+        <section class="cards">
+          <div class="card card-gold">
+            <div class="card-top"><span>إجمالي Elo الجيلد</span><span class="card-icon">👑</span></div>
+            <div class="card-value" id="statTotalElo">{_e(report.get('total_elo'))}</div>
+            <div class="card-sub {_delta_class(report.get('total_elo_delta'))}">النهارده {_signed(report.get('total_elo_delta'))}</div>
+          </div>
+          <div class="card card-green">
+            <div class="card-top"><span>عملوا Elo النهارده</span><span class="card-icon">🔥</span></div>
+            <div class="card-value green" id="statAwake">{len(gainers)}</div>
+            <div class="card-sub muted">من <span id="statMembers">{_e(report.get('member_count'))}</span> عضو</div>
+          </div>
+          <div class="card card-amber">
+            <div class="card-top"><span>نايمين النهارده</span><span class="card-icon">🌙</span></div>
+            <div class="card-value amber" id="statSleeping">{len(sleepers)}</div>
+            <div class="card-sub muted">مفيش Elo زيادة</div>
+          </div>
+          <div class="card card-blue">
+            <div class="card-top"><span>آخر تحديث</span><span class="card-icon">🕒</span></div>
+            <div class="card-value small" id="statUpdated">{_e(_time_short(report.get('last_local')))}</div>
+            <div class="card-sub muted">{_e(report.get('snapshots_count'))} قراءة النهارده</div>
+          </div>
+        </section>
+
+        <section class="panel" id="livePanel" style="display:none">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-green"></span> نتيجة الفحص المباشر</h2>
+              <p class="panel-sub" id="liveMeta">—</p>
+            </div>
+            <button class="btn-ghost" id="closeLiveBtn" type="button">إغلاق</button>
+          </div>
+          <div class="cards cards-mini" id="liveCards"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>تغير النهارده</th><th>Grant</th></tr></thead>
+              <tbody id="liveTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-green"></span> اللي عملوا Elo النهارده</h2>
+              <p class="panel-sub">ترتيب من الأكثر زيادة في الـ Elo</p>
+            </div>
+            <span class="badge badge-green">{len(gainers)} لاعب نشط</span>
+          </div>
+          <div class="table-wrap">
+            <table class="leaderboard">
+              <thead>
+                <tr><th>#</th><th>اللاعب</th><th>Elo الحالي</th><th>+ النهارده</th><th>آخر زيادة</th></tr>
+              </thead>
+              <tbody>{"".join(rows_html)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h2><span class="dot dot-amber"></span> نايمين النهارده</h2>
+                <p class="panel-sub">موجودين في الجيلد لكن الـ Elo مازادش من بداية اليوم</p>
+              </div>
+              <span class="badge badge-amber">{len(sleepers)} نايم</span>
+            </div>
+            <div class="sleepers-list">{"".join(sleepers_html)}</div>
+          </section>
+          <section class="panel panel-info">
+            <div class="panel-head">
+              <div>
+                <h2><span class="dot dot-blue"></span> إزاي بنحسب؟</h2>
+              </div>
+            </div>
+            <ul class="info-list">
+              <li><b>عمل Elo:</b> الـ Elo زاد عن أول قراءة في اليوم.</li>
+              <li><b>نايم:</b> الـ Elo مازادش خالص النهارده.</li>
+              <li><b>نزل Elo:</b> الـ Elo قلّ عن بداية اليوم.</li>
+              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ساعة</b>، وزر الفحص بيعمل فحص مباشر فوري.</li>
+              <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
+            </ul>
+          </section>
+        </div>
+
+        {losers_section}
+        {matrix_section}
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2><span class="dot dot-muted"></span> آخر القراءات</h2>
+              <p class="panel-sub">آخر 24 قراءة مسجلة</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>الوقت</th><th>إجمالي Elo</th><th>التغير</th><th>أعلى زيادة</th><th>الأعضاء</th></tr></thead>
+              <tbody>{history_html}</tbody>
+            </table>
+          </div>
+        </section>"""
+        cards_html = ""
+
+    refresh_tag = '<meta http-equiv="refresh" content="300">' if auto_refresh else ""
+    report_json = _safe_json(report)
+    favicon = logo if logo else ""
+
+    template = _TEMPLATE
+    replacements = {
+        "__REFRESH__": refresh_tag,
+        "__FAVICON__": favicon,
+        "__LOGO_TAG__": logo_tag,
+        "__GUILD__": _e(guild),
+        "__DATE__": _e(date_str),
+        "__BODY__": body_main,
+        "__REPORT_JSON__": report_json,
+    }
+    for k, v in replacements.items():
+        template = template.replace(k, v)
+    return template
+
+
+_TEMPLATE = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  __REFRESH__
+  <title>ChampionZ Elo Tracker — __GUILD__</title>
+  <meta name="description" content="مراقبة الـ Elo اليومية والساعية لجيلد ChampionZ على Electus Online">
+  <link rel="icon" href="__FAVICON__">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050506;
+      --bg-2: #0a0907;
+      --panel: #0e0d0b;
+      --panel-2: #14120e;
+      --border: #2a2416;
+      --border-soft: rgba(245, 197, 66, .14);
+      --text: #f6f2e8;
+      --muted: #a59d8b;
+      --gold: #f5c542;
+      --gold-2: #ffdd7a;
+      --gold-dark: #a87912;
+      --green: #3df58f;
+      --red: #ff5d6c;
+      --amber: #ffb84d;
+      --blue: #6fd3ff;
+      --shadow: 0 20px 60px rgba(0, 0, 0, .55);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 85% -5%, rgba(245, 197, 66, .16), transparent 60%),
+        radial-gradient(800px 500px at 8% 10%, rgba(160, 110, 15, .12), transparent 55%),
+        radial-gradient(700px 500px at 50% 110%, rgba(245, 197, 66, .08), transparent 60%),
+        linear-gradient(180deg, #070706 0%, #050506 60%, #070605 100%);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(245, 197, 66, .028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 197, 66, .028) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+      -webkit-mask-image: radial-gradient(circle at 50% 20%, black, transparent 78%);
+      z-index: 0;
+    }
+    .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 26px 18px 60px; }
+
+    /* ---------- Header ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(22, 18, 11, .94), rgba(9, 8, 7, .96));
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .topbar::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .75;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; }
+    .brand-logo {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      border: 1px solid rgba(245, 197, 66, .55);
+      box-shadow: 0 0 0 4px rgba(245, 197, 66, .07), 0 14px 40px rgba(245, 197, 66, .22);
+      background: #000;
+    }
+    .brand-logo-fallback {
+      display: grid; place-items: center; font-family: "Cinzel", serif; font-size: 42px; color: #000;
+      background: linear-gradient(145deg, var(--gold-2), var(--gold-dark));
+    }
+    .brand-text h1 {
+      margin: 0;
+      font-family: "Cinzel", "Cairo", serif;
+      font-size: clamp(22px, 3.2vw, 34px);
+      letter-spacing: 1px;
+      line-height: 1.05;
+      background: linear-gradient(180deg, #fff6d8 0%, var(--gold-2) 45%, var(--gold) 70%, #a87912 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 14px rgba(245, 197, 66, .18));
+    }
+    .brand-sub {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 2.5px;
+      font-family: "Rajdhani", sans-serif;
+      text-transform: uppercase;
+    }
+    .brand-sub b { color: var(--gold-2); }
+    .top-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(61, 245, 143, .28);
+      background: rgba(61, 245, 143, .07);
+      color: #b8ffd8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(61, 245, 143, .6);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(61, 245, 143, .55); }
+      70% { box-shadow: 0 0 0 9px rgba(61, 245, 143, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(61, 245, 143, 0); }
+    }
+    .btn-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      cursor: pointer;
+      padding: 13px 20px;
+      border-radius: 14px;
+      color: #1a1200;
+      font-family: "Cairo", sans-serif;
+      font-weight: 900;
+      font-size: 14px;
+      background: linear-gradient(135deg, #ffe7a1 0%, var(--gold) 45%, #c9921a 100%);
+      box-shadow: 0 10px 28px rgba(245, 197, 66, .28), inset 0 1px 0 rgba(255,255,255,.55);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      overflow: hidden;
+    }
+    .btn-check::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -70%;
+      width: 45%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.65), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.8s infinite;
+    }
+    @keyframes shine {
+      0%, 55% { left: -70%; }
+      85%, 100% { left: 130%; }
+    }
+    .btn-check:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(245, 197, 66, .4); }
+    .btn-check:active { transform: translateY(0) scale(.98); }
+    .btn-check:disabled { cursor: progress; filter: saturate(.75); transform: none; }
+    .btn-check .btn-icon { display: inline-flex; transition: transform .5s ease; }
+    .btn-check.loading .btn-icon { animation: spin .9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-family: "Cairo", sans-serif;
+      font-size: 12px;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: var(--gold-dark); }
+
+    /* ---------- Cards ---------- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .cards-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 18px; }
+    .card {
+      position: relative;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(24, 21, 15, .96), rgba(11, 10, 8, .98));
+      border: 1px solid var(--border-soft);
+      box-shadow: 0 16px 40px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.03);
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute; inset: auto 0 0 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: .5;
+    }
+    .card-gold::before { background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .card-green::before { background: linear-gradient(90deg, transparent, var(--green), transparent); }
+    .card-amber::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
+    .card-blue::before { background: linear-gradient(90deg, transparent, var(--blue), transparent); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; font-weight: 600; }
+    .card-icon { font-size: 18px; opacity: .95; }
+    .card-value {
+      margin-top: 8px;
+      font-family: "Rajdhani", "Cairo", sans-serif;
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 700;
+      line-height: 1;
+      direction: ltr;
+      text-align: right;
+      color: #fff7dd;
+      text-shadow: 0 0 28px rgba(245, 197, 66, .18);
+    }
+    .card-value.small { font-size: clamp(19px, 2.2vw, 24px); font-family: "Cairo", sans-serif; direction: rtl; }
+    .card-value.green { color: var(--green); text-shadow: 0 0 26px rgba(61, 245, 143, .2); }
+    .card-value.amber { color: var(--amber); text-shadow: 0 0 26px rgba(255, 184, 77, .2); }
+    .card-sub { margin-top: 7px; font-size: 12px; font-weight: 700; }
+    .card-sub.muted { color: var(--muted); font-weight: 500; }
+
+    /* ---------- Panels ---------- */
+    .panel {
+      background: linear-gradient(160deg, rgba(18, 16, 12, .96), rgba(9, 8, 7, .98));
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.025);
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .panel h2 { margin: 0; font-size: 18px; font-weight: 800; color: #fff4d6; display: flex; align-items: center; gap: 8px; }
+    .panel-sub { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot-green { background: var(--green); box-shadow: 0 0 12px rgba(61,245,143,.8); }
+    .dot-amber { background: var(--amber); box-shadow: 0 0 12px rgba(255,184,77,.8); }
+    .dot-red { background: var(--red); box-shadow: 0 0 12px rgba(255,93,108,.8); }
+    .dot-gold { background: var(--gold); box-shadow: 0 0 12px rgba(245,197,66,.8); }
+    .dot-blue { background: var(--blue); box-shadow: 0 0 12px rgba(111,211,255,.8); }
+    .dot-muted { background: var(--muted); }
+    .badge { padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; border: 1px solid transparent; }
+    .badge-green { color: #a9ffd2; background: rgba(61,245,143,.08); border-color: rgba(61,245,143,.25); }
+    .badge-amber { color: #ffe0a8; background: rgba(255,184,77,.08); border-color: rgba(255,184,77,.25); }
+    .two-col { display: grid; grid-template-columns: 1.05fr .95fr; gap: 18px; align-items: stretch; }
+    .two-col .panel { margin-bottom: 18px; }
+    .panel-danger { border-color: rgba(255, 93, 108, .22); }
+    .panel-info { border-color: rgba(111, 211, 255, .16); }
+
+    /* ---------- Tables ---------- */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid rgba(255,255,255,.05); text-align: right; white-space: nowrap; }
+    th { color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+    tbody tr { transition: background .15s ease; }
+    tbody tr:hover { background: rgba(245, 197, 66, .035); }
+    .num { direction: ltr; text-align: left; font-family: "Rajdhani", "Cairo", sans-serif; font-size: 16px; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .delta-up { color: var(--green); }
+    .delta-down { color: var(--red); }
+    .delta-flat { color: var(--muted); }
+    .delta-none { color: #5d5748; }
+    .delta-new { color: var(--blue); font-weight: 700; }
+
+    /* Leaderboard */
+    table.leaderboard th:first-child { width: 52px; text-align: center; }
+    .rank-cell { text-align: center; }
+    .medal {
+      display: inline-grid; place-items: center;
+      width: 30px; height: 30px; border-radius: 50%;
+      font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px;
+      color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+    }
+    .rank-1 .medal { color: #231600; background: linear-gradient(145deg, #fff0b8, var(--gold) 55%, #b07c10); border-color: #ffe9a6; box-shadow: 0 0 18px rgba(245,197,66,.4); }
+    .rank-2 .medal { color: #141414; background: linear-gradient(145deg, #ffffff, #c9ced6 55%, #7c838d); border-color: #eef2f7; }
+    .rank-3 .medal { color: #221006; background: linear-gradient(145deg, #ffc48d, #cf7a32 60%, #8a4a17); border-color: #ffd3a8; }
+    .rank-1 .player-name { color: var(--gold-2); }
+    .player-cell { display: flex; align-items: center; gap: 11px; }
+    .avatar {
+      width: 38px; height: 38px; flex: 0 0 38px;
+      display: grid; place-items: center;
+      border-radius: 12px;
+      font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px;
+      color: #241800;
+      background: linear-gradient(145deg, #ffe9a8, var(--gold) 55%, #b17d12);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 6px 16px rgba(245,197,66,.15);
+    }
+    .avatar-dim {
+      color: #c9c2b2;
+      background: linear-gradient(145deg, #2a2822, #171611);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: none;
+    }
+    .player-name { font-weight: 800; font-size: 14px; color: #fff8e8; }
+    .player-sub { margin-top: 3px; font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .grant-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      color: #e8d8ad;
+      background: rgba(245,197,66,.08);
+      border: 1px solid rgba(245,197,66,.16);
+      direction: ltr;
+      font-family: "Rajdhani", sans-serif;
+    }
+    .elo-now { color: #f2e4bd; font-weight: 700; }
+    .gain-cell { min-width: 130px; direction: ltr; text-align: left; }
+    .gain-value { color: var(--green); font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 20px; line-height: 1; }
+    .gain-bar { margin-top: 6px; height: 5px; border-radius: 99px; background: rgba(255,255,255,.06); overflow: hidden; }
+    .gain-bar span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1e9d5e, var(--green)); box-shadow: 0 0 12px rgba(61,245,143,.45); }
+    .last-cell { color: var(--muted); font-size: 12px; }
+    .big-delta { font-weight: 700; font-size: 20px; }
+
+    /* Sleepers */
+    .sleepers-list { display: grid; gap: 9px; max-height: 430px; overflow-y: auto; padding-inline-end: 4px; }
+    .sleeper-card {
+      display: flex; align-items: center; gap: 11px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.022);
+      border: 1px solid rgba(255,255,255,.055);
+      border-radius: 14px;
+    }
+    .sleeper-info { min-width: 0; flex: 1; }
+    .sleeper-name { font-size: 13px; font-weight: 700; color: #eee7d6; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sleeper-last { margin-top: 3px; font-size: 11px; color: var(--muted); }
+    .sleeper-elo { text-align: left; direction: ltr; font-family: "Rajdhani", sans-serif; line-height: 1; }
+    .sleeper-elo span { display: block; font-size: 18px; font-weight: 700; color: #d6cfbe; }
+    .sleeper-elo small { font-size: 9px; letter-spacing: 1.2px; color: var(--muted); }
+    .info-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .info-list li { position: relative; padding-inline-start: 18px; color: #cfc7b6; font-size: 13px; line-height: 1.8; }
+    .info-list li::before { content: "◆"; position: absolute; inset-inline-start: 0; top: 0; color: var(--gold); font-size: 9px; }
+    .info-list b { color: var(--gold-2); }
+
+    /* Matrix */
+    .legend { display: flex; gap: 12px; color: var(--muted); font-size: 11px; align-items: center; }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .lg { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
+    .lg-up { background: rgba(61,245,143,.55); }
+    .lg-down { background: rgba(255,93,108,.55); }
+    .lg-flat { background: rgba(255,255,255,.12); }
+    .interval-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 6px; }
+    .interval-chip {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: auto auto;
+      gap: 2px 8px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.06);
+      direction: ltr;
+      font-family: "Rajdhani", sans-serif;
+    }
+    .interval-chip.chip-up { border-color: rgba(61,245,143,.22); background: rgba(61,245,143,.045); }
+    .chip-time { color: var(--muted); font-size: 12px; }
+    .chip-delta { color: var(--text); font-weight: 700; font-size: 14px; text-align: right; }
+    .chip-sub { grid-column: 1 / -1; color: var(--muted); font-size: 10px; direction: rtl; font-family: "Cairo", sans-serif; }
+    .matrix-wrap { max-height: 66vh; overflow: auto; border: 1px solid rgba(255,255,255,.05); border-radius: 14px; }
+    table.matrix { width: auto; min-width: 100%; border-collapse: separate; border-spacing: 0; }
+    table.matrix th, table.matrix td { min-width: 74px; text-align: center; }
+    table.matrix .sticky {
+      position: sticky; right: 0; z-index: 3;
+      min-width: 158px; text-align: right;
+      background: #0d0c0a;
+      border-inline-end: 1px solid rgba(255,255,255,.06);
+    }
+    table.matrix thead th { position: sticky; top: 0; z-index: 4; background: #0d0c0a; }
+    table.matrix thead th.sticky { z-index: 5; }
+    .matrix-name { font-size: 13px; font-weight: 700; color: #f1ead9; direction: rtl; }
+    .matrix-elo { margin-top: 2px; font-family: "Rajdhani", sans-serif; font-size: 12px; color: var(--muted); direction: ltr; text-align: right; }
+    td.heat { font-weight: 700; }
+    td.heat.delta-up { background: rgba(61,245,143,.075); }
+    td.heat.delta-down { background: rgba(255,93,108,.075); }
+    td.heat.delta-flat { color: #5e584a; }
+    table.matrix .totals-row td { background: rgba(245,197,66,.045); font-weight: 700; border-top: 1px solid rgba(245,197,66,.14); }
+    table.matrix .totals-row td.sticky { background: #15120b; color: var(--gold-2); font-family: "Cairo", sans-serif; font-size: 12px; }
+
+    /* Empty / misc */
+    .empty-state { text-align: center; color: var(--muted); padding: 26px 12px; font-size: 13px; }
+    .empty-panel { text-align: center; padding: 40px 20px; }
+    .empty-icon { font-size: 40px; margin-bottom: 8px; }
+    code { background: #0b0a08; border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; color: var(--gold); }
+    .toast {
+      position: fixed; inset-inline: 0; bottom: 24px; margin: auto; width: fit-content; max-width: 92vw;
+      padding: 12px 18px; border-radius: 14px; z-index: 99;
+      background: #17130b; border: 1px solid rgba(245,197,66,.35);
+      color: #ffedbd; font-size: 13px; font-weight: 700;
+      box-shadow: 0 18px 50px rgba(0,0,0,.6);
+      opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.error { border-color: rgba(255,93,108,.45); color: #ffc4ca; }
+    .toast.success { border-color: rgba(61,245,143,.4); color: #bfffd9; }
+
+    footer { text-align: center; color: #7f7868; font-size: 12px; margin-top: 26px; line-height: 1.9; }
+    footer b { color: var(--gold); }
+
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+      .cards-mini { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 14px 10px 40px; }
+      .topbar { padding: 14px; border-radius: 18px; }
+      .brand-logo { width: 70px; height: 70px; border-radius: 18px; }
+      .top-actions { width: 100%; }
+      .btn-check { flex: 1; justify-content: center; }
+      .panel { padding: 14px; border-radius: 16px; }
+      .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .card { padding: 14px; }
+      .card-value { font-size: 26px; }
+      .avatar { width: 32px; height: 32px; flex-basis: 32px; font-size: 13px; }
+      th, td { padding: 9px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        __LOGO_TAG__
+        <div class="brand-text">
+          <h1>CHAMPIONZ</h1>
+          <div class="brand-sub"><b>ELO TRACKER</b> • GUILD MONITOR • __DATE__</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل ساعة</span>
+        <button class="btn-check" id="checkEloBtn" type="button" title="فحص Elo مباشر الآن">
+          <span class="btn-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          </span>
+          <span class="btn-label" id="checkEloLabel">فحص Elo الآن</span>
+        </button>
+      </div>
+    </header>
+
+    __BODY__
+
+    <footer>
+      <b>CHAMPIONZ ELO TRACKER</b> — بيانات جيلد ChampionZ من Electus Online<br>
+      المراقبة التلقائية كل ساعة • الفحص المباشر بيعرض أحدث Elo من السيرفر من غير ما يعدّل السجل المحفوظ
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script id="report-data" type="application/json">__REPORT_JSON__</script>
+  <script>
+  (function () {
+    "use strict";
+    var report = {};
+    try { report = JSON.parse(document.getElementById("report-data").textContent); } catch (e) { report = {}; }
+    var GUILD_URL = report.guild_url || "https://electus.online/en/guild/ChampionZ";
+    var btn = document.getElementById("checkEloBtn");
+    var label = document.getElementById("checkEloLabel");
+    var toastEl = document.getElementById("toast");
+    var livePanel = document.getElementById("livePanel");
+    var liveMeta = document.getElementById("liveMeta");
+    var liveCards = document.getElementById("liveCards");
+    var liveBody = document.getElementById("liveTableBody");
+    var closeLiveBtn = document.getElementById("closeLiveBtn");
+    var toastTimer = null;
+
+    function toast(msg, kind) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.className = "toast show " + (kind || "");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toastEl.className = "toast " + (kind || ""); }, 4200);
+    }
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+
+    function signed(n) {
+      if (n == null || isNaN(n)) return "—";
+      n = Number(n);
+      return n > 0 ? "+" + n : String(n);
+    }
+
+    function parseMembers(htmlText) {
+      var doc = new DOMParser().parseFromString(htmlText, "text/html");
+      var boxes = doc.querySelectorAll('div[class*="box-bg-"][class*="mb-2"]');
+      var members = [];
+      boxes.forEach(function (box) {
+        var link = box.querySelector('a[href*="/character/"]');
+        if (!link) return;
+        var cols2 = Array.prototype.slice.call(box.querySelectorAll(".col-2")).map(function (el) { return el.textContent.trim(); });
+        var cols3 = Array.prototype.slice.call(box.querySelectorAll(".col-3"));
+        if (cols2.length < 3) return;
+        var name = link.textContent.trim();
+        if (!name) return;
+        members.push({
+          character: name,
+          level: parseInt(cols2[0], 10) || null,
+          item_points: parseInt(cols2[1], 10) || null,
+          elo: parseInt(cols2[2], 10) || 0,
+          grant_name: cols3.length > 1 ? cols3[1].textContent.trim() : ""
+        });
+      });
+      return members;
+    }
+
+    function fetchText(url, timeoutMs) {
+      return new Promise(function (resolve, reject) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 9000);
+        fetch(url, { cache: "no-store", signal: ctrl.signal, headers: { "Accept": "text/html,application/json,*/*" } })
+          .then(function (res) {
+            clearTimeout(timer);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          })
+          .then(resolve)
+          .catch(function (err) { clearTimeout(timer); reject(err); });
+      });
+    }
+
+    function fetchLiveHtml() {
+      var encoded = encodeURIComponent(GUILD_URL);
+      // Google Translate proxy renders the page reliably; wrap it with CORS proxies.
+      var translateUrl = "https://electus-online.translate.goog/en/guild/ChampionZ?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en";
+      var encodedT = encodeURIComponent(translateUrl);
+      var candidates = [
+        { url: GUILD_URL, via: "direct" },
+        { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/get?url=" + encodedT, json: true, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins" },
+        { url: "https://api.codetabs.com/v1/proxy?quest=" + encodedT, via: "translate-proxy" },
+        { url: "https://api.codetabs.com/v1/proxy?quest=" + encoded, via: "codetabs" }
+      ];
+      var i = 0;
+      function next() {
+        if (i >= candidates.length) return Promise.resolve(null);
+        var c = candidates[i++];
+        return fetchText(c.url, c.json ? 8000 : 6500).then(function (text) {
+          if (c.json) {
+            try { text = JSON.parse(text).contents || ""; } catch (e) { text = ""; }
+          }
+          var members = /eth-guild-members|box-bg-/.test(text) ? parseMembers(text) : [];
+          if (members.length) return { html: text, members: members, via: c.via };
+          return next();
+        }).catch(function () { return next(); });
+      }
+      return next();
+    }
+
+    function baselineMap() {
+      var map = {};
+      (report.rows || []).forEach(function (r) {
+        if (r.prev_elo != null) map[r.character] = Number(r.prev_elo);
+        else if (r.elo != null) map[r.character] = Number(r.elo);
+      });
+      return map;
+    }
+
+    function showLive(result) {
+      if (!livePanel || !liveMeta || !liveCards || !liveBody) return;
+      var base = baselineMap();
+      var rows = result.members.map(function (m) {
+        var start = base.hasOwnProperty(m.character) ? base[m.character] : m.elo;
+        return {
+          character: m.character,
+          elo: m.elo,
+          start_elo: start,
+          delta: m.elo - start,
+          level: m.level,
+          grant_name: m.grant_name
+        };
+      }).sort(function (a, b) { return (b.delta - a.delta) || (b.elo - a.elo); });
+
+      var gainers = rows.filter(function (r) { return r.delta > 0; });
+      var sleepers = rows.filter(function (r) { return r.delta === 0; });
+      var totalElo = rows.reduce(function (s, r) { return s + r.elo; }, 0);
+      var totalDelta = rows.reduce(function (s, r) { return s + r.delta; }, 0);
+      var startTotal = rows.reduce(function (s, r) { return s + r.start_elo; }, 0);
+      var now = new Date();
+      var timeText = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      liveMeta.textContent = "آخر فحص مباشر: " + timeText + " • المصدر: " + result.via + " • " + rows.length + " عضو";
+      liveCards.innerHTML =
+        '<div class="card card-gold"><div class="card-top"><span>إجمالي Elo الآن</span><span class="card-icon">👑</span></div><div class="card-value">' + esc(totalElo) + '</div><div class="card-sub ' + (totalDelta > 0 ? "delta-up" : "delta-flat") + '">النهارده ' + esc(signed(totalDelta)) + ' (بداية اليوم ' + esc(startTotal) + ')</div></div>' +
+        '<div class="card card-green"><div class="card-top"><span>عملوا Elo النهارده</span><span class="card-icon">🔥</span></div><div class="card-value green">' + gainers.length + '</div><div class="card-sub muted">من ' + rows.length + ' عضو</div></div>' +
+        '<div class="card card-amber"><div class="card-top"><span>نايمين النهارده</span><span class="card-icon">🌙</span></div><div class="card-value amber">' + sleepers.length + '</div><div class="card-sub muted">مفيش Elo زيادة</div></div>';
+
+      liveBody.innerHTML = rows.map(function (r) {
+        var cls = r.delta > 0 ? "delta-up" : (r.delta < 0 ? "delta-down" : "delta-flat");
+        var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + '</span>' : '<span class="muted">—</span>';
+        return '<tr><td><div class="player-cell"><div class="avatar ' + (r.delta > 0 ? "" : "avatar-dim") + '">' + esc(String(r.character).slice(0, 2).toUpperCase()) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + ' ' + grant + '</div></div></div></td>' +
+          '<td class="num elo-now">' + esc(r.elo) + '</td>' +
+          '<td class="num ' + cls + ' big-delta">' + esc(signed(r.delta)) + '</td>' +
+          '<td>' + grant + '</td></tr>';
+      }).join("");
+
+      livePanel.style.display = "";
+      livePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      var elTotal = document.getElementById("statTotalElo");
+      var elAwake = document.getElementById("statAwake");
+      var elSleep = document.getElementById("statSleeping");
+      var elMembers = document.getElementById("statMembers");
+      var elUpdated = document.getElementById("statUpdated");
+      if (elTotal) elTotal.textContent = String(totalElo);
+      if (elAwake) elAwake.textContent = String(gainers.length);
+      if (elSleep) elSleep.textContent = String(sleepers.length);
+      if (elMembers) elMembers.textContent = String(rows.length);
+      if (elUpdated) elUpdated.textContent = timeText + " (مباشر)";
+    }
+
+    function resetButton(text) {
+      if (!btn || !label) return;
+      btn.disabled = false;
+      btn.classList.remove("loading");
+      label.textContent = text || "فحص Elo الآن";
+    }
+
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (btn.disabled) return;
+        btn.disabled = true;
+        btn.classList.add("loading");
+        label.textContent = "جاري الفحص...";
+        toast("جاري فحص Elo من موقع Electus...");
+
+        fetchLiveHtml().then(function (result) {
+          if (result) {
+            showLive(result);
+            resetButton("تم الفحص ✓");
+            toast("تم الفحص المباشر بنجاح — " + result.members.length + " عضو", "success");
+            setTimeout(function () { resetButton("فحص Elo الآن"); }, 2600);
+            return;
+          }
+          // Fallback: refresh the saved snapshot JSON next to the site.
+          return fetchText("./data/today.json?t=" + Date.now(), 5000).then(function (text) {
+            var saved = {};
+            try { saved = JSON.parse(text) || {}; } catch (e) { saved = {}; }
+            resetButton("فحص Elo الآن");
+            var when = saved.last_local ? String(saved.last_local).replace("T", " ").slice(0, 16) : "";
+            toast("الفحص المباشر مش متاح من المتصفح — آخر قراءة محفوظة" + (when ? " (" + when + ")" : ""), "error");
+          }).catch(function () {
+            resetButton("إعادة المحاولة");
+            toast("تعذر الفحص المباشر دلوقتي، حاول تاني بعد شوية", "error");
+          });
+        });
+      });
+    }
+
+    if (closeLiveBtn) {
+      closeLiveBtn.addEventListener("click", function () {
+        if (livePanel) livePanel.style.display = "none";
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
+"""
+
+
+def build_full_report(conn: sqlite3.Connection, date_str: str | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    report = reports.build_today_report(conn, date_str=date_str)
+    history = reports.build_history(conn, limit=72)
+    return report, history
+
+
+def make_handler(db_path: str):
+    from . import db
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, fmt: str, *args: Any) -> None:
+            return
+
+        def _send(self, code: int, body: bytes, content_type: str) -> None:
+            self.send_response(code)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def do_GET(self) -> None:  # noqa: N802
+            path = self.path.split("?", 1)[0]
+            try:
+                conn = db.connect(db_path)
+                try:
+                    report, history = build_full_report(conn)
+                finally:
+                    conn.close()
+
+                if path == "/api/today":
+                    payload = json.dumps(report, ensure_ascii=False, default=str).encode("utf-8")
+                    self._send(200, payload, "application/json; charset=utf-8")
+                    return
+                if path in ("/", "/index.html"):
+                    body = render_dashboard(report, history, auto_refresh=True).encode("utf-8")
+                    self._send(200, body, "text/html; charset=utf-8")
+                    return
+                self._send(404, b"Not found", "text/plain; charset=utf-8")
+            except Exception as exc:  # pragma: no cover
+                self._send(500, f"Error: {exc}".encode("utf-8"), "text/plain; charset=utf-8")
+
+    return Handler
+
+
+def serve(db_path: str, host: str = "127.0.0.1", port: int = 8765) -> None:
+    handler = make_handler(db_path)
+    server = ThreadingHTTPServer((host, port), handler)
+    print(f"Championz Elo dashboard: http://{host}:{port}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopping server...")
+    finally:
+        server.server_close()
+        time.sleep(0.1)
