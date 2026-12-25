@@ -188,6 +188,58 @@
       font-size: 12px;
     }
     .btn-ghost:hover { color: var(--text); border-color: var(--gold-dark); }
+    .guild-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, .38);
+      direction: ltr;
+    }
+    .guild-search:focus-within { border-color: var(--gold-dark); box-shadow: 0 0 0 3px rgba(245, 197, 66, .08); }
+    .guild-search input {
+      width: 150px;
+      min-width: 0;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font-family: "Rajdhani", "Cairo", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .4px;
+      padding: 7px 4px;
+    }
+    .guild-search input::placeholder { color: #8a8270; font-family: "Cairo", sans-serif; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+    .guild-search button {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      color: #1a1200;
+      font-size: 14px;
+      background: linear-gradient(135deg, var(--gold-2), #c9921a);
+      box-shadow: 0 4px 12px rgba(245, 197, 66, .2);
+    }
+    .guild-search button:hover { filter: brightness(1.08); }
+    .made-by {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 197, 66, .22);
+      background: rgba(245, 197, 66, .05);
+      color: var(--gold-2);
+      font-family: "Cinzel", "Cairo", serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
 
     /* ---------- Cards ---------- */
     .cards {
@@ -451,12 +503,10 @@
       </div>
       <div class="top-actions">
         <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل ~31 دقيقة</span>
-        <button class="btn-check" id="checkEloBtn" type="button" title="فحص Elo مباشر الآن">
-          <span class="btn-icon">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-          </span>
-          <span class="btn-label" id="checkEloLabel">فحص Elo الآن</span>
-        </button>
+        <form class="guild-search" id="guildForm" autocomplete="off" title="اكتب اسم أي جيلد وافحص الـ Elo بتاعه">
+          <input type="text" id="guildInput" maxlength="32" placeholder="اسم الجيلد..." value="ChampionZ" aria-label="اسم الجيلد" spellcheck="false">
+          <button type="submit" id="guildCheckBtn" aria-label="فحص الجيلد" title="فحص الجيلد">🔍</button>
+        </form>
       </div>
     </header>
 
@@ -771,7 +821,8 @@
               <li><b>إجمالي الزيادة:</b> مجموع زيادات كل اللاعبين النهارده — مش إجمالي Elo الجيلد.</li>
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت.</li>
               <li>مش بنعتمد على إجمالي Elo الجيلد لأنه بيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
-              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>، وزر الفحص بيعمل فحص مباشر فوري.</li>
+              <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>.</li>
+              <li>تقدر تكتب <b>اسم أي جيلد</b> في خانة البحث فوق واضغط 🔍 لفحص مباشر — أول فحص للجيلد الجديد بيتحفظ كبداية اليوم في المتصفح.</li>
               <li>آخر قراءة محفوظة: <b>2026-12-26 01:12</b></li>
             </ul>
           </section>
@@ -892,6 +943,7 @@
     <footer>
       <b>CHAMPIONZ ELO TRACKER</b> — بيانات جيلد ChampionZ من Electus Online<br>
       المراقبة التلقائية كل ~31 دقيقة • كل الأرقام = زيادة كل لاعب عن آخر ريسيت، مش إجمالي Elo الجيلد
+      <div class="made-by">Made by Reaper</div>
     </footer>
   </div>
 
@@ -902,9 +954,14 @@
     "use strict";
     var report = {};
     try { report = JSON.parse(document.getElementById("report-data").textContent); } catch (e) { report = {}; }
-    var GUILD_URL = report.guild_url || "https://electus.online/en/guild/ChampionZ";
+    var CURRENT_GUILD = report.guild || "ChampionZ";
+    var GUILD_BASE = "https://electus.online/en/guild/";
+    var TRANSLATE_BASE = "https://electus-online.translate.goog/en/guild/";
+    var TRANSLATE_SUFFIX = "?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en";
     var btn = document.getElementById("checkEloBtn");
     var label = document.getElementById("checkEloLabel");
+    var guildForm = document.getElementById("guildForm");
+    var guildInput = document.getElementById("guildInput");
     var toastEl = document.getElementById("toast");
     var livePanel = document.getElementById("livePanel");
     var liveMeta = document.getElementById("liveMeta");
@@ -971,13 +1028,15 @@
       });
     }
 
-    function fetchLiveHtml() {
-      var encoded = encodeURIComponent(GUILD_URL);
+    function fetchLiveHtml(guildName) {
+      var slug = encodeURIComponent(guildName);
+      var directUrl = GUILD_BASE + slug;
       // Google Translate proxy renders the page reliably; wrap it with CORS proxies.
-      var translateUrl = "https://electus-online.translate.goog/en/guild/ChampionZ?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en";
+      var translateUrl = TRANSLATE_BASE + slug + TRANSLATE_SUFFIX;
+      var encoded = encodeURIComponent(directUrl);
       var encodedT = encodeURIComponent(translateUrl);
       var candidates = [
-        { url: GUILD_URL, via: "direct" },
+        { url: directUrl, via: "direct" },
         { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy", retry: true },
         { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins", retry: true },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encodedT, via: "translate-proxy" },
@@ -1011,18 +1070,46 @@
       return next();
     }
 
-    function baselineMap() {
-      var map = {};
-      (report.rows || []).forEach(function (r) {
-        if (r.prev_elo != null) map[r.character] = Number(r.prev_elo);
-        else if (r.elo != null) map[r.character] = Number(r.elo);
-      });
-      return map;
+    function todayKey() {
+      var d = new Date();
+      return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
     }
 
-    function showLive(result) {
+    function loadBaseline(guildName) {
+      var isCurrent = String(guildName).toLowerCase() === String(CURRENT_GUILD).toLowerCase();
+      if (isCurrent) {
+        var map = {};
+        var any = false;
+        (report.rows || []).forEach(function (r) {
+          if (r.prev_elo != null) { map[r.character] = Number(r.prev_elo); any = true; }
+          else if (r.elo != null) { map[r.character] = Number(r.elo); any = true; }
+        });
+        if (any) return { map: map, fresh: false };
+      }
+      var key = "cz_baseline_v1:" + todayKey() + ":" + String(guildName).toLowerCase();
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw) return { map: JSON.parse(raw) || {}, fresh: false };
+      } catch (e) {}
+      return { map: null, fresh: true };
+    }
+
+    function saveBaseline(guildName, map) {
+      try {
+        localStorage.setItem("cz_baseline_v1:" + todayKey() + ":" + String(guildName).toLowerCase(), JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function showLive(result, guildName) {
       if (!livePanel || !liveMeta || !liveCards || !liveBody) return;
-      var base = baselineMap();
+      var baseInfo = loadBaseline(guildName);
+      var base = baseInfo.map;
+      var fresh = baseInfo.fresh;
+      if (fresh) {
+        base = {};
+        result.members.forEach(function (m) { base[m.character] = m.elo; });
+        saveBaseline(guildName, base);
+      }
       var rows = result.members.map(function (m) {
         var start = base.hasOwnProperty(m.character) ? base[m.character] : m.elo;
         return {
@@ -1040,7 +1127,8 @@
       var totalGain = gainers.reduce(function (s, r) { return s + r.delta; }, 0);
       var now = new Date();
       var timeText = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
-      liveMeta.textContent = "آخر فحص مباشر: " + timeText + " • المصدر: " + result.via + " • " + rows.length + " عضو";
+      liveMeta.textContent = "الجيلد: " + guildName + " • آخر فحص مباشر: " + timeText + " • المصدر: " + result.via + " • " + rows.length + " عضو" +
+        (fresh ? " • أول قراءة للجيلد ده النهارده (اتحفظت كبداية — افحص تاني بعد شوية)" : "");
       liveCards.innerHTML =
         '<div class="card card-gold"><div class="card-top"><span>إجمالي الزيادة النهارده</span><span class="card-icon">👑</span></div><div class="card-value">+' + esc(totalGain) + '</div><div class="card-sub muted">مجموع زيادات اللاعبين من آخر ريسيت</div></div>' +
         '<div class="card card-green"><div class="card-top"><span>زادوا Elo النهارده</span><span class="card-icon">🔥</span></div><div class="card-value green">' + gainers.length + '</div><div class="card-sub muted">من ' + rows.length + ' عضو</div></div>' +
@@ -1057,53 +1145,72 @@
       livePanel.style.display = "";
       livePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-      var elTotal = document.getElementById("statTotalGain");
-      var elAwake = document.getElementById("statAwake");
-      var elSleep = document.getElementById("statSleeping");
-      var elMembers = document.getElementById("statMembers");
-      var elUpdated = document.getElementById("statUpdated");
-      if (elTotal) elTotal.textContent = "+" + totalGain;
-      if (elAwake) elAwake.textContent = String(gainers.length);
-      if (elSleep) elSleep.textContent = String(sleepers.length);
-      if (elMembers) elMembers.textContent = String(rows.length);
-      if (elUpdated) elUpdated.textContent = timeText + " (مباشر)";
+      var isCurrentGuild = String(guildName).toLowerCase() === String(CURRENT_GUILD).toLowerCase();
+      if (isCurrentGuild) {
+        var elTotal = document.getElementById("statTotalGain");
+        var elAwake = document.getElementById("statAwake");
+        var elSleep = document.getElementById("statSleeping");
+        var elMembers = document.getElementById("statMembers");
+        var elUpdated = document.getElementById("statUpdated");
+        if (elTotal) elTotal.textContent = "+" + totalGain;
+        if (elAwake) elAwake.textContent = String(gainers.length);
+        if (elSleep) elSleep.textContent = String(sleepers.length);
+        if (elMembers) elMembers.textContent = String(rows.length);
+        if (elUpdated) elUpdated.textContent = timeText + " (مباشر)";
+      }
     }
 
-    function resetButton(text) {
-      if (!btn || !label) return;
-      btn.disabled = false;
-      btn.classList.remove("loading");
-      label.textContent = text || "فحص Elo الآن";
+    var liveBusy = false;
+
+    function setSearchBusy(busy) {
+      var searchBtn = document.getElementById("guildCheckBtn");
+      if (searchBtn) {
+        searchBtn.disabled = busy;
+        searchBtn.style.opacity = busy ? ".5" : "";
+      }
     }
 
-    if (btn) {
-      btn.addEventListener("click", function () {
-        if (btn.disabled) return;
-        btn.disabled = true;
-        btn.classList.add("loading");
-        label.textContent = "جاري الفحص...";
-        toast("جاري فحص Elo من موقع Electus...");
+    function currentGuildName() {
+      var value = guildInput ? String(guildInput.value || "").trim() : "";
+      value = value.replace(/[\/\\?#]+/g, " ").replace(/\s+/g, " ").trim();
+      return value || CURRENT_GUILD;
+    }
 
-        fetchLiveHtml().then(function (result) {
-          if (result) {
-            showLive(result);
-            resetButton("تم الفحص ✓");
-            toast("تم الفحص المباشر بنجاح — " + result.members.length + " عضو", "success");
-            setTimeout(function () { resetButton("فحص Elo الآن"); }, 2600);
-            return;
-          }
-          // Fallback: refresh the saved snapshot JSON next to the site.
-          return fetchText("./data/today.json?t=" + Date.now(), 5000).then(function (text) {
-            var saved = {};
-            try { saved = JSON.parse(text) || {}; } catch (e) { saved = {}; }
-            resetButton("فحص Elo الآن");
-            var when = saved.last_local ? String(saved.last_local).replace("T", " ").slice(0, 16) : "";
-            toast("الفحص المباشر مش متاح من المتصفح — آخر قراءة محفوظة" + (when ? " (" + when + ")" : ""), "error");
-          }).catch(function () {
-            resetButton("إعادة المحاولة");
-            toast("تعذر الفحص المباشر دلوقتي، حاول تاني بعد شوية", "error");
-          });
+    function runLiveCheck() {
+      if (liveBusy) return;
+      var guildName = currentGuildName();
+      liveBusy = true;
+      setSearchBusy(true);
+      toast("جاري فحص Elo جيلد " + guildName + " من موقع Electus...");
+
+      fetchLiveHtml(guildName).then(function (result) {
+        if (result) {
+          showLive(result, guildName);
+          toast("تم الفحص المباشر بنجاح — جيلد " + guildName + " (" + result.members.length + " عضو)", "success");
+          return;
+        }
+        // Fallback: refresh the saved snapshot JSON next to the site.
+        return fetchText("./data/today.json?t=" + Date.now(), 5000).then(function (text) {
+          var saved = {};
+          try { saved = JSON.parse(text) || {}; } catch (e) { saved = {}; }
+          var when = saved.last_local ? String(saved.last_local).replace("T", " ").slice(0, 16) : "";
+          var isCurrent = guildName.toLowerCase() === String(CURRENT_GUILD).toLowerCase();
+          toast(isCurrent
+            ? "الفحص المباشر مش متاح من المتصفح — آخر قراءة محفوظة" + (when ? " (" + when + ")" : "")
+            : "الفحص المباشر مش متاح دلوقتي — جرب تاني بعد شوية", "error");
+        }).catch(function () {
+          toast("تعذر الفحص المباشر دلوقتي، حاول تاني بعد شوية", "error");
         });
+      }).then(function () {
+        liveBusy = false;
+        setSearchBusy(false);
+      });
+    }
+
+    if (guildForm) {
+      guildForm.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        runLiveCheck();
       });
     }
 
