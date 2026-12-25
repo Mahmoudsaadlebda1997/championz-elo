@@ -295,6 +295,11 @@ def render_dashboard(
             <div class="card-value" id="statTotalGain">+{_e(report.get('total_gain_today') or 0)}</div>
             <div class="card-sub muted">مجموع زيادات اللاعبين من آخر ريسيت</div>
           </div>
+          <div class="card card-warn">
+            <div class="card-top"><span>إجمالي Elo الجيلد</span><span class="card-icon">⚠️</span></div>
+            <div class="card-value" id="statTotalElo">{_e(report.get('total_elo'))}</div>
+            <div class="card-sub warn-text">مش العدد الحقيقي — مجموع اللاعبين الظاهرين في الصفحة بس</div>
+          </div>
           <div class="card card-green">
             <div class="card-top"><span>زادوا Elo النهارده</span><span class="card-icon">🔥</span></div>
             <div class="card-value green" id="statAwake">{len(gainers)}</div>
@@ -368,7 +373,7 @@ def render_dashboard(
               <li><b>الزيادة:</b> الفرق بين Elo اللاعب دلوقتي وآخر قراءة قبل بداية اليوم (آخر ريسيت).</li>
               <li><b>إجمالي الزيادة:</b> مجموع زيادات كل اللاعبين النهارده — مش إجمالي Elo الجيلد.</li>
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت.</li>
-              <li>مش بنعتمد على إجمالي Elo الجيلد لأنه بيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
+              <li><b>إجمالي Elo الجيلد</b> المعروض <b>مش العدد الحقيقي</b> — ده مجموع اللاعبين اللي ظاهرين في صفحة الجيلد بس، وبيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
               <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>.</li>
               <li>تقدر تكتب <b>اسم أي جيلد</b> في خانة البحث فوق واضغط 🔍 لفحص مباشر — أول فحص للجيلد الجديد بيتحفظ كبداية اليوم في المتصفح.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
@@ -674,11 +679,13 @@ _TEMPLATE = """<!DOCTYPE html>
     /* ---------- Cards ---------- */
     .cards {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
       margin: 20px 0;
     }
-    .cards-mini { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 12px 0 18px; }
+    .cards-mini { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 18px; }
+    .card-warn::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
+    .warn-text { color: var(--amber); font-size: 11px; line-height: 1.6; }
     .card {
       position: relative;
       padding: 18px 18px 16px;
@@ -902,9 +909,9 @@ _TEMPLATE = """<!DOCTYPE html>
     footer b { color: var(--gold); }
 
     @media (max-width: 900px) {
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .two-col { grid-template-columns: 1fr; }
-      .cards-mini { grid-template-columns: 1fr; }
+      .cards-mini { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 560px) {
       .wrap { padding: 14px 10px 40px; }
@@ -944,7 +951,7 @@ _TEMPLATE = """<!DOCTYPE html>
 
     <footer>
       <b>CHAMPIONZ ELO TRACKER</b> — بيانات جيلد ChampionZ من Electus Online<br>
-      المراقبة التلقائية كل ~31 دقيقة • كل الأرقام = زيادة كل لاعب عن آخر ريسيت، مش إجمالي Elo الجيلد
+      المراقبة التلقائية كل ~31 دقيقة • كل أرقام الزيادة = زيادة كل لاعب عن آخر ريسيت • إجمالي Elo الجيلد المعروض <b>مش العدد الحقيقي</b>
       <div class="made-by">Made by Reaper</div>
     </footer>
   </div>
@@ -1127,12 +1134,14 @@ _TEMPLATE = """<!DOCTYPE html>
       var gainers = rows.filter(function (r) { return r.delta > 0; });
       var sleepers = rows.filter(function (r) { return r.delta === 0; });
       var totalGain = gainers.reduce(function (s, r) { return s + r.delta; }, 0);
+      var totalElo = rows.reduce(function (s, r) { return s + r.elo; }, 0);
       var now = new Date();
       var timeText = now.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
       liveMeta.textContent = "الجيلد: " + guildName + " • آخر فحص مباشر: " + timeText + " • المصدر: " + result.via + " • " + rows.length + " عضو" +
         (fresh ? " • أول قراءة للجيلد ده النهارده (اتحفظت كبداية — افحص تاني بعد شوية)" : "");
       liveCards.innerHTML =
         '<div class="card card-gold"><div class="card-top"><span>إجمالي الزيادة النهارده</span><span class="card-icon">👑</span></div><div class="card-value">+' + esc(totalGain) + '</div><div class="card-sub muted">مجموع زيادات اللاعبين من آخر ريسيت</div></div>' +
+        '<div class="card card-warn"><div class="card-top"><span>إجمالي Elo الجيلد</span><span class="card-icon">⚠️</span></div><div class="card-value">' + esc(totalElo) + '</div><div class="card-sub warn-text">مش العدد الحقيقي — مجموع اللاعبين الظاهرين بس</div></div>' +
         '<div class="card card-green"><div class="card-top"><span>زادوا Elo النهارده</span><span class="card-icon">🔥</span></div><div class="card-value green">' + gainers.length + '</div><div class="card-sub muted">من ' + rows.length + ' عضو</div></div>' +
         '<div class="card card-amber"><div class="card-top"><span>نايمين النهارده</span><span class="card-icon">🌙</span></div><div class="card-value amber">' + sleepers.length + '</div><div class="card-sub muted">مفيش Elo زيادة</div></div>';
 
@@ -1150,11 +1159,13 @@ _TEMPLATE = """<!DOCTYPE html>
       var isCurrentGuild = String(guildName).toLowerCase() === String(CURRENT_GUILD).toLowerCase();
       if (isCurrentGuild) {
         var elTotal = document.getElementById("statTotalGain");
+        var elTotalElo = document.getElementById("statTotalElo");
         var elAwake = document.getElementById("statAwake");
         var elSleep = document.getElementById("statSleeping");
         var elMembers = document.getElementById("statMembers");
         var elUpdated = document.getElementById("statUpdated");
         if (elTotal) elTotal.textContent = "+" + totalGain;
+        if (elTotalElo) elTotalElo.textContent = String(totalElo);
         if (elAwake) elAwake.textContent = String(gainers.length);
         if (elSleep) elSleep.textContent = String(sleepers.length);
         if (elMembers) elMembers.textContent = String(rows.length);
