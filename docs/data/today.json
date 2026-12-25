@@ -3,10 +3,10 @@
   "guild": "ChampionZ",
   "guild_url": "https://electus.online/en/guild/ChampionZ",
   "has_data": true,
-  "snapshots_count": 3,
+  "snapshots_count": 4,
   "first_at": "2026-12-26T00:35:27+02:00",
-  "last_at": "2026-12-26T00:56:09+02:00",
-  "last_local": "2026-12-26T00:56:09+02:00",
+  "last_at": "2026-12-26T00:58:05+02:00",
+  "last_local": "2026-12-26T00:58:05+02:00",
   "baseline_at": null,
   "member_count": 16,
   "total_elo": 93355,
@@ -440,7 +440,8 @@
     "labels": [
       "00:35",
       "00:35",
-      "00:56"
+      "00:56",
+      "00:58"
     ],
     "columns": [
       {
@@ -631,6 +632,69 @@
         "total_gain": 0,
         "gainers_count": 0,
         "sleepers_count": 16
+      },
+      {
+        "label": "00:58",
+        "snapshot_id": 4,
+        "captured_at_local": "2026-12-26T00:58:05+02:00",
+        "deltas": {
+          "6IX9INE": 0,
+          "Bardolph": 0,
+          "Bonjour": 0,
+          "BUM": 0,
+          "CLARO": 0,
+          "DevilMyCry": 0,
+          "Freya": 0,
+          "iAsR0CK": 0,
+          "JungleRules": 0,
+          "Kirus": 0,
+          "LeBlanc": 0,
+          "Lucifer": 0,
+          "MADA": 0,
+          "Reaper": 0,
+          "Simply1337": 0,
+          "SunEyeS": 0
+        },
+        "statuses": {
+          "6IX9INE": "same",
+          "Bardolph": "same",
+          "Bonjour": "same",
+          "BUM": "same",
+          "CLARO": "same",
+          "DevilMyCry": "same",
+          "Freya": "same",
+          "iAsR0CK": "same",
+          "JungleRules": "same",
+          "Kirus": "same",
+          "LeBlanc": "same",
+          "Lucifer": "same",
+          "MADA": "same",
+          "Reaper": "same",
+          "Simply1337": "same",
+          "SunEyeS": "same"
+        },
+        "elo_totals": {
+          "BUM": 9718,
+          "Lucifer": 9103,
+          "CLARO": 7899,
+          "Bonjour": 7314,
+          "Bardolph": 7109,
+          "Simply1337": 6238,
+          "Reaper": 6060,
+          "Freya": 5825,
+          "JungleRules": 5650,
+          "iAsR0CK": 5521,
+          "LeBlanc": 5193,
+          "Kirus": 4990,
+          "MADA": 4096,
+          "6IX9INE": 4051,
+          "DevilMyCry": 2842,
+          "SunEyeS": 1746
+        },
+        "guild_delta": 0,
+        "total_gain": 0,
+        "gainers_count": 0,
+        "sleepers_count": 16
       }
     ],
     "rows": [
@@ -640,9 +704,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -654,9 +720,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -668,9 +736,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -682,9 +752,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -696,9 +768,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -710,9 +784,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -724,9 +800,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -738,9 +816,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -752,9 +832,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -766,9 +848,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -780,9 +864,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -794,9 +880,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -808,9 +896,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -822,9 +912,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -836,9 +928,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -850,9 +944,11 @@
         "values": [
           0,
           0,
+          0,
           0
         ],
         "statuses": [
+          "same",
           "same",
           "same",
           "same"
@@ -874,6 +970,12 @@
       },
       {
         "label": "00:56",
+        "guild_delta": 0,
+        "total_gain": 0,
+        "gainers_count": 0
+      },
+      {
+        "label": "00:58",
         "guild_delta": 0,
         "total_gain": 0,
         "gainers_count": 0
