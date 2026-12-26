@@ -1045,5 +1045,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 70,
+    "at_local": "2026-12-26T21:43:53+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "21:00",
+    "total_elo": 103639,
+    "member_count": 16,
+    "delta": 481,
+    "gain": 481,
+    "top_gainer": {
+      "character": "LeBlanc",
+      "status": "up",
+      "delta": 95,
+      "prev_elo": 5878,
+      "elo": 5973,
+      "level": 106,
+      "item_points": 1254,
+      "grant_name": "Ethereal"
+    }
   }
 ]
