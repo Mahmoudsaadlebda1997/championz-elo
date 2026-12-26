@@ -186,6 +186,52 @@ def _last_gain_map(conn: sqlite3.Connection, up_to_snapshot_id: int) -> dict[str
     return last_gain
 
 
+def _apply_first_seen_baseline(
+    conn: sqlite3.Connection,
+    rows: list[dict[str, Any]],
+    start_snapshot_id: int,
+    latest_snapshot_id: int,
+) -> list[dict[str, Any]]:
+    """Give members who joined after the baseline a measured gain.
+
+    diff_members() marks anyone absent from the baseline snapshot as "new"
+    with delta=None, even if they gained Elo after first appearing (e.g. a
+    member who joined today and then earned points would wrongly stay at
+    zero gain). For those rows, use the member's earliest recorded Elo
+    inside the window as their personal baseline and reclassify by the
+    resulting delta. `is_new_member` preserves the fact that they joined
+    inside the window.
+    """
+    new_names = {r["character"] for r in rows if r.get("status") == "new"}
+    if not new_names:
+        return rows
+
+    first_seen: dict[str, Any] = {}
+    for snap in db.list_snapshots(conn):
+        if snap.id <= start_snapshot_id:
+            continue
+        if snap.id > latest_snapshot_id:
+            break
+        members = db.get_members(conn, snap.id)
+        for name in new_names:
+            if name not in first_seen and name in members:
+                first_seen[name] = members[name].get("elo")
+        if len(first_seen) == len(new_names):
+            break
+
+    for r in rows:
+        if r.get("status") != "new":
+            continue
+        r["is_new_member"] = True
+        first_elo = first_seen.get(r["character"])
+        if first_elo is None or r.get("elo") is None:
+            continue
+        r["prev_elo"] = first_elo
+        r["delta"] = int(r["elo"]) - int(first_elo)
+        r["status"] = "up" if r["delta"] > 0 else "down" if r["delta"] < 0 else "same"
+    return rows
+
+
 def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) -> dict[str, Any]:
     date_str = date_str or tz.local_now().strftime("%Y-%m-%d")
     today_snapshots = db.list_snapshots(conn, "local_date = ?", (date_str,))
@@ -220,6 +266,7 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
     start_members = db.get_members(conn, start.id)
     latest_members = db.get_members(conn, latest.id)
     diff_rows = diff_members(start_members, latest_members)
+    diff_rows = _apply_first_seen_baseline(conn, diff_rows, start.id, latest.id)
 
     last_gain = _last_gain_map(conn, latest.id)
     latest_dt = datetime.fromisoformat(latest.captured_at)
@@ -305,13 +352,14 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
         [r for r in present_rows if r["status"] == "down"],
         key=lambda r: (r["delta"] or 0, r["character"].lower()),
     )
-    # "same" plus "new" (joined after the baseline, so no recorded gain yet):
-    # counting new members as sleeping keeps gainers+sleepers == members.
+    # Members with no measured gain (including any still-unmeasured new
+    # member) count as sleeping so gainers+sleepers == members. New members
+    # who gained since first appearing were reclassified to "up" above.
     sleepers = sorted(
         [r for r in present_rows if r["status"] in ("same", "new")],
         key=lambda r: (-(r["elo"] or 0), r["character"].lower()),
     )
-    new_members = [r for r in present_rows if r["status"] == "new"]
+    new_members = [r for r in present_rows if r.get("is_new_member") or r["status"] == "new"]
     left_members = [r for r in rows if r["status"] == "left"]
 
     total_gain_today = sum(int(r["delta"] or 0) for r in gainers)
@@ -477,9 +525,10 @@ def build_daily_archive(conn: sqlite3.Connection, limit: int = 30) -> list[dict[
         baseline_members = db.get_members(conn, baseline.id)
         latest_members = db.get_members(conn, latest.id)
         rows = diff_members(baseline_members, latest_members)
+        rows = _apply_first_seen_baseline(conn, rows, baseline.id, latest.id)
         up = [r for r in rows if r["status"] == "up"]
         down = [r for r in rows if r["status"] == "down"]
-        same = [r for r in rows if r["status"] == "same"]
+        same = [r for r in rows if r["status"] in ("same", "new")]
         top = max(up, key=lambda r: r["delta"] or 0) if up else None
         days.append(
             {
@@ -507,6 +556,7 @@ def _period_rows(conn: sqlite3.Connection, start_snapshot: db.SnapshotRow, lates
     start_members = db.get_members(conn, start_snapshot.id)
     latest_members = db.get_members(conn, latest.id)
     diff_rows = diff_members(start_members, latest_members)
+    diff_rows = _apply_first_seen_baseline(conn, diff_rows, start_snapshot.id, latest.id)
     last_gain = _last_gain_map(conn, latest.id)
     latest_dt = datetime.fromisoformat(latest.captured_at)
     rows: list[dict[str, Any]] = []
@@ -570,8 +620,8 @@ def build_period_report(conn: sqlite3.Connection, days: int) -> dict[str, Any]:
         [r for r in present_rows if r["status"] == "down"],
         key=lambda r: (r["delta"] or 0, r["character"].lower()),
     )
-    # "same" plus "new" (joined after the baseline, so no recorded gain yet):
-    # counting new members as sleeping keeps gainers+sleepers == members.
+    # Members with no measured gain (including any still-unmeasured new
+    # member) count as sleeping so gainers+sleepers == members.
     sleepers = sorted(
         [r for r in present_rows if r["status"] in ("same", "new")],
         key=lambda r: (-(r["elo"] or 0), r["character"].lower()),
@@ -621,6 +671,7 @@ def build_player_daily(conn: sqlite3.Connection, limit: int = 7) -> dict[str, An
         baseline = baseline_before(date_str) or by_date[date_str][0]
         latest = by_date[date_str][-1]
         rows = diff_members(db.get_members(conn, baseline.id), db.get_members(conn, latest.id))
+        rows = _apply_first_seen_baseline(conn, rows, baseline.id, latest.id)
         gains_by_date[date_str] = {r["character"]: r["delta"] for r in rows}
 
     latest_snap = snapshots[-1]

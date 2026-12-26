@@ -11,7 +11,7 @@
   "member_count": 16,
   "total_elo": 94927,
   "total_elo_delta": 1572,
-  "total_gain_today": 3585,
+  "total_gain_today": 3826,
   "total_item_points": 20162,
   "gainers": [
     {
@@ -119,6 +119,20 @@
       "last_gain_delta": 28
     },
     {
+      "character": "Born",
+      "status": "up",
+      "delta": 241,
+      "prev_elo": 2736,
+      "elo": 2977,
+      "level": 104,
+      "item_points": 1213,
+      "grant_name": "",
+      "is_new_member": true,
+      "last_gain_at": "2026-12-26T05:40:10+02:00",
+      "last_gain_hours_ago": 0.2,
+      "last_gain_delta": 61
+    },
+    {
       "character": "BUM",
       "status": "up",
       "delta": 221,
@@ -211,31 +225,19 @@
       "last_gain_at": null,
       "last_gain_hours_ago": null,
       "last_gain_delta": null
-    },
-    {
-      "character": "Born",
-      "status": "new",
-      "delta": null,
-      "prev_elo": null,
-      "elo": 2977,
-      "level": 104,
-      "item_points": 1213,
-      "grant_name": "",
-      "last_gain_at": "2026-12-26T05:40:10+02:00",
-      "last_gain_hours_ago": 0.2,
-      "last_gain_delta": 61
     }
   ],
   "new_members": [
     {
       "character": "Born",
-      "status": "new",
-      "delta": null,
-      "prev_elo": null,
+      "status": "up",
+      "delta": 241,
+      "prev_elo": 2736,
       "elo": 2977,
       "level": 104,
       "item_points": 1213,
       "grant_name": "",
+      "is_new_member": true,
       "last_gain_at": "2026-12-26T05:40:10+02:00",
       "last_gain_hours_ago": 0.2,
       "last_gain_delta": 61
@@ -298,13 +300,14 @@
     },
     {
       "character": "Born",
-      "status": "new",
-      "delta": null,
-      "prev_elo": null,
+      "status": "up",
+      "delta": 241,
+      "prev_elo": 2736,
       "elo": 2977,
       "level": 104,
       "item_points": 1213,
       "grant_name": "",
+      "is_new_member": true,
       "last_gain_at": "2026-12-26T05:40:10+02:00",
       "last_gain_hours_ago": 0.2,
       "last_gain_delta": 61
@@ -3709,9 +3712,9 @@
   "daily_archive": [
     {
       "date": "2026-12-26",
-      "total_gain": 3585,
+      "total_gain": 3826,
       "net_delta": 0,
-      "gainers_count": 13,
+      "gainers_count": 14,
       "losers_count": 0,
       "sleepers_count": 2,
       "member_count": 16,
@@ -3736,7 +3739,7 @@
       "days": 1,
       "from_date": "2026-12-26",
       "to_date": "2026-12-26",
-      "total_gain": 3585,
+      "total_gain": 3826,
       "gainers": [
         {
           "character": "Freya",
@@ -3843,6 +3846,20 @@
           "last_gain_delta": 28
         },
         {
+          "character": "Born",
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
+          "elo": 2977,
+          "level": 104,
+          "item_points": 1213,
+          "grant_name": "",
+          "is_new_member": true,
+          "last_gain_at": "2026-12-26T05:40:10+02:00",
+          "last_gain_hours_ago": 0.2,
+          "last_gain_delta": 61
+        },
+        {
           "character": "BUM",
           "status": "up",
           "delta": 221,
@@ -3935,19 +3952,6 @@
           "last_gain_at": null,
           "last_gain_hours_ago": null,
           "last_gain_delta": null
-        },
-        {
-          "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
-          "elo": 2977,
-          "level": 104,
-          "item_points": 1213,
-          "grant_name": "",
-          "last_gain_at": "2026-12-26T05:40:10+02:00",
-          "last_gain_hours_ago": 0.2,
-          "last_gain_delta": 61
         }
       ],
       "rows": [
@@ -3992,13 +3996,14 @@
         },
         {
           "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
           "elo": 2977,
           "level": 104,
           "item_points": 1213,
           "grant_name": "",
+          "is_new_member": true,
           "last_gain_at": "2026-12-26T05:40:10+02:00",
           "last_gain_hours_ago": 0.2,
           "last_gain_delta": 61
@@ -4182,7 +4187,7 @@
       "days": 3,
       "from_date": "2026-12-24",
       "to_date": "2026-12-26",
-      "total_gain": 3585,
+      "total_gain": 3826,
       "gainers": [
         {
           "character": "Freya",
@@ -4289,6 +4294,20 @@
           "last_gain_delta": 28
         },
         {
+          "character": "Born",
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
+          "elo": 2977,
+          "level": 104,
+          "item_points": 1213,
+          "grant_name": "",
+          "is_new_member": true,
+          "last_gain_at": "2026-12-26T05:40:10+02:00",
+          "last_gain_hours_ago": 0.2,
+          "last_gain_delta": 61
+        },
+        {
           "character": "BUM",
           "status": "up",
           "delta": 221,
@@ -4381,19 +4400,6 @@
           "last_gain_at": null,
           "last_gain_hours_ago": null,
           "last_gain_delta": null
-        },
-        {
-          "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
-          "elo": 2977,
-          "level": 104,
-          "item_points": 1213,
-          "grant_name": "",
-          "last_gain_at": "2026-12-26T05:40:10+02:00",
-          "last_gain_hours_ago": 0.2,
-          "last_gain_delta": 61
         }
       ],
       "rows": [
@@ -4438,13 +4444,14 @@
         },
         {
           "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
           "elo": 2977,
           "level": 104,
           "item_points": 1213,
           "grant_name": "",
+          "is_new_member": true,
           "last_gain_at": "2026-12-26T05:40:10+02:00",
           "last_gain_hours_ago": 0.2,
           "last_gain_delta": 61
@@ -4628,7 +4635,7 @@
       "days": 7,
       "from_date": "2026-12-20",
       "to_date": "2026-12-26",
-      "total_gain": 3585,
+      "total_gain": 3826,
       "gainers": [
         {
           "character": "Freya",
@@ -4735,6 +4742,20 @@
           "last_gain_delta": 28
         },
         {
+          "character": "Born",
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
+          "elo": 2977,
+          "level": 104,
+          "item_points": 1213,
+          "grant_name": "",
+          "is_new_member": true,
+          "last_gain_at": "2026-12-26T05:40:10+02:00",
+          "last_gain_hours_ago": 0.2,
+          "last_gain_delta": 61
+        },
+        {
           "character": "BUM",
           "status": "up",
           "delta": 221,
@@ -4827,19 +4848,6 @@
           "last_gain_at": null,
           "last_gain_hours_ago": null,
           "last_gain_delta": null
-        },
-        {
-          "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
-          "elo": 2977,
-          "level": 104,
-          "item_points": 1213,
-          "grant_name": "",
-          "last_gain_at": "2026-12-26T05:40:10+02:00",
-          "last_gain_hours_ago": 0.2,
-          "last_gain_delta": 61
         }
       ],
       "rows": [
@@ -4884,13 +4892,14 @@
         },
         {
           "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
           "elo": 2977,
           "level": 104,
           "item_points": 1213,
           "grant_name": "",
+          "is_new_member": true,
           "last_gain_at": "2026-12-26T05:40:10+02:00",
           "last_gain_hours_ago": 0.2,
           "last_gain_delta": 61
@@ -5074,7 +5083,7 @@
       "days": 30,
       "from_date": "2026-11-27",
       "to_date": "2026-12-26",
-      "total_gain": 3585,
+      "total_gain": 3826,
       "gainers": [
         {
           "character": "Freya",
@@ -5181,6 +5190,20 @@
           "last_gain_delta": 28
         },
         {
+          "character": "Born",
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
+          "elo": 2977,
+          "level": 104,
+          "item_points": 1213,
+          "grant_name": "",
+          "is_new_member": true,
+          "last_gain_at": "2026-12-26T05:40:10+02:00",
+          "last_gain_hours_ago": 0.2,
+          "last_gain_delta": 61
+        },
+        {
           "character": "BUM",
           "status": "up",
           "delta": 221,
@@ -5273,19 +5296,6 @@
           "last_gain_at": null,
           "last_gain_hours_ago": null,
           "last_gain_delta": null
-        },
-        {
-          "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
-          "elo": 2977,
-          "level": 104,
-          "item_points": 1213,
-          "grant_name": "",
-          "last_gain_at": "2026-12-26T05:40:10+02:00",
-          "last_gain_hours_ago": 0.2,
-          "last_gain_delta": 61
         }
       ],
       "rows": [
@@ -5330,13 +5340,14 @@
         },
         {
           "character": "Born",
-          "status": "new",
-          "delta": null,
-          "prev_elo": null,
+          "status": "up",
+          "delta": 241,
+          "prev_elo": 2736,
           "elo": 2977,
           "level": 104,
           "item_points": 1213,
           "grant_name": "",
+          "is_new_member": true,
           "last_gain_at": "2026-12-26T05:40:10+02:00",
           "last_gain_hours_ago": 0.2,
           "last_gain_delta": 61
@@ -5603,6 +5614,16 @@
         }
       },
       {
+        "character": "Born",
+        "elo": 2977,
+        "level": 104,
+        "grant_name": "",
+        "total_gain": 241,
+        "days": {
+          "2026-12-26": 241
+        }
+      },
+      {
         "character": "BUM",
         "elo": 9939,
         "level": 107,
@@ -5660,16 +5681,6 @@
         "total_gain": 0,
         "days": {
           "2026-12-26": 0
-        }
-      },
-      {
-        "character": "Born",
-        "elo": 2977,
-        "level": 104,
-        "grant_name": "",
-        "total_gain": 0,
-        "days": {
-          "2026-12-26": null
         }
       },
       {
