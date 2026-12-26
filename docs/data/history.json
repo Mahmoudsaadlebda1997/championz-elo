@@ -688,5 +688,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 49,
+    "at_local": "2026-12-26T13:04:57+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "13:00",
+    "total_elo": 97161,
+    "member_count": 16,
+    "delta": 70,
+    "gain": 70,
+    "top_gainer": {
+      "character": "CLARO",
+      "status": "up",
+      "delta": 70,
+      "prev_elo": 8672,
+      "elo": 8742,
+      "level": 107,
+      "item_points": 1272,
+      "grant_name": "S5R"
+    }
   }
 ]
