@@ -221,5 +221,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 18,
+    "at_local": "2026-12-26T03:15:10+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "03:00",
+    "total_elo": 90656,
+    "member_count": 15,
+    "delta": -4884,
+    "gain": 106,
+    "top_gainer": {
+      "character": "iAsR0CK",
+      "status": "up",
+      "delta": 20,
+      "prev_elo": 5780,
+      "elo": 5800,
+      "level": 107,
+      "item_points": 1256,
+      "grant_name": "OROSPUCOCUGU"
+    }
   }
 ]
