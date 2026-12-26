@@ -1,4 +1,6 @@
-$ErrorActionPreference = "Stop"
+# Continue (not Stop): native git/python stderr lines must not abort the run;
+# every step checks $LASTEXITCODE explicitly and throws on real failures.
+$ErrorActionPreference = "Continue"
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
