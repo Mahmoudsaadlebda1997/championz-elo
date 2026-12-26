@@ -259,7 +259,7 @@ def render_dashboard(
         )
         awake_cells = "".join(f"<td class='num'>{_e(t.get('gainers_count'))}</td>" for t in t_totals)
         matrix_section = f"""
-        <section class="panel">
+        <section class="panel" id="matrixPanel">
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
@@ -285,7 +285,7 @@ def render_dashboard(
         </section>"""
     else:
         matrix_section = """
-        <section class="panel">
+        <section class="panel" id="matrixPanel">
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
@@ -324,6 +324,10 @@ def render_dashboard(
         </section>"""
     else:
         body_main = f"""
+        <div class="custom-banner" id="customBanner" style="display:none">
+          <span id="customBannerText"></span>
+          <a class="btn-ghost banner-back" href="./">رجوع لـ ChampionZ</a>
+        </div>
         <div class="filters" role="group" aria-label="فلتر الفترة">
           <button type="button" class="filter-btn active" data-period="1">النهارده</button>
           <button type="button" class="filter-btn" data-period="3">آخر 3 أيام</button>
@@ -411,14 +415,14 @@ def render_dashboard(
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت — والعضو الجديد اللي لسه منضم للجيلد بيتحسب نايم لأنه مفيش له قراءة قبل كده، فالعدد دايمًا = اللي زادوا + النايمين.</li>
               <li><b>إجمالي Elo الجيلد</b> المعروض <b>مش العدد الحقيقي</b> — ده مجموع اللاعبين اللي ظاهرين في صفحة الجيلد بس، وبيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
               <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>.</li>
-              <li>تقدر تكتب <b>اسم أي جيلد</b> في خانة البحث فوق واضغط 🔍 لفحص مباشر — أول فحص للجيلد الجديد بيتحفظ كبداية اليوم في المتصفح.</li>
+              <li>اكتب <b>اسم أي جيلد</b> في الخانة فوق واضغط 🔍 — الموقع كله بيتحول للجيلد ده (الكروت والقوائم والفلاتر)، وبياناته بتتحدث من متصفحك وتتحفظ محليًا كل مرة تفتحه. اكتب ChampionZ عشان ترجع للموقع الأصلي.</li>
               <li>فلاتر <b>النهارده / آخر 3 أيام / آخر أسبوع</b> فوق بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
             </ul>
           </section>
         </div>
 
-        <section class="panel">
+        <section class="panel" id="dailyArchivePanel">
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-gold"></span> إجمالي اللي زاد كل يوم</h2>
@@ -433,7 +437,7 @@ def render_dashboard(
           </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="playerDailyPanel">
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-gold"></span> زيادة كل لاعب كل يوم</h2>
@@ -450,7 +454,7 @@ def render_dashboard(
 
         {matrix_section}
 
-        <section class="panel">
+        <section class="panel" id="historyPanel">
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-muted"></span> آخر القراءات</h2>
@@ -757,6 +761,13 @@ _TEMPLATE = """<!DOCTYPE html>
       box-shadow: 0 4px 14px rgba(245, 197, 66, .25);
     }
     .filter-note { color: var(--muted); font-size: 12px; margin-inline-start: 4px; }
+    .custom-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin: 16px 0 0; padding: 12px 16px; border-radius: 14px;
+      border: 1px solid rgba(245,197,66,.35); background: rgba(245,197,66,.07);
+      color: var(--gold-2); font-size: 13px; font-weight: 700;
+    }
+    .custom-banner .banner-back { color: var(--gold-2); text-decoration: none; }
     .card-warn::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
     .warn-text { color: var(--amber); font-size: 11px; line-height: 1.6; }
     .card {
@@ -1068,15 +1079,15 @@ _TEMPLATE = """<!DOCTYPE html>
       <div class="brand">
         __LOGO_TAG__
         <div class="brand-text">
-          <h1>CHAMPIONZ</h1>
+          <h1 id="brandGuild">CHAMPIONZ</h1>
           <div class="brand-sub"><b>ELO TRACKER</b> • GUILD MONITOR • __DATE__</div>
         </div>
       </div>
       <div class="top-actions">
         <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل ~31 دقيقة</span>
-        <form class="guild-search" id="guildForm" autocomplete="off" title="اكتب اسم أي جيلد وافحص الـ Elo بتاعه">
+        <form class="guild-search" id="guildForm" autocomplete="off" title="اكتب اسم الجيلد والموقع كله هيبقى بتاعه">
           <input type="text" id="guildInput" maxlength="32" placeholder="اسم الجيلد..." value="__GUILD_INPUT__" aria-label="اسم الجيلد" spellcheck="false">
-          <button type="submit" id="guildCheckBtn" aria-label="فحص الجيلد" title="فحص الجيلد">🔍</button>
+          <button type="submit" id="guildCheckBtn" aria-label="فتح الجيلد" title="فتح الجيلد">🔍</button>
         </form>
       </div>
     </header>
@@ -1412,8 +1423,222 @@ _TEMPLATE = """<!DOCTYPE html>
     }
 
     document.querySelectorAll(".filter-btn").forEach(function (b) {
-      b.addEventListener("click", function () { renderPeriod(b.getAttribute("data-period")); });
+      b.addEventListener("click", function () {
+        var key = String(b.getAttribute("data-period"));
+        if (customState.active) renderCustomPeriod(parseInt(key, 10));
+        else renderPeriod(key);
+      });
     });
+
+    /* ---------- Custom guild mode (?guild=Name) ----------
+       The whole dashboard becomes the typed guild: members are fetched live
+       through the proxy rotation and every successful fetch is stored as a
+       localStorage snapshot, so today/3-days/week gains accumulate per
+       browser over time. ChampionZ (no param) keeps the server data. */
+    var customState = { active: false, guild: null, members: [] };
+
+    function customStoreKey(name) {
+      return "cz_guildSnap_v1:" + String(name).toLowerCase();
+    }
+
+    function loadCustomStore(name) {
+      try {
+        var raw = localStorage.getItem(customStoreKey(name));
+        var parsed = raw ? JSON.parse(raw) : null;
+        if (parsed && Array.isArray(parsed.snapshots)) return parsed;
+      } catch (e) {}
+      return { snapshots: [] };
+    }
+
+    function saveCustomStore(name, store) {
+      try {
+        store.snapshots = store.snapshots.slice(-400);
+        localStorage.setItem(customStoreKey(name), JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function periodWindowStart(days) {
+      var d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() - (days - 1));
+      return d;
+    }
+
+    function fmtDateTime(ts) {
+      var d = new Date(ts);
+      function p(n) { return ("0" + n).slice(-2); }
+      return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+    }
+
+    function customBaseline(store, days) {
+      var ts = periodWindowStart(days).getTime();
+      var snaps = store.snapshots;
+      for (var i = 0; i < snaps.length; i++) {
+        if (snaps[i].t >= ts) return snaps[i].members || {};
+      }
+      return snaps.length ? (snaps[0].members || {}) : {};
+    }
+
+    function customWindowCount(store, days) {
+      var ts = periodWindowStart(days).getTime();
+      var n = 0;
+      store.snapshots.forEach(function (s) { if (s.t >= ts) n++; });
+      return n;
+    }
+
+    function customLastGain(store, name) {
+      var snaps = store.snapshots;
+      var result = null;
+      for (var i = 1; i < snaps.length; i++) {
+        var prev = snaps[i - 1].members[name];
+        var cur = snaps[i].members[name];
+        if (prev != null && cur != null && cur > prev) result = { t: snaps[i].t, delta: cur - prev };
+      }
+      return result;
+    }
+
+    function renderCustomPeriod(days) {
+      var store = loadCustomStore(customState.guild);
+      var base = customBaseline(store, days);
+      var labels = PERIOD_LABELS[String(days)] || PERIOD_LABELS["1"];
+      var rows = customState.members.map(function (m) {
+        var has = base.hasOwnProperty(m.character);
+        var startElo = has ? base[m.character] : m.elo;
+        return {
+          character: m.character, elo: m.elo, level: m.level,
+          grant_name: m.grant_name || "", delta: m.elo - startElo, isNew: !has
+        };
+      });
+      var gainers = rows.filter(function (r) { return r.delta > 0; }).sort(function (a, b) { return b.delta - a.delta; });
+      var sleepers = rows.filter(function (r) { return r.delta <= 0; }).sort(function (a, b) { return b.elo - a.elo; });
+      var totalGain = gainers.reduce(function (s, r) { return s + r.delta; }, 0);
+      var totalElo = rows.reduce(function (s, r) { return s + r.elo; }, 0);
+      var maxDelta = gainers.length ? gainers[0].delta : 0;
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+      setText("statTotalGainLabel", labels.total);
+      setText("statTotalGainSub", "مجموع زيادات اللاعبين في الفترة");
+      setText("statTotalGain", "+" + totalGain);
+      var elTotalElo = document.getElementById("statTotalElo");
+      if (elTotalElo) elTotalElo.textContent = String(totalElo);
+      setText("statAwakeLabel", labels.awake);
+      setText("statAwake", String(gainers.length));
+      setText("statSleepingLabel", labels.sleeping);
+      setText("statSleeping", String(sleepers.length));
+      var elMembers = document.getElementById("statMembers");
+      if (elMembers) elMembers.textContent = String(rows.length);
+      setText("statSnapshots", customWindowCount(store, days) + " قراءة محفوظة في متصفحك بالفترة");
+      var startD = periodWindowStart(days);
+      function p2(n) { return ("0" + n).slice(-2); }
+      var fromStr = startD.getFullYear() + "-" + p2(startD.getMonth() + 1) + "-" + p2(startD.getDate());
+      var nowD = new Date();
+      var toStr = nowD.getFullYear() + "-" + p2(nowD.getMonth() + 1) + "-" + p2(nowD.getDate());
+      setText("periodNote", "الفترة: من " + fromStr + " إلى " + toStr + " • البيانات: فحوصات متصفحك المحفوظة");
+
+      var body = document.getElementById("gainersBody");
+      if (body) {
+        if (gainers.length) {
+          body.innerHTML = gainers.map(function (r, i) {
+            var rankCls = i < 3 ? " rank-" + (i + 1) : "";
+            var pct = maxDelta > 0 ? Math.round((r.delta / maxDelta) * 100) : 0;
+            var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + "</span>" : '<span class="muted">—</span>';
+            var lg = customLastGain(store, r.character);
+            var lastText = lg ? fmtDateTime(lg.t) + " (+" + lg.delta + ")" : "—";
+            return '<tr class="lb-row' + rankCls + '"><td class="rank-cell"><span class="medal">' + (i + 1) + '</span></td>' +
+              '<td><div class="player-cell"><div class="avatar">' + esc(initials(r.character)) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + " " + grant + "</div></div></div></td>" +
+              '<td class="gain-cell"><div class="gain-value">+' + esc(r.delta) + '</div><div class="gain-bar"><span style="width:' + pct + '%"></span></div></td>' +
+              '<td class="last-cell">' + esc(lastText) + "</td></tr>";
+          }).join("");
+        } else {
+          body.innerHTML = '<tr><td colspan="4" class="empty-state">لسه محدش زاد Elo في الفترة دي — افحص تاني بعد شوية وهيتحسب من أول قراءة</td></tr>';
+        }
+      }
+      setText("gainersTitle", labels.gainers);
+      setText("gainersBadge", gainers.length + " لاعب زاد");
+
+      var list = document.getElementById("sleepersList");
+      if (list) {
+        if (sleepers.length) {
+          list.innerHTML = sleepers.map(function (r) {
+            var lg = customLastGain(store, r.character);
+            var last = r.isNew ? "لسه منضم للجيلد" : (lg ? fmtDateTime(lg.t) + " (+" + lg.delta + ")" : "مفيش زيادة مسجلة");
+            var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + "</span>" : "";
+            return '<div class="sleeper-card"><div class="avatar avatar-dim">' + esc(initials(r.character)) + '</div><div class="sleeper-info"><div class="sleeper-name">' + esc(r.character) + " " + grant + '</div><div class="sleeper-last">آخر زيادة: ' + esc(last) + '</div></div><div class="sleeper-elo"><span class="delta-flat">0</span><small>زيادة</small></div></div>';
+          }).join("");
+        } else {
+          list.innerHTML = '<div class="empty-state">مفيش حد نايم في الفترة دي — الجيلد كله شغال 🔥</div>';
+        }
+      }
+      setText("sleepersTitle", labels.sleepers);
+      setText("sleepersBadge", sleepers.length + " نايم");
+
+      document.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.classList.toggle("active", String(b.getAttribute("data-period")) === String(days));
+      });
+    }
+
+    function setBannerText(text) {
+      var el = document.getElementById("customBannerText");
+      if (el) el.textContent = text;
+    }
+
+    function runCustomGuild(name) {
+      customState.active = true;
+      customState.guild = name;
+      var banner = document.getElementById("customBanner");
+      if (banner) banner.style.display = "";
+      setBannerText("وضع الجيلد المخصص: " + name + " — الموقع كله بقى بتاع الجيلد ده، والبيانات بتتحدث من متصفحك وتتحفظ محفوظة كل مرة تفتحه");
+      var brand = document.getElementById("brandGuild");
+      if (brand) brand.textContent = String(name).toUpperCase();
+      document.title = name + " Elo Tracker — ChampionZ Monitor";
+      ["dailyArchivePanel", "playerDailyPanel", "matrixPanel", "historyPanel"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      });
+      if (guildInput) guildInput.value = name;
+      toast("جاري تحميل بيانات جيلد " + name + " من Electus...");
+
+      fetchLiveHtml(name).then(function (result) {
+        if (result && result.members.length) {
+          customState.members = result.members;
+          var store = loadCustomStore(name);
+          var map = {};
+          result.members.forEach(function (m) { map[m.character] = m.elo; });
+          store.snapshots.push({ t: Date.now(), members: map });
+          saveCustomStore(name, store);
+          renderCustomPeriod(1);
+          var latest = store.snapshots[store.snapshots.length - 1];
+          var elUpdated = document.getElementById("statUpdated");
+          if (elUpdated) elUpdated.textContent = fmtDateTime(latest.t);
+          toast("تم تحميل جيلد " + name + " (" + result.members.length + " عضو) — كل الأرقام دلوقتي بتاعة الجيلد ده", "success");
+          return;
+        }
+        var store2 = loadCustomStore(name);
+        if (store2.snapshots.length) {
+          var latest2 = store2.snapshots[store2.snapshots.length - 1];
+          customState.members = Object.keys(latest2.members).map(function (n) {
+            return { character: n, elo: latest2.members[n], level: null, grant_name: "" };
+          });
+          renderCustomPeriod(1);
+          var elUpdated2 = document.getElementById("statUpdated");
+          if (elUpdated2) elUpdated2.textContent = fmtDateTime(latest2.t);
+          setBannerText("وضع الجيلد المخصص: " + name + " — البروكسيات مضغوطة دلوقتي، معروضة آخر قراءة محفوظة (" + fmtDateTime(latest2.t) + ")");
+          toast("البروكسيات مضغوطة دلوقتي — معروضة آخر قراءة محفوظة", "error");
+        } else {
+          setBannerText("وضع الجيلد المخصص: " + name + " — تعذر جلب البيانات دلوقتي (البروكسيات المجانية مضغوطة)، جرب تاني بعد شوية");
+          toast("تعذر تحميل جيلد " + name + " دلوقتي — جرب تاني بعد شوية", "error");
+        }
+      });
+    }
+
+    (function initGuildParam() {
+      var params = new URLSearchParams(window.location.search);
+      var g = String(params.get("guild") || "").trim();
+      if (g && g.toLowerCase() !== String(CURRENT_GUILD).toLowerCase()) runCustomGuild(g);
+    })();
 
     var liveBusy = false;
 
@@ -1465,7 +1690,14 @@ _TEMPLATE = """<!DOCTYPE html>
     if (guildForm) {
       guildForm.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        runLiveCheck();
+        // Typing a guild name switches the whole site to that guild
+        // (?guild=Name). ChampionZ returns to the server-tracked dashboard.
+        var name = currentGuildName();
+        if (name.toLowerCase() === String(CURRENT_GUILD).toLowerCase()) {
+          window.location.href = window.location.pathname;
+        } else {
+          window.location.href = window.location.pathname + "?guild=" + encodeURIComponent(name);
+        }
       });
     }
 
