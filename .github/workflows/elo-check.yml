@@ -53,17 +53,23 @@ jobs:
             git push
           fi
 
-      # GitHub-only self-chain: scheduled runs have repeatedly been dropped by
-      # GitHub's scheduler for this repo (0 schedule events ever), so each
-      # manually dispatched run waits ~25 min and dispatches the next run.
-      # Push-triggered runs do not chain. The cron schedule above remains as
-      # a backup one-off collect if it ever fires.
+      # GitHub-only self-chain: GitHub's scheduler drops most cron slots for
+      # this repo, so every dispatch/schedule run waits ~25 min and then
+      # dispatches the next run itself. always() keeps the chain alive even
+      # if collect fails; the dispatch is retried to survive API flakes.
+      # Push-triggered runs do not chain (code pushes re-dispatch manually).
       - name: Wait for next Electus update window
-        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+        if: ${{ always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
         run: sleep 1500
 
       - name: Schedule next check
-        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
+        if: ${{ always() && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run elo-check.yml --ref main --repo ${{ github.repository }}
+        run: |
+          for attempt in 1 2 3; do
+            gh workflow run elo-check.yml --ref main --repo ${{ github.repository }} && exit 0
+            echo "dispatch attempt $attempt failed, retrying in 20s..."
+            sleep 20
+          done
+          gh workflow run elo-check.yml --ref main --repo ${{ github.repository }}
