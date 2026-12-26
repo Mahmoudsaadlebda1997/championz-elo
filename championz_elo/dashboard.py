@@ -328,6 +328,7 @@ def render_dashboard(
           <button type="button" class="filter-btn active" data-period="1">النهارده</button>
           <button type="button" class="filter-btn" data-period="3">آخر 3 أيام</button>
           <button type="button" class="filter-btn" data-period="7">آخر أسبوع</button>
+          <button type="button" class="filter-btn" data-period="30">آخر شهر</button>
           <span class="filter-note" id="periodNote">الفترة: من آخر ريسيت النهارده لحد دلوقتي</span>
         </div>
         <section class="cards">
@@ -364,7 +365,13 @@ def render_dashboard(
               <h2><span class="dot dot-green"></span> <span id="gainersTitle">اللي زادوا Elo النهارده</span></h2>
               <p class="panel-sub" id="gainersSub">ترتيب من الأكثر زيادة عن آخر ريسيت</p>
             </div>
-            <span class="badge badge-green" id="gainersBadge">{len(gainers)} لاعب زاد</span>
+            <div class="lb-head-tools">
+              <span class="badge badge-green" id="gainersBadge">{len(gainers)} لاعب زاد</span>
+              <div class="sort-toggle" role="group" aria-label="ترتيب اللاعبين">
+                <button type="button" class="sort-btn active" data-sort="desc">الأعلى زيادة</button>
+                <button type="button" class="sort-btn" data-sort="asc">الأقل زيادة</button>
+              </div>
+            </div>
           </div>
           <div class="table-wrap">
             <table class="leaderboard">
@@ -399,7 +406,7 @@ def render_dashboard(
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت — والعضو الجديد اللي لسه منضم للجيلد بيتحسب نايم لأنه مفيش له قراءة قبل كده، فالعدد دايمًا = اللي زادوا + النايمين.</li>
               <li><b>إجمالي Elo الجيلد</b> المعروض <b>مش العدد الحقيقي</b> — ده مجموع اللاعبين اللي ظاهرين في صفحة الجيلد بس، وبيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
               <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>.</li>
-              <li>فلاتر <b>النهارده / آخر 3 أيام / آخر أسبوع</b> فوق بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
+              <li>فلاتر <b>النهارده / آخر 3 أيام / آخر أسبوع / آخر شهر</b> فوق بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وزرّي <b>الأعلى زيادة / الأقل زيادة</b> بيرتّبوا جدول اللاعبين. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
             </ul>
           </section>
@@ -704,6 +711,26 @@ _TEMPLATE = """<!DOCTYPE html>
       box-shadow: 0 4px 14px rgba(245, 197, 66, .25);
     }
     .filter-note { color: var(--muted); font-size: 12px; margin-inline-start: 4px; }
+    .lb-head-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sort-toggle { display: flex; gap: 6px; }
+    .sort-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, .35);
+      color: var(--muted);
+      font-family: "Cairo", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .sort-btn:hover { color: var(--text); border-color: var(--gold-dark); }
+    .sort-btn.active {
+      color: #1a1200;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--gold-2), #c9921a);
+    }
     .card-warn::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
     .warn-text { color: var(--amber); font-size: 11px; line-height: 1.6; }
     .card {
@@ -1005,8 +1032,12 @@ _TEMPLATE = """<!DOCTYPE html>
     var PERIOD_LABELS = {
       "1": { total: "إجمالي الزيادة النهارده", awake: "زادوا Elo النهارده", sleeping: "نايمين النهارده", gainers: "اللي زادوا Elo النهارده", sleepers: "نايمين النهارده" },
       "3": { total: "إجمالي الزيادة آخر 3 أيام", awake: "زادوا Elo آخر 3 أيام", sleeping: "نايمين آخر 3 أيام", gainers: "اللي زادوا Elo آخر 3 أيام", sleepers: "نايمين آخر 3 أيام" },
-      "7": { total: "إجمالي الزيادة آخر أسبوع", awake: "زادوا Elo آخر أسبوع", sleeping: "نايمين آخر أسبوع", gainers: "اللي زادوا Elo آخر أسبوع", sleepers: "نايمين آخر أسبوع" }
+      "7": { total: "إجمالي الزيادة آخر أسبوع", awake: "زادوا Elo آخر أسبوع", sleeping: "نايمين آخر أسبوع", gainers: "اللي زادوا Elo آخر أسبوع", sleepers: "نايمين آخر أسبوع" },
+      "30": { total: "إجمالي الزيادة آخر شهر", awake: "زادوا Elo آخر شهر", sleeping: "نايمين آخر شهر", gainers: "اللي زادوا Elo آخر شهر", sleepers: "نايمين آخر شهر" }
     };
+
+    var currentPeriod = "1";
+    var currentSort = "desc";
 
     function initials(name) {
       var clean = String(name || "").replace(/[^a-zA-Z0-9]/g, "");
@@ -1024,6 +1055,7 @@ _TEMPLATE = """<!DOCTYPE html>
       var periods = report.periods || {};
       var p = periods[key];
       if (!p) return;
+      currentPeriod = key;
       var labels = PERIOD_LABELS[key] || PERIOD_LABELS["1"];
       var gainers = p.gainers || [];
       var sleepers = p.sleepers || [];
@@ -1046,16 +1078,36 @@ _TEMPLATE = """<!DOCTYPE html>
       setText("statSnapshots", (p.snapshots_count || 0) + " قراءة في الفترة");
       setText("periodNote", "الفترة: من " + (p.from_date || "") + " إلى " + (p.to_date || ""));
 
+      var asc = currentSort === "asc";
+      var displayRows;
+      if (asc) {
+        displayRows = (p.rows || []).filter(function (r) { return r.status !== "left"; }).map(function (r) {
+          return {
+            character: r.character, level: r.level, grant_name: r.grant_name,
+            delta: r.delta == null ? 0 : Number(r.delta),
+            last_gain_at: r.last_gain_at, last_gain_hours_ago: r.last_gain_hours_ago
+          };
+        }).sort(function (a, b) { return (a.delta - b.delta) || a.character.toLowerCase().localeCompare(b.character.toLowerCase()); });
+      } else {
+        displayRows = gainers;
+      }
+      var maxAbs = 0;
+      displayRows.forEach(function (r) { var a = Math.abs(r.delta || 0); if (a > maxAbs) maxAbs = a; });
+
       var body = document.getElementById("gainersBody");
       if (body) {
-        if (gainers.length) {
-          body.innerHTML = gainers.map(function (r, i) {
-            var rankCls = i < 3 ? " rank-" + (i + 1) : "";
-            var pct = maxDelta > 0 ? Math.round(((r.delta || 0) / maxDelta) * 100) : 0;
+        if (displayRows.length) {
+          body.innerHTML = displayRows.map(function (r, i) {
+            var rankCls = (!asc && i < 3) ? " rank-" + (i + 1) : "";
+            var pct = maxAbs > 0 ? Math.round((Math.abs(r.delta || 0) / maxAbs) * 100) : 0;
             var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + "</span>" : '<span class="muted">—</span>';
+            var gainHtml;
+            if ((r.delta || 0) > 0) gainHtml = '<div class="gain-value">+' + esc(r.delta) + "</div>";
+            else if ((r.delta || 0) < 0) gainHtml = '<div class="gain-value delta-down">' + esc(r.delta) + "</div>";
+            else gainHtml = '<div class="gain-value delta-flat">0</div>';
             return '<tr class="lb-row' + rankCls + '"><td class="rank-cell"><span class="medal">' + (i + 1) + '</span></td>' +
               '<td><div class="player-cell"><div class="avatar">' + esc(initials(r.character)) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + " " + grant + "</div></div></div></td>" +
-              '<td class="gain-cell"><div class="gain-value">+' + esc(r.delta || 0) + '</div><div class="gain-bar"><span style="width:' + pct + '%"></span></div></td>' +
+              '<td class="gain-cell">' + gainHtml + '<div class="gain-bar"><span style="width:' + pct + '%"></span></div></td>' +
               '<td class="last-cell">' + esc(lastGainText(r)) + "</td></tr>";
           }).join("");
         } else {
@@ -1063,7 +1115,8 @@ _TEMPLATE = """<!DOCTYPE html>
         }
       }
       setText("gainersTitle", labels.gainers);
-      setText("gainersBadge", gainers.length + " لاعب زاد");
+      setText("gainersBadge", asc ? displayRows.length + " عضو — من الأقل للأعلى" : gainers.length + " لاعب زاد");
+      setText("gainersSub", asc ? "ترتيب من الأقل زيادة — النايمين والجدد في الأول" : "ترتيب من الأكثر زيادة عن آخر ريسيت");
 
       var list = document.getElementById("sleepersList");
       if (list) {
@@ -1089,6 +1142,16 @@ _TEMPLATE = """<!DOCTYPE html>
       b.addEventListener("click", function () { renderPeriod(b.getAttribute("data-period")); });
     });
 
+    document.querySelectorAll(".sort-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        currentSort = b.getAttribute("data-sort");
+        document.querySelectorAll(".sort-btn").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+        });
+        renderPeriod(currentPeriod);
+      });
+    });
+
   })();
   </script>
 </body>
@@ -1099,7 +1162,7 @@ _TEMPLATE = """<!DOCTYPE html>
 def build_full_report(conn: sqlite3.Connection, date_str: str | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     report = reports.build_today_report(conn, date_str=date_str)
     report["daily_archive"] = reports.build_daily_archive(conn, limit=30)
-    report["periods"] = {str(d): reports.build_period_report(conn, d) for d in (1, 3, 7)}
+    report["periods"] = {str(d): reports.build_period_report(conn, d) for d in (1, 3, 7, 30)}
     report["player_daily"] = reports.build_player_daily(conn, limit=7)
     history = reports.build_history(conn, limit=72)
     return report, history
