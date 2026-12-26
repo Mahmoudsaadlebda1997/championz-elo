@@ -6,6 +6,8 @@ import html as html_lib
 import json
 import re
 import subprocess
+import sys
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -81,6 +83,7 @@ def parse_guild_page(page: str, url: str = DEFAULT_URL) -> GuildSnapshot:
         guild = url.rstrip("/").split("/")[-1]
 
     members: list[Member] = []
+    seen: set[str] = set()
     # Every member row is a sibling <div class="box-bg-N mb-2"> block.
     parts = re.split(r'<div class="box-bg-\d+ mb-2">', page)[1:]
 
@@ -95,6 +98,9 @@ def parse_guild_page(page: str, url: str = DEFAULT_URL) -> GuildSnapshot:
 
         slug = html_lib.unescape(link.group(1)).strip()
         name = _strip_tags(link.group(2)) or slug
+        if not name or name in seen:
+            continue
+        seen.add(name)
 
         race_match = re.search(r'/images/characters/([^"?]+)', part)
         race = html_lib.unescape(race_match.group(1)).strip() if race_match else ""
@@ -129,8 +135,18 @@ def parse_guild_page(page: str, url: str = DEFAULT_URL) -> GuildSnapshot:
         page,
         re.S,
     )
-    if not members and declared and int(declared.group(1)) > 0:
-        raise ValueError("Could not parse any guild members although the page declares members.")
+    # Accuracy guard: a truncated or layout-shifted page must never be saved
+    # as a snapshot. If the page declares a member count, the parse must
+    # match it exactly (after de-duplication); callers fall back to another
+    # source instead of persisting wrong data.
+    if declared is not None:
+        declared_count = int(declared.group(1))
+        if declared_count != len(members):
+            raise ValueError(
+                f"Member count mismatch: parsed {len(members)} but page declares {declared_count}."
+            )
+    elif not members:
+        raise ValueError("Could not parse any guild members from the page.")
 
     return GuildSnapshot(guild=guild, url=url, members=members)
 
@@ -203,7 +219,7 @@ class ElectusClient:
         except OSError:
             pass
 
-    def _get(self, cookie: str = "") -> str:
+    def _get(self, cookie: str = "", url: str | None = None) -> str:
         headers = {
             "User-Agent": USER_AGENT,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -214,7 +230,8 @@ class ElectusClient:
         if cookie:
             headers["Cookie"] = f"__HFUID={cookie}"
 
-        req = urllib.request.Request(self.url, headers=headers)
+        target = url or self.url
+        req = urllib.request.Request(target, headers=headers)
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 raw = resp.read()
@@ -225,11 +242,11 @@ class ElectusClient:
                 return raw.decode("utf-8", errors="replace")
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
-            raise RuntimeError(f"HTTP {exc.code} while fetching {self.url}: {body[:200]}") from exc
+            raise RuntimeError(f"HTTP {exc.code} while fetching {target}: {body[:200]}") from exc
         except urllib.error.URLError as exc:
-            raise RuntimeError(f"Network error while fetching {self.url}: {exc.reason}") from exc
+            raise RuntimeError(f"Network error while fetching {target}: {exc.reason}") from exc
 
-    def fetch(self) -> GuildSnapshot:
+    def _fetch_direct(self) -> GuildSnapshot:
         page = self._get(self.cookie)
 
         # The site occasionally serves a small AES/JS challenge before the real page.
@@ -242,3 +259,39 @@ class ElectusClient:
             self._save_cookie(fresh)
 
         return parse_guild_page(page, self.url)
+
+    def _fetch_translate(self) -> GuildSnapshot:
+        slug = self.url.rstrip("/").split("/")[-1]
+        target = (
+            "https://electus-online.translate.goog/en/guild/"
+            + slug
+            + "?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en"
+        )
+        page = self._get("", url=target)
+        return parse_guild_page(page, self.url)
+
+    def fetch(self) -> GuildSnapshot:
+        """Fetch and validate a snapshot, falling back across sources.
+
+        Order: direct Electus (authoritative, anti-bot solved) ->
+        Google Translate mirror -> direct again. Every attempt must pass
+        parse validation (including the declared member-count check), so a
+        truncated or layout-shifted page is never saved as data.
+        """
+        attempts = [
+            ("direct", self._fetch_direct),
+            ("translate-mirror", self._fetch_translate),
+            ("direct-retry", self._fetch_direct),
+        ]
+        last_error: Exception | None = None
+        for name, fn in attempts:
+            try:
+                snapshot = fn()
+                if not snapshot.members:
+                    raise ValueError("Parsed snapshot has no members.")
+                return snapshot
+            except Exception as exc:
+                last_error = exc
+                print(f"[fetch] {name} attempt failed: {exc}", file=sys.stderr)
+                time.sleep(1)
+        raise RuntimeError(f"All fetch attempts failed; last error: {last_error}")

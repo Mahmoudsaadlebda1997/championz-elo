@@ -59,11 +59,11 @@ jobs:
       # Push-triggered runs do not chain. The cron schedule above remains as
       # a backup one-off collect if it ever fires.
       - name: Wait for next Electus update window
-        if: github.event_name == 'workflow_dispatch'
+        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
         run: sleep 1500
 
       - name: Schedule next check
-        if: github.event_name == 'workflow_dispatch'
+        if: ${{ always() && github.event_name == 'workflow_dispatch' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run elo-check.yml --ref main --repo ${{ github.repository }}
