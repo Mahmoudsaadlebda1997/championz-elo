@@ -325,10 +325,18 @@ def render_dashboard(
     else:
         body_main = f"""
         <div class="filters" role="group" aria-label="فلتر الفترة">
-          <button type="button" class="filter-btn active" data-period="1">النهارده</button>
-          <button type="button" class="filter-btn" data-period="3">آخر 3 أيام</button>
-          <button type="button" class="filter-btn" data-period="7">آخر أسبوع</button>
-          <button type="button" class="filter-btn" data-period="30">آخر شهر</button>
+          <button type="button" class="filter-btn" data-period="3h">آخر 3 ساعات</button>
+          <button type="button" class="filter-btn" data-period="6h">آخر 6 ساعات</button>
+          <button type="button" class="filter-btn" data-period="12h">آخر 12 ساعة</button>
+          <button type="button" class="filter-btn" data-period="18h">آخر 18 ساعة</button>
+          <button type="button" class="filter-btn active" data-period="1d">النهارده</button>
+          <button type="button" class="filter-btn" data-period="2d">يومين</button>
+          <button type="button" class="filter-btn" data-period="3d">آخر 3 أيام</button>
+          <button type="button" class="filter-btn" data-period="4d">آخر 4 أيام</button>
+          <button type="button" class="filter-btn" data-period="5d">آخر 5 أيام</button>
+          <button type="button" class="filter-btn" data-period="6d">آخر 6 أيام</button>
+          <button type="button" class="filter-btn" data-period="7d">آخر أسبوع</button>
+          <button type="button" class="filter-btn" data-period="30d">آخر شهر</button>
           <span class="filter-note" id="periodNote">الفترة: من آخر ريسيت النهارده لحد دلوقتي</span>
         </div>
         <section class="cards">
@@ -406,7 +414,7 @@ def render_dashboard(
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت. والعضو الجديد بيتحسب من أول قراءة ظهر فيها: لو زاد Elo بعدها بيدخل في اللي زادوا، ولو ما زادش بيتحسب نايم — فالعدد دايمًا = اللي زادوا + النايمين.</li>
               <li><b>إجمالي Elo الجيلد</b> المعروض <b>مش العدد الحقيقي</b> — ده مجموع اللاعبين اللي ظاهرين في صفحة الجيلد بس، وبيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
               <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>.</li>
-              <li>فلاتر <b>النهارده / آخر 3 أيام / آخر أسبوع / آخر شهر</b> فوق بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وزرّي <b>الأعلى زيادة / الأقل زيادة</b> بيرتّبوا جدول اللاعبين. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
+              <li>فلاتر الفترة فوق (آخر 3 و6 و12 و18 ساعة، النهارده، وآخر 2 و3 و4 و5 و6 أيام وأسبوع وشهر) فوق بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وزرّي <b>الأعلى زيادة / الأقل زيادة</b> بيرتّبوا جدول اللاعبين. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
             </ul>
           </section>
@@ -1030,13 +1038,21 @@ _TEMPLATE = """<!DOCTYPE html>
     }
 
     var PERIOD_LABELS = {
-      "1": { total: "إجمالي الزيادة النهارده", awake: "زادوا Elo النهارده", sleeping: "نايمين النهارده", gainers: "اللي زادوا Elo النهارده", sleepers: "نايمين النهارده" },
-      "3": { total: "إجمالي الزيادة آخر 3 أيام", awake: "زادوا Elo آخر 3 أيام", sleeping: "نايمين آخر 3 أيام", gainers: "اللي زادوا Elo آخر 3 أيام", sleepers: "نايمين آخر 3 أيام" },
-      "7": { total: "إجمالي الزيادة آخر أسبوع", awake: "زادوا Elo آخر أسبوع", sleeping: "نايمين آخر أسبوع", gainers: "اللي زادوا Elo آخر أسبوع", sleepers: "نايمين آخر أسبوع" },
-      "30": { total: "إجمالي الزيادة آخر شهر", awake: "زادوا Elo آخر شهر", sleeping: "نايمين آخر شهر", gainers: "اللي زادوا Elo آخر شهر", sleepers: "نايمين آخر شهر" }
+      "3h": { total: "إجمالي الزيادة آخر 3 ساعات", awake: "زادوا Elo آخر 3 ساعات", sleeping: "نايمين آخر 3 ساعات", gainers: "اللي زادوا Elo آخر 3 ساعات", sleepers: "نايمين آخر 3 ساعات" },
+      "6h": { total: "إجمالي الزيادة آخر 6 ساعات", awake: "زادوا Elo آخر 6 ساعات", sleeping: "نايمين آخر 6 ساعات", gainers: "اللي زادوا Elo آخر 6 ساعات", sleepers: "نايمين آخر 6 ساعات" },
+      "12h": { total: "إجمالي الزيادة آخر 12 ساعة", awake: "زادوا Elo آخر 12 ساعة", sleeping: "نايمين آخر 12 ساعة", gainers: "اللي زادوا Elo آخر 12 ساعة", sleepers: "نايمين آخر 12 ساعة" },
+      "18h": { total: "إجمالي الزيادة آخر 18 ساعة", awake: "زادوا Elo آخر 18 ساعة", sleeping: "نايمين آخر 18 ساعة", gainers: "اللي زادوا Elo آخر 18 ساعة", sleepers: "نايمين آخر 18 ساعة" },
+      "1d": { total: "إجمالي الزيادة النهارده", awake: "زادوا Elo النهارده", sleeping: "نايمين النهارده", gainers: "اللي زادوا Elo النهارده", sleepers: "نايمين النهارده" },
+      "2d": { total: "إجمالي الزيادة آخر يومين", awake: "زادوا Elo آخر يومين", sleeping: "نايمين آخر يومين", gainers: "اللي زادوا Elo آخر يومين", sleepers: "نايمين آخر يومين" },
+      "3d": { total: "إجمالي الزيادة آخر 3 أيام", awake: "زادوا Elo آخر 3 أيام", sleeping: "نايمين آخر 3 أيام", gainers: "اللي زادوا Elo آخر 3 أيام", sleepers: "نايمين آخر 3 أيام" },
+      "4d": { total: "إجمالي الزيادة آخر 4 أيام", awake: "زادوا Elo آخر 4 أيام", sleeping: "نايمين آخر 4 أيام", gainers: "اللي زادوا Elo آخر 4 أيام", sleepers: "نايمين آخر 4 أيام" },
+      "5d": { total: "إجمالي الزيادة آخر 5 أيام", awake: "زادوا Elo آخر 5 أيام", sleeping: "نايمين آخر 5 أيام", gainers: "اللي زادوا Elo آخر 5 أيام", sleepers: "نايمين آخر 5 أيام" },
+      "6d": { total: "إجمالي الزيادة آخر 6 أيام", awake: "زادوا Elo آخر 6 أيام", sleeping: "نايمين آخر 6 أيام", gainers: "اللي زادوا Elo آخر 6 أيام", sleepers: "نايمين آخر 6 أيام" },
+      "7d": { total: "إجمالي الزيادة آخر أسبوع", awake: "زادوا Elo آخر أسبوع", sleeping: "نايمين آخر أسبوع", gainers: "اللي زادوا Elo آخر أسبوع", sleepers: "نايمين آخر أسبوع" },
+      "30d": { total: "إجمالي الزيادة آخر شهر", awake: "زادوا Elo آخر شهر", sleeping: "نايمين آخر شهر", gainers: "اللي زادوا Elo آخر شهر", sleepers: "نايمين آخر شهر" }
     };
 
-    var currentPeriod = "1";
+    var currentPeriod = "1d";
     var currentSort = "desc";
 
     function initials(name) {
@@ -1056,7 +1072,7 @@ _TEMPLATE = """<!DOCTYPE html>
       var p = periods[key];
       if (!p) return;
       currentPeriod = key;
-      var labels = PERIOD_LABELS[key] || PERIOD_LABELS["1"];
+      var labels = PERIOD_LABELS[key] || PERIOD_LABELS["1d"];
       var gainers = p.gainers || [];
       var sleepers = p.sleepers || [];
       var maxDelta = 0;
@@ -1162,7 +1178,7 @@ _TEMPLATE = """<!DOCTYPE html>
 def build_full_report(conn: sqlite3.Connection, date_str: str | None = None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     report = reports.build_today_report(conn, date_str=date_str)
     report["daily_archive"] = reports.build_daily_archive(conn, limit=30)
-    report["periods"] = {str(d): reports.build_period_report(conn, d) for d in (1, 3, 7, 30)}
+    report["periods"] = {key: reports.build_period_report(conn, kind, amount) for key, (kind, amount) in reports.PERIOD_DEFS}
     report["player_daily"] = reports.build_player_daily(conn, limit=7)
     history = reports.build_history(conn, limit=72)
     return report, history

@@ -577,24 +577,66 @@ def _period_rows(conn: sqlite3.Connection, start_snapshot: db.SnapshotRow, lates
     return rows
 
 
-def build_period_report(conn: sqlite3.Connection, days: int) -> dict[str, Any]:
-    """Elo gains over the last `days` local days (1 = today, 3, 7 = week).
+PERIOD_DEFS: list[tuple[str, tuple[str, int]]] = [
+    ("3h", ("hours", 3)),
+    ("6h", ("hours", 6)),
+    ("12h", ("hours", 12)),
+    ("18h", ("hours", 18)),
+    ("1d", ("today", 1)),
+    ("2d", ("days", 2)),
+    ("3d", ("days", 3)),
+    ("4d", ("days", 4)),
+    ("5d", ("days", 5)),
+    ("6d", ("days", 6)),
+    ("7d", ("days", 7)),
+    ("30d", ("days", 30)),
+]
 
-    Baseline is the last snapshot before the window starts (state right before
-    the first day of the window), matching the daily-reset semantics of
-    build_today_report / build_daily_archive.
+
+def build_period_report(conn: sqlite3.Connection, kind: str, amount: int) -> dict[str, Any]:
+    """Elo gains over a trailing window: last N hours, today, or last N days.
+
+    Baseline is the last snapshot taken before the window starts (state right
+    before the window), matching the daily-reset semantics of
+    build_today_report / build_daily_archive. Hour windows are anchored at
+    the latest snapshot so the range always ends at the freshest data.
     """
     from datetime import timedelta
 
+    key = f"{amount}h" if kind == "hours" else f"{amount}d"
     today_str = tz.local_now().strftime("%Y-%m-%d")
-    start_date = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=days - 1)).strftime("%Y-%m-%d")
     snapshots = db.list_snapshots(conn)
-    window = [s for s in snapshots if start_date <= s.local_date <= today_str]
     latest = db.latest_snapshot(conn)
+
+    if kind == "hours":
+        if latest is not None:
+            latest_dt = datetime.fromisoformat(latest.captured_at)
+            latest_local_dt = datetime.fromisoformat(latest.captured_at_local)
+        else:
+            latest_dt = latest_local_dt = datetime.now()
+        window_start_dt = latest_dt - timedelta(hours=amount)
+        window = [
+            s for s in snapshots
+            if datetime.fromisoformat(s.captured_at) >= window_start_dt
+        ]
+        baseline = next(
+            (s for s in reversed(snapshots) if datetime.fromisoformat(s.captured_at) < window_start_dt),
+            None,
+        )
+        from_str = (latest_local_dt - timedelta(hours=amount)).strftime("%Y-%m-%d %H:%M")
+        to_str = latest_local_dt.strftime("%Y-%m-%d %H:%M")
+    else:
+        days = 1 if kind == "today" else amount
+        start_date = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=days - 1)).strftime("%Y-%m-%d")
+        window = [s for s in snapshots if start_date <= s.local_date <= today_str]
+        baseline = db.latest_snapshot(conn, before_date=start_date)
+        from_str = start_date
+        to_str = today_str
+
     empty = {
-        "days": days,
-        "from_date": start_date,
-        "to_date": today_str,
+        "period": key,
+        "from_date": from_str,
+        "to_date": to_str,
         "total_gain": 0,
         "gainers": [],
         "losers": [],
@@ -607,7 +649,6 @@ def build_period_report(conn: sqlite3.Connection, days: int) -> dict[str, Any]:
     if not window or latest is None:
         return empty
 
-    baseline = db.latest_snapshot(conn, before_date=start_date)
     start = baseline or window[0]
     rows = _period_rows(conn, start, latest)
 
@@ -628,9 +669,9 @@ def build_period_report(conn: sqlite3.Connection, days: int) -> dict[str, Any]:
     )
 
     return {
-        "days": days,
-        "from_date": start_date,
-        "to_date": today_str,
+        "period": key,
+        "from_date": from_str,
+        "to_date": to_str,
         "total_gain": sum(int(r["delta"] or 0) for r in gainers),
         "gainers": gainers,
         "losers": losers,
