@@ -1185,15 +1185,18 @@ _TEMPLATE = """<!DOCTYPE html>
       var candidates = [
         { url: directUrl, via: "direct" },
         { url: microlink(translateUrl), extract: "microlink", via: "translate-proxy" },
-        { url: microlink(directUrl), extract: "microlink", via: "microlink" },
         { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy", retry: true },
-        { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins", retry: true },
-        { url: "https://api.allorigins.win/get?url=" + encodedT, extract: "allorigins", via: "translate-proxy" },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encodedT, via: "translate-proxy" },
+        { url: "https://test.cors.workers.dev/?" + translateUrl, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/get?url=" + encodedT, extract: "allorigins", via: "translate-proxy" },
+        { url: microlink(directUrl), extract: "microlink", via: "microlink" },
+        { url: "https://cors.eu.org/" + translateUrl, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins", retry: true },
+        { url: "https://api.allorigins.win/get?url=" + encoded, extract: "allorigins", via: "allorigins" },
         { url: "https://api.codetabs.com/v1/proxy?quest=" + encoded, via: "codetabs" }
       ];
       var i = 0;
-      var deadline = Date.now() + 30000;
+      var deadline = Date.now() + 45000;
       function next() {
         if (i >= candidates.length || Date.now() > deadline) return Promise.resolve(null);
         var c = candidates[i++];
