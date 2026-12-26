@@ -4,7 +4,8 @@ on:
   schedule:
     # Electus updates its guild page every 30 minutes (:00 / :30), so we check
     # right after each update at :01 and :32 (about every 30-31 minutes).
-    - cron: "1,32 * * * *"
+    - cron: "1 * * * *"
+    - cron: "32 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
