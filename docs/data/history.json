@@ -1076,5 +1076,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 72,
+    "at_local": "2026-12-26T22:34:32+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "22:00",
+    "total_elo": 104250,
+    "member_count": 16,
+    "delta": 611,
+    "gain": 611,
+    "top_gainer": {
+      "character": "Simply1337",
+      "status": "up",
+      "delta": 116,
+      "prev_elo": 6969,
+      "elo": 7085,
+      "level": 108,
+      "item_points": 1284,
+      "grant_name": "qq"
+    }
   }
 ]
