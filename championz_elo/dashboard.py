@@ -1017,6 +1017,10 @@ _TEMPLATE = """<!DOCTYPE html>
       </div>
       <div class="top-actions">
         <span class="live-pill"><span class="live-dot"></span> <span id="pillText" data-ar="LIVE • تحديث كل ~31 دقيقة" data-en="LIVE • updates every ~31 min">LIVE • تحديث كل ~31 دقيقة</span></span>
+        <button class="btn-check" id="refreshNowBtn" type="button" title="يجيب أحدث Elo من Electus دلوقتي من غير انتظار">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-label" id="refreshNowLabel" data-ar="حدث دلوقتي" data-en="Update now">حدث دلوقتي</span>
+        </button>
         <div class="lang-toggle" role="group" aria-label="Language / اللغة">
           <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -1146,6 +1150,12 @@ _TEMPLATE = """<!DOCTYPE html>
       document.querySelectorAll(".lang-btn").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
       });
+      var refreshBtnTitle = document.getElementById("refreshNowBtn");
+      if (refreshBtnTitle) {
+        refreshBtnTitle.title = currentLang === "en"
+          ? "Fetch the latest Elo from Electus right now"
+          : "يجيب أحدث Elo من Electus دلوقتي من غير انتظار";
+      }
       renderPeriod(currentPeriod);
     }
 
@@ -1272,6 +1282,235 @@ _TEMPLATE = """<!DOCTYPE html>
         renderPeriod(currentPeriod);
       });
     });
+
+    /* ---------- Update-now button: instant live fetch of ChampionZ ---------- */
+    function parseMembersLive(htmlText) {
+      var doc = new DOMParser().parseFromString(htmlText, "text/html");
+      var boxes = doc.querySelectorAll('div[class*="box-bg-"][class*="mb-2"]');
+      var members = [];
+      boxes.forEach(function (box) {
+        var link = box.querySelector('a[href*="/character/"]');
+        if (!link) return;
+        var cols2 = Array.prototype.slice.call(box.querySelectorAll(".col-2")).map(function (el) { return el.textContent.trim(); });
+        var cols3 = Array.prototype.slice.call(box.querySelectorAll(".col-3"));
+        if (cols2.length < 3) return;
+        var name = link.textContent.trim();
+        if (!name) return;
+        members.push({
+          character: name,
+          level: parseInt(cols2[0], 10) || null,
+          item_points: parseInt(cols2[1], 10) || null,
+          elo: parseInt(cols2[2], 10) || 0,
+          grant_name: cols3.length > 1 ? cols3[1].textContent.trim() : ""
+        });
+      });
+      return members;
+    }
+
+    function fetchTextLive(url, timeoutMs) {
+      return new Promise(function (resolve, reject) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, timeoutMs || 9000);
+        fetch(url, { cache: "no-store", signal: ctrl.signal, headers: { "Accept": "text/html,application/json,*/*" } })
+          .then(function (res) {
+            clearTimeout(timer);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.text();
+          })
+          .then(resolve)
+          .catch(function (err) { clearTimeout(timer); reject(err); });
+      });
+    }
+
+    function fetchChampionZLive() {
+      var slug = encodeURIComponent(report.guild || "ChampionZ");
+      var directUrl = "https://electus.online/en/guild/" + slug;
+      var translateUrl = "https://electus-online.translate.goog/en/guild/" + slug + "?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en";
+      var encoded = encodeURIComponent(directUrl);
+      var encodedT = encodeURIComponent(translateUrl);
+      function microlink(target) {
+        return "https://api.microlink.io/?url=" + encodeURIComponent(target)
+          + "&meta=false&data.html.selector=" + encodeURIComponent("body");
+      }
+      var candidates = [
+        { url: directUrl, via: "direct" },
+        { url: microlink(translateUrl), extract: "microlink", via: "translate-proxy" },
+        { url: "https://api.allorigins.win/raw?url=" + encodedT, via: "translate-proxy", retry: true },
+        { url: "https://api.codetabs.com/v1/proxy?quest=" + encodedT, via: "translate-proxy" },
+        { url: "https://test.cors.workers.dev/?" + translateUrl, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/get?url=" + encodedT, extract: "allorigins", via: "translate-proxy" },
+        { url: microlink(directUrl), extract: "microlink", via: "microlink" },
+        { url: "https://cors.eu.org/" + translateUrl, via: "translate-proxy" },
+        { url: "https://api.allorigins.win/raw?url=" + encoded, via: "allorigins", retry: true },
+        { url: "https://api.allorigins.win/get?url=" + encoded, extract: "allorigins", via: "allorigins" },
+        { url: "https://api.codetabs.com/v1/proxy?quest=" + encoded, via: "codetabs" }
+      ];
+      var i = 0;
+      var deadline = Date.now() + 45000;
+      function next() {
+        if (i >= candidates.length || Date.now() > deadline) return Promise.resolve(null);
+        var c = candidates[i++];
+        return attempt(c, c.retry ? 2 : 1);
+      }
+      function attempt(c, left) {
+        var timeout = Math.min(c.extract === "microlink" ? 11000 : 7000, Math.max(1500, deadline - Date.now()));
+        return fetchTextLive(c.url, timeout).then(function (text) {
+          if (c.extract === "microlink") {
+            try {
+              var data = (JSON.parse(text).data || {});
+              var html = data.html;
+              if (Array.isArray(html)) html = html.map(function (x) { return x && x.html ? x.html : ""; }).join("");
+              text = typeof html === "string" ? html : "";
+            } catch (e) { text = ""; }
+          } else if (c.extract === "allorigins") {
+            try { text = JSON.parse(text).contents || ""; } catch (e) { text = ""; }
+          }
+          var members = /eth-guild-members|box-bg-/.test(text) ? parseMembersLive(text) : [];
+          if (members.length) return { members: members, via: c.via };
+          if (left > 1) return attempt(c, left - 1);
+          return next();
+        }).catch(function () {
+          if (left > 1 && Date.now() < deadline) {
+            return new Promise(function (res) { setTimeout(res, 700); }).then(function () { return attempt(c, left - 1); });
+          }
+          return next();
+        });
+      }
+      return next();
+    }
+
+    function applyLiveNow(members) {
+      var L = currentLang === "en";
+      var base = {};
+      (report.rows || []).forEach(function (r) {
+        if (r.prev_elo != null) base[r.character] = Number(r.prev_elo);
+        else if (r.elo != null) base[r.character] = Number(r.elo);
+      });
+      var rows = members.map(function (m) {
+        var start = base.hasOwnProperty(m.character) ? base[m.character] : m.elo;
+        return { character: m.character, elo: m.elo, level: m.level, grant_name: m.grant_name || "", delta: m.elo - start };
+      });
+      var gainers = rows.filter(function (r) { return r.delta > 0; }).sort(function (a, b) { return b.delta - a.delta; });
+      var sleepers = rows.filter(function (r) { return r.delta <= 0; }).sort(function (a, b) { return b.elo - a.elo; });
+      var totalGain = gainers.reduce(function (s, r) { return s + r.delta; }, 0);
+      var totalElo = rows.reduce(function (s, r) { return s + r.elo; }, 0);
+      var labels = (LABELS[currentLang] || LABELS.ar)["1d"];
+
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+      currentPeriod = "1d";
+      document.querySelectorAll(".filter-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-period") === "1d");
+      });
+      setText("statTotalGainLabel", labels.total);
+      setText("statTotalGainSub", L ? "Live now — sum of gains since the last reset" : "مباشر دلوقتي — مجموع الزيادات من آخر ريسيت");
+      setText("statTotalGain", "+" + totalGain);
+      var elTotalElo = document.getElementById("statTotalElo");
+      if (elTotalElo) elTotalElo.textContent = String(totalElo);
+      setText("statAwakeLabel", labels.awake);
+      setText("statAwake", String(gainers.length));
+      setText("statSleepingLabel", labels.sleeping);
+      setText("statSleeping", String(sleepers.length));
+      var elMembers = document.getElementById("statMembers");
+      if (elMembers) elMembers.textContent = String(rows.length);
+      var nowT = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      setText("statUpdated", nowT + (L ? " (live)" : " (مباشر)"));
+      setText("periodNote", L ? "Live now — fetched straight from Electus" : "مباشر دلوقتي — اتجاب من Electus على طول");
+
+      var asc = currentSort === "asc";
+      var displayRows = asc
+        ? rows.slice().sort(function (a, b) { return a.delta - b.delta; })
+        : gainers;
+      var maxAbs = 0;
+      displayRows.forEach(function (r) { var a = Math.abs(r.delta || 0); if (a > maxAbs) maxAbs = a; });
+      var body = document.getElementById("gainersBody");
+      if (body) {
+        if (displayRows.length) {
+          body.innerHTML = displayRows.map(function (r, i) {
+            var rankCls = (!asc && i < 3) ? " rank-" + (i + 1) : "";
+            var pct = maxAbs > 0 ? Math.round((Math.abs(r.delta || 0) / maxAbs) * 100) : 0;
+            var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + "</span>" : '<span class="muted">—</span>';
+            var gainHtml = r.delta > 0
+              ? '<div class="gain-value">+' + esc(r.delta) + "</div>"
+              : (r.delta < 0 ? '<div class="gain-value delta-down">' + esc(r.delta) + "</div>" : '<div class="gain-value delta-flat">0</div>');
+            return '<tr class="lb-row' + rankCls + '"><td class="rank-cell"><span class="medal">' + (i + 1) + '</span></td>' +
+              '<td><div class="player-cell"><div class="avatar">' + esc(initials(r.character)) + '</div><div class="player-meta"><div class="player-name">' + esc(r.character) + '</div><div class="player-sub">Lv. ' + esc(r.level || "—") + " " + grant + "</div></div></div></td>" +
+              '<td class="gain-cell">' + gainHtml + '<div class="gain-bar"><span style="width:' + pct + '%"></span></div></td>' +
+              '<td class="last-cell">' + esc(L ? "live now" : "دلوقتي مباشر") + "</td></tr>";
+          }).join("");
+        } else {
+          body.innerHTML = '<tr><td colspan="4" class="empty-state">' + (L ? "Nobody gained Elo in this period yet" : "لسه محدش زاد Elo في الفترة دي") + "</td></tr>";
+        }
+      }
+      setText("gainersTitle", labels.gainers);
+      setText("gainersBadge", asc
+        ? displayRows.length + (L ? " members — lowest to highest" : " عضو — من الأقل للأعلى")
+        : gainers.length + (L ? " players gained" : " لاعب زاد"));
+      setText("gainersSub", asc
+        ? (L ? "Ranked by least gain — sleepers and new members first" : "ترتيب من الأقل زيادة — النايمين والجدد في الأول")
+        : (L ? "Ranked by most gain since the last reset" : "ترتيب من الأكثر زيادة عن آخر ريسيت"));
+
+      var list = document.getElementById("sleepersList");
+      if (list) {
+        if (sleepers.length) {
+          list.innerHTML = sleepers.map(function (r) {
+            var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + "</span>" : "";
+            return '<div class="sleeper-card"><div class="avatar avatar-dim">' + esc(initials(r.character)) + '</div><div class="sleeper-info"><div class="sleeper-name">' + esc(r.character) + " " + grant + '</div><div class="sleeper-last">' + esc((L ? "Last gain: " : "آخر زيادة: ") + (L ? "live now" : "دلوقتي مباشر")) + '</div></div><div class="sleeper-elo"><span class="delta-flat">0</span><small>' + (L ? "gain" : "زيادة") + "</small></div></div>";
+          }).join("");
+        } else {
+          list.innerHTML = '<div class="empty-state">' + (L ? "Nobody is sleeping in this period — the whole guild is active 🔥" : "مفيش حد نايم في الفترة دي — الجيلد كله شغال 🔥") + "</div>";
+        }
+      }
+      setText("sleepersTitle", labels.sleepers);
+      setText("sleepersBadge", sleepers.length + (L ? " sleeping" : " نايم"));
+    }
+
+    var refreshBusy = false;
+    var refreshNowBtn = document.getElementById("refreshNowBtn");
+    var refreshNowLabel = document.getElementById("refreshNowLabel");
+
+    function resetRefreshBtn() {
+      if (!refreshNowBtn) return;
+      refreshNowBtn.disabled = false;
+      refreshNowBtn.classList.remove("loading");
+      if (refreshNowLabel) {
+        refreshNowLabel.textContent = currentLang === "en"
+          ? refreshNowLabel.getAttribute("data-en")
+          : refreshNowLabel.getAttribute("data-ar");
+      }
+    }
+
+    if (refreshNowBtn) {
+      refreshNowBtn.addEventListener("click", function () {
+        if (refreshBusy) return;
+        refreshBusy = true;
+        refreshNowBtn.disabled = true;
+        refreshNowBtn.classList.add("loading");
+        if (refreshNowLabel) refreshNowLabel.textContent = currentLang === "en" ? "Updating..." : "جاري التحديث...";
+        toast(currentLang === "en" ? "Fetching the latest Elo from Electus now..." : "جاري جلب أحدث Elo من Electus دلوقتي...");
+        fetchChampionZLive().then(function (result) {
+          if (result && result.members.length) {
+            applyLiveNow(result.members);
+            toast(currentLang === "en"
+              ? "Updated live — " + result.members.length + " members via " + result.via
+              : "اتحدث مباشر — " + result.members.length + " عضو من " + result.via, "success");
+          } else {
+            toast(currentLang === "en"
+              ? "Live fetch is unavailable right now (proxies busy) — scheduled updates keep running"
+              : "التحديث المباشر مش متاح دلوقتي (البروكسيات مضغوطة) — التحديثات المجدولة شغالة", "error");
+          }
+        }, function () {
+          toast(currentLang === "en"
+            ? "Live fetch failed — scheduled updates keep running"
+            : "التحديث المباشر وقع — التحديثات المجدولة شغالة", "error");
+        }).then(function () {
+          refreshBusy = false;
+          resetRefreshBtn();
+        });
+      });
+    }
 
   })();
   </script>
