@@ -262,13 +262,13 @@ def render_dashboard(
         <section class="panel" id="matrixPanel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
-              <p class="panel-sub">كل عمود = قراءة جديدة (كل ~31 دقيقة)، والأرقام = قد إيه كل لاعب زاد عن القراءة اللي قبلها</p>
+              <h2><span class="dot dot-gold"></span> <span data-ar="حركة الزيادة مع كل قراءة" data-en="Gain movement with every reading">حركة الزيادة مع كل قراءة</span></h2>
+              <p class="panel-sub" data-ar="كل عمود = قراءة جديدة (كل ~31 دقيقة)، والأرقام = قد إيه كل لاعب زاد عن القراءة اللي قبلها" data-en="Each column = a new reading (every ~31 min); numbers = how much each player gained vs the previous reading">كل عمود = قراءة جديدة (كل ~31 دقيقة)، والأرقام = قد إيه كل لاعب زاد عن القراءة اللي قبلها</p>
             </div>
             <div class="legend">
-              <span><i class="lg lg-up"></i> زيادة</span>
-              <span><i class="lg lg-down"></i> نقصان</span>
-              <span><i class="lg lg-flat"></i> ثابت</span>
+              <span><i class="lg lg-up"></i> <span data-ar="زيادة" data-en="Up">زيادة</span></span>
+              <span><i class="lg lg-down"></i> <span data-ar="نقصان" data-en="Down">نقصان</span></span>
+              <span><i class="lg lg-flat"></i> <span data-ar="ثابت" data-en="Flat">ثابت</span></span>
             </div>
           </div>
           <div class="interval-strip">{strip}</div>
@@ -277,8 +277,8 @@ def render_dashboard(
               <thead><tr><th class="sticky">اللاعب</th>{matrix_head}</tr></thead>
               <tbody>
                 {matrix_body}
-                <tr class="totals-row"><td class="sticky">إجمالي الزيادة</td>{total_cells}</tr>
-                <tr class="totals-row"><td class="sticky">عدد اللي زادوا</td>{awake_cells}</tr>
+                <tr class="totals-row"><td class="sticky" data-ar="إجمالي الزيادة" data-en="Total gain">إجمالي الزيادة</td>{total_cells}</tr>
+                <tr class="totals-row"><td class="sticky" data-ar="عدد اللي زادوا" data-en="Players gained">عدد اللي زادوا</td>{awake_cells}</tr>
               </tbody>
             </table>
           </div>
@@ -288,11 +288,11 @@ def render_dashboard(
         <section class="panel" id="matrixPanel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-gold"></span> حركة الزيادة مع كل قراءة</h2>
-              <p class="panel-sub">محتاج قراءتين على الأقل عشان يظهر الجدول</p>
+              <h2><span class="dot dot-gold"></span> <span data-ar="حركة الزيادة مع كل قراءة" data-en="Gain movement with every reading">حركة الزيادة مع كل قراءة</span></h2>
+              <p class="panel-sub" data-ar="محتاج قراءتين على الأقل عشان يظهر الجدول" data-en="Needs at least two readings to appear">محتاج قراءتين على الأقل عشان يظهر الجدول</p>
             </div>
           </div>
-          <div class="empty-state">سيب المراقبة شغالة كل ساعة والجدول هيتملي تلقائيًا.</div>
+          <div class="empty-state" data-ar="سيب المراقبة شغالة كل ساعة والجدول هيتملي تلقائيًا." data-en="Leave monitoring running and the table will fill automatically.">سيب المراقبة شغالة كل ساعة والجدول هيتملي تلقائيًا.</div>
         </section>"""
 
     # ---- History ----
@@ -319,50 +319,50 @@ def render_dashboard(
         <section class="panel empty-panel">
           <div class="empty-icon">⏳</div>
           <h2>لسه مفيش قراءات النهارده ({_e(date_str)})</h2>
-          <p>استنى المراقبة التلقائية كل ~31 دقيقة، أو اكتب اسم الجيلد فوق واعمل فحص مباشر.</p>
-          <p class="muted">آخر قراءة موجودة: {_e(_time_short(report.get('last_local')))}</p>
+          <p data-ar="استنى المراقبة التلقائية كل ~31 دقيقة وهيظهر الجيلد هنا." data-en="Wait for the automatic monitoring every ~31 minutes and the guild will appear here.">استنى المراقبة التلقائية كل ~31 دقيقة وهيظهر الجيلد هنا.</p>
+          <p class="muted"><span data-ar="آخر قراءة موجودة:" data-en="Latest saved reading:">آخر قراءة موجودة:</span> {_e(_time_short(report.get('last_local')))}</p>
         </section>"""
     else:
         body_main = f"""
         <div class="filters" role="group" aria-label="فلتر الفترة">
-          <button type="button" class="filter-btn" data-period="1h">آخر ساعة</button>
-          <button type="button" class="filter-btn" data-period="3h">آخر 3 ساعات</button>
-          <button type="button" class="filter-btn" data-period="6h">آخر 6 ساعات</button>
-          <button type="button" class="filter-btn" data-period="12h">آخر 12 ساعة</button>
-          <button type="button" class="filter-btn" data-period="18h">آخر 18 ساعة</button>
-          <button type="button" class="filter-btn active" data-period="1d">النهارده</button>
-          <button type="button" class="filter-btn" data-period="2d">يومين</button>
-          <button type="button" class="filter-btn" data-period="3d">آخر 3 أيام</button>
-          <button type="button" class="filter-btn" data-period="4d">آخر 4 أيام</button>
-          <button type="button" class="filter-btn" data-period="5d">آخر 5 أيام</button>
-          <button type="button" class="filter-btn" data-period="6d">آخر 6 أيام</button>
-          <button type="button" class="filter-btn" data-period="7d">آخر أسبوع</button>
-          <button type="button" class="filter-btn" data-period="30d">آخر شهر</button>
+          <button type="button" class="filter-btn" data-period="1h" data-ar="آخر ساعة" data-en="Last hour">آخر ساعة</button>
+          <button type="button" class="filter-btn" data-period="3h" data-ar="آخر 3 ساعات" data-en="Last 3 hours">آخر 3 ساعات</button>
+          <button type="button" class="filter-btn" data-period="6h" data-ar="آخر 6 ساعات" data-en="Last 6 hours">آخر 6 ساعات</button>
+          <button type="button" class="filter-btn" data-period="12h" data-ar="آخر 12 ساعة" data-en="Last 12 hours">آخر 12 ساعة</button>
+          <button type="button" class="filter-btn" data-period="18h" data-ar="آخر 18 ساعة" data-en="Last 18 hours">آخر 18 ساعة</button>
+          <button type="button" class="filter-btn active" data-period="1d" data-ar="النهارده" data-en="Today">النهارده</button>
+          <button type="button" class="filter-btn" data-period="2d" data-ar="يومين" data-en="2 days">يومين</button>
+          <button type="button" class="filter-btn" data-period="3d" data-ar="آخر 3 أيام" data-en="Last 3 days">آخر 3 أيام</button>
+          <button type="button" class="filter-btn" data-period="4d" data-ar="آخر 4 أيام" data-en="Last 4 days">آخر 4 أيام</button>
+          <button type="button" class="filter-btn" data-period="5d" data-ar="آخر 5 أيام" data-en="Last 5 days">آخر 5 أيام</button>
+          <button type="button" class="filter-btn" data-period="6d" data-ar="آخر 6 أيام" data-en="Last 6 days">آخر 6 أيام</button>
+          <button type="button" class="filter-btn" data-period="7d" data-ar="آخر أسبوع" data-en="Last week">آخر أسبوع</button>
+          <button type="button" class="filter-btn" data-period="30d" data-ar="آخر شهر" data-en="Last month">آخر شهر</button>
           <span class="filter-note" id="periodNote">الفترة: من آخر ريسيت النهارده لحد دلوقتي</span>
         </div>
         <section class="cards">
           <div class="card card-gold">
-            <div class="card-top"><span id="statTotalGainLabel">إجمالي الزيادة النهارده</span><span class="card-icon">👑</span></div>
+            <div class="card-top"><span id="statTotalGainLabel" data-ar="إجمالي الزيادة النهارده" data-en="Total gain today">إجمالي الزيادة النهارده</span><span class="card-icon">👑</span></div>
             <div class="card-value" id="statTotalGain">+{_e(report.get('total_gain_today') or 0)}</div>
             <div class="card-sub muted" id="statTotalGainSub">مجموع زيادات اللاعبين من آخر ريسيت</div>
           </div>
           <div class="card card-warn">
-            <div class="card-top"><span>إجمالي Elo الجيلد</span><span class="card-icon">⚠️</span></div>
+            <div class="card-top"><span data-ar="إجمالي Elo الجيلد" data-en="Total guild Elo">إجمالي Elo الجيلد</span><span class="card-icon">⚠️</span></div>
             <div class="card-value" id="statTotalElo">{_e(report.get('total_elo'))}</div>
-            <div class="card-sub warn-text">مش العدد الحقيقي — مجموع اللاعبين الظاهرين في الصفحة بس</div>
+            <div class="card-sub warn-text" data-ar="مش العدد الحقيقي — مجموع اللاعبين الظاهرين في الصفحة بس" data-en="Not the real number — sum of players shown on the page only">مش العدد الحقيقي — مجموع اللاعبين الظاهرين في الصفحة بس</div>
           </div>
           <div class="card card-green">
-            <div class="card-top"><span id="statAwakeLabel">زادوا Elo النهارده</span><span class="card-icon">🔥</span></div>
+            <div class="card-top"><span id="statAwakeLabel" data-ar="زادوا Elo النهارده" data-en="Gained Elo today">زادوا Elo النهارده</span><span class="card-icon">🔥</span></div>
             <div class="card-value green" id="statAwake">{len(gainers)}</div>
-            <div class="card-sub muted">من <span id="statMembers">{_e(report.get('member_count'))}</span> عضو</div>
+            <div class="card-sub muted" id="statAwakeSub">من <span id="statMembers">{_e(report.get('member_count'))}</span> عضو</div>
           </div>
           <div class="card card-amber">
-            <div class="card-top"><span id="statSleepingLabel">نايمين النهارده</span><span class="card-icon">🌙</span></div>
+            <div class="card-top"><span id="statSleepingLabel" data-ar="نايمين النهارده" data-en="Sleeping today">نايمين النهارده</span><span class="card-icon">🌙</span></div>
             <div class="card-value amber" id="statSleeping">{len(sleepers)}</div>
-            <div class="card-sub muted">مفيش Elo زيادة</div>
+            <div class="card-sub muted" data-ar="مفيش Elo زيادة" data-en="No Elo gained">مفيش Elo زيادة</div>
           </div>
           <div class="card card-blue">
-            <div class="card-top"><span>آخر تحديث</span><span class="card-icon">🕒</span></div>
+            <div class="card-top"><span data-ar="آخر تحديث" data-en="Last update">آخر تحديث</span><span class="card-icon">🕒</span></div>
             <div class="card-value small" id="statUpdated">{_e(_time_short(report.get('last_local')))}</div>
             <div class="card-sub muted" id="statSnapshots">{_e(report.get('snapshots_count'))} قراءة النهارده</div>
           </div>
@@ -372,20 +372,20 @@ def render_dashboard(
           <div class="panel-head">
             <div>
               <h2><span class="dot dot-green"></span> <span id="gainersTitle">اللي زادوا Elo النهارده</span></h2>
-              <p class="panel-sub" id="gainersSub">ترتيب من الأكثر زيادة عن آخر ريسيت</p>
+              <p class="panel-sub" id="gainersSub" data-ar="ترتيب من الأكثر زيادة عن آخر ريسيت" data-en="Ranked by most gain since the last reset">ترتيب من الأكثر زيادة عن آخر ريسيت</p>
             </div>
             <div class="lb-head-tools">
               <span class="badge badge-green" id="gainersBadge">{len(gainers)} لاعب زاد</span>
               <div class="sort-toggle" role="group" aria-label="ترتيب اللاعبين">
-                <button type="button" class="sort-btn active" data-sort="desc">الأعلى زيادة</button>
-                <button type="button" class="sort-btn" data-sort="asc">الأقل زيادة</button>
+                <button type="button" class="sort-btn active" data-sort="desc" data-ar="الأعلى زيادة" data-en="Most gain">الأعلى زيادة</button>
+                <button type="button" class="sort-btn" data-sort="asc" data-ar="الأقل زيادة" data-en="Least gain">الأقل زيادة</button>
               </div>
             </div>
           </div>
           <div class="table-wrap">
             <table class="leaderboard">
               <thead>
-                <tr><th>#</th><th>اللاعب</th><th>الزيادة عن آخر ريسيت</th><th>آخر زيادة</th></tr>
+                <tr><th>#</th><th data-ar="اللاعب" data-en="Player">اللاعب</th><th data-ar="الزيادة عن آخر ريسيت" data-en="Gain since last reset">الزيادة عن آخر ريسيت</th><th data-ar="آخر زيادة" data-en="Last gain">آخر زيادة</th></tr>
               </thead>
               <tbody id="gainersBody">{"".join(rows_html)}</tbody>
             </table>
@@ -397,7 +397,7 @@ def render_dashboard(
             <div class="panel-head">
               <div>
                 <h2><span class="dot dot-amber"></span> <span id="sleepersTitle">نايمين النهارده</span></h2>
-                <p class="panel-sub" id="sleepersSub">موجودين في الجيلد لكن مازادوش أي Elo من آخر ريسيت</p>
+                <p class="panel-sub" id="sleepersSub" data-ar="موجودين في الجيلد لكن مازادوش أي Elo من آخر ريسيت" data-en="In the guild but gained no Elo since the last reset">موجودين في الجيلد لكن مازادوش أي Elo من آخر ريسيت</p>
               </div>
               <span class="badge badge-amber" id="sleepersBadge">{len(sleepers)} نايم</span>
             </div>
@@ -406,7 +406,7 @@ def render_dashboard(
           <section class="panel panel-info">
             <div class="panel-head">
               <div>
-                <h2><span class="dot dot-blue"></span> إزاي بنحسب؟</h2>
+                <h2><span class="dot dot-blue"></span> <span data-ar="إزاي بنحسب؟" data-en="How do we calculate?">إزاي بنحسب؟</span></h2>
               </div>
             </div>
             <ul class="info-list">
@@ -415,7 +415,7 @@ def render_dashboard(
               <li><b>نايم:</b> مازادش خالص من آخر ريسيت. والعضو الجديد بيتحسب من أول قراءة ظهر فيها: لو زاد Elo بعدها بيدخل في اللي زادوا، ولو ما زادش بيتحسب نايم — فالعدد دايمًا = اللي زادوا + النايمين.</li>
               <li><b>إجمالي Elo الجيلد</b> المعروض <b>مش العدد الحقيقي</b> — ده مجموع اللاعبين اللي ظاهرين في صفحة الجيلد بس، وبيتأثر باللاعبين اللي مش أونلاين أو مش في الجيلد.</li>
               <li>المراقبة بتاخد قراءة تلقائيًا <b>كل ~31 دقيقة</b>.</li>
-              <li>فلاتر الفترة فوق (آخر ساعة و3 و6 و12 و18 ساعة، النهارده، وآخر 2 و3 و4 و5 و6 أيام وأسبوع وشهر) فوق بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وزرّي <b>الأعلى زيادة / الأقل زيادة</b> بيرتّبوا جدول اللاعبين. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
+              <li>فلاتر الفترة فوق (آخر ساعة و3 و6 و12 و18 ساعة، النهارده، وآخر 2 و3 و4 و5 و6 أيام وأسبوع وشهر) بتغيّر الكروت وقوائم اللي زادوا والنايمين للفترة المختارة — الزيادة محسوبة من آخر قراءة قبل بداية الفترة. وزرّي <b>الأعلى زيادة / الأقل زيادة</b> بيرتّبوا جدول اللاعبين. وجدول <b>زيادة كل لاعب كل يوم</b> بيوريك زيادة كل واحد في كل يوم لوحده.</li>
               <li>آخر قراءة محفوظة: <b>{_e(_time_short(report.get('last_local')))}</b></li>
             </ul>
           </section>
@@ -424,13 +424,13 @@ def render_dashboard(
         <section class="panel" id="dailyArchivePanel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-gold"></span> إجمالي اللي زاد كل يوم</h2>
-              <p class="panel-sub">مجموع زيادات اللاعبين في كل يوم من آخر ريسيت — من غير إجمالي Elo الجيلد</p>
+              <h2><span class="dot dot-gold"></span> <span data-ar="إجمالي اللي زاد كل يوم" data-en="Total gained each day">إجمالي اللي زاد كل يوم</span></h2>
+              <p class="panel-sub" data-ar="مجموع زيادات اللاعبين في كل يوم من آخر ريسيت — من غير إجمالي Elo الجيلد" data-en="Sum of players' gains per day since the last reset — not total guild Elo">مجموع زيادات اللاعبين في كل يوم من آخر ريسيت — من غير إجمالي Elo الجيلد</p>
             </div>
           </div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>اليوم</th><th>إجمالي الزيادة</th><th>لاعبين زادوا</th><th>نايمين</th><th>أعلى لاعب</th><th>قراءات</th></tr></thead>
+              <thead><tr><th data-ar="اليوم" data-en="Day">اليوم</th><th data-ar="إجمالي الزيادة" data-en="Total gain">إجمالي الزيادة</th><th data-ar="لاعبين زادوا" data-en="Players gained">لاعبين زادوا</th><th data-ar="نايمين" data-en="Sleeping">نايمين</th><th data-ar="أعلى لاعب" data-en="Top player">أعلى لاعب</th><th data-ar="قراءات" data-en="Readings">قراءات</th></tr></thead>
               <tbody>{archive_body}</tbody>
             </table>
           </div>
@@ -439,13 +439,13 @@ def render_dashboard(
         <section class="panel" id="playerDailyPanel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-gold"></span> زيادة كل لاعب كل يوم</h2>
-              <p class="panel-sub">كل خانة = زيادة اللاعب في اليوم ده عن آخر ريسيت (آخر قراءة قبل اليوم ده)</p>
+              <h2><span class="dot dot-gold"></span> <span data-ar="زيادة كل لاعب كل يوم" data-en="Each player's gain each day">زيادة كل لاعب كل يوم</span></h2>
+              <p class="panel-sub" data-ar="كل خانة = زيادة اللاعب في اليوم ده عن آخر ريسيت (آخر قراءة قبل اليوم ده)" data-en="Each cell = the player's gain that day since the last reset (last reading before that day)">كل خانة = زيادة اللاعب في اليوم ده عن آخر ريسيت (آخر قراءة قبل اليوم ده)</p>
             </div>
           </div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>اللاعب</th><th>Elo الحالي</th><th>إجمالي الأسبوع</th>{pd_head}</tr></thead>
+              <thead><tr><th data-ar="اللاعب" data-en="Player">اللاعب</th><th data-ar="Elo الحالي" data-en="Current Elo">Elo الحالي</th><th data-ar="إجمالي الأسبوع" data-en="Week total">إجمالي الأسبوع</th>{pd_head}</tr></thead>
               <tbody>{player_daily_body}</tbody>
             </table>
           </div>
@@ -456,13 +456,13 @@ def render_dashboard(
         <section class="panel" id="historyPanel">
           <div class="panel-head">
             <div>
-              <h2><span class="dot dot-muted"></span> آخر القراءات</h2>
-              <p class="panel-sub">آخر 24 قراءة مسجلة (كل ~31 دقيقة)</p>
+              <h2><span class="dot dot-muted"></span> <span data-ar="آخر القراءات" data-en="Latest readings">آخر القراءات</span></h2>
+              <p class="panel-sub" data-ar="آخر 24 قراءة مسجلة (كل ~31 دقيقة)" data-en="Last 24 recorded readings (every ~31 min)">آخر 24 قراءة مسجلة (كل ~31 دقيقة)</p>
             </div>
           </div>
           <div class="table-wrap">
             <table class="data-table">
-              <thead><tr><th>الوقت</th><th>الزيادة في الفترة</th><th>أعلى زيادة</th><th>الأعضاء</th></tr></thead>
+              <thead><tr><th data-ar="الوقت" data-en="Time">الوقت</th><th data-ar="الزيادة في الفترة" data-en="Gain in interval">الزيادة في الفترة</th><th data-ar="أعلى زيادة" data-en="Top gain">أعلى زيادة</th><th data-ar="الأعضاء" data-en="Members">الأعضاء</th></tr></thead>
               <tbody>{history_html}</tbody>
             </table>
           </div>
@@ -740,6 +740,27 @@ _TEMPLATE = """<!DOCTYPE html>
       border-color: transparent;
       background: linear-gradient(135deg, var(--gold-2), #c9921a);
     }
+    .lang-toggle { display: flex; gap: 6px; }
+    .lang-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, .35);
+      color: var(--muted);
+      font-family: "Cairo", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+    .lang-btn:hover { color: var(--text); border-color: var(--gold-dark); }
+    .lang-btn.active {
+      color: #1a1200;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--gold-2), #c9921a);
+    }
+    [dir="ltr"] th, [dir="ltr"] td { text-align: left; }
+    [dir="ltr"] .num { text-align: right; }
     .card-warn::before { background: linear-gradient(90deg, transparent, var(--amber), transparent); }
     .warn-text { color: var(--amber); font-size: 11px; line-height: 1.6; }
     .card {
@@ -995,13 +1016,17 @@ _TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
       <div class="top-actions">
-        <span class="live-pill"><span class="live-dot"></span> LIVE • تحديث كل ~31 دقيقة</span>
+        <span class="live-pill"><span class="live-dot"></span> <span id="pillText" data-ar="LIVE • تحديث كل ~31 دقيقة" data-en="LIVE • updates every ~31 min">LIVE • تحديث كل ~31 دقيقة</span></span>
+        <div class="lang-toggle" role="group" aria-label="Language / اللغة">
+          <button type="button" class="lang-btn active" data-lang="ar">عربي</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
       </div>
     </header>
 
     __BODY__
 
-    <footer>
+    <footer id="siteFooter">
       <b>CHAMPIONZ ELO TRACKER</b> — بيانات جيلد ChampionZ من Electus Online<br>
       المراقبة التلقائية كل ~31 دقيقة • كل أرقام الزيادة = زيادة كل لاعب عن آخر ريسيت • إجمالي Elo الجيلد المعروض <b>مش العدد الحقيقي</b>
       <div class="made-by">Made by Reaper</div>
@@ -1038,24 +1063,97 @@ _TEMPLATE = """<!DOCTYPE html>
       return n > 0 ? "+" + n : String(n);
     }
 
-    var PERIOD_LABELS = {
-      "1h": { total: "إجمالي الزيادة آخر ساعة", awake: "زادوا Elo آخر ساعة", sleeping: "نايمين آخر ساعة", gainers: "اللي زادوا Elo آخر ساعة", sleepers: "نايمين آخر ساعة" },
-      "3h": { total: "إجمالي الزيادة آخر 3 ساعات", awake: "زادوا Elo آخر 3 ساعات", sleeping: "نايمين آخر 3 ساعات", gainers: "اللي زادوا Elo آخر 3 ساعات", sleepers: "نايمين آخر 3 ساعات" },
-      "6h": { total: "إجمالي الزيادة آخر 6 ساعات", awake: "زادوا Elo آخر 6 ساعات", sleeping: "نايمين آخر 6 ساعات", gainers: "اللي زادوا Elo آخر 6 ساعات", sleepers: "نايمين آخر 6 ساعات" },
-      "12h": { total: "إجمالي الزيادة آخر 12 ساعة", awake: "زادوا Elo آخر 12 ساعة", sleeping: "نايمين آخر 12 ساعة", gainers: "اللي زادوا Elo آخر 12 ساعة", sleepers: "نايمين آخر 12 ساعة" },
-      "18h": { total: "إجمالي الزيادة آخر 18 ساعة", awake: "زادوا Elo آخر 18 ساعة", sleeping: "نايمين آخر 18 ساعة", gainers: "اللي زادوا Elo آخر 18 ساعة", sleepers: "نايمين آخر 18 ساعة" },
-      "1d": { total: "إجمالي الزيادة النهارده", awake: "زادوا Elo النهارده", sleeping: "نايمين النهارده", gainers: "اللي زادوا Elo النهارده", sleepers: "نايمين النهارده" },
-      "2d": { total: "إجمالي الزيادة آخر يومين", awake: "زادوا Elo آخر يومين", sleeping: "نايمين آخر يومين", gainers: "اللي زادوا Elo آخر يومين", sleepers: "نايمين آخر يومين" },
-      "3d": { total: "إجمالي الزيادة آخر 3 أيام", awake: "زادوا Elo آخر 3 أيام", sleeping: "نايمين آخر 3 أيام", gainers: "اللي زادوا Elo آخر 3 أيام", sleepers: "نايمين آخر 3 أيام" },
-      "4d": { total: "إجمالي الزيادة آخر 4 أيام", awake: "زادوا Elo آخر 4 أيام", sleeping: "نايمين آخر 4 أيام", gainers: "اللي زادوا Elo آخر 4 أيام", sleepers: "نايمين آخر 4 أيام" },
-      "5d": { total: "إجمالي الزيادة آخر 5 أيام", awake: "زادوا Elo آخر 5 أيام", sleeping: "نايمين آخر 5 أيام", gainers: "اللي زادوا Elo آخر 5 أيام", sleepers: "نايمين آخر 5 أيام" },
-      "6d": { total: "إجمالي الزيادة آخر 6 أيام", awake: "زادوا Elo آخر 6 أيام", sleeping: "نايمين آخر 6 أيام", gainers: "اللي زادوا Elo آخر 6 أيام", sleepers: "نايمين آخر 6 أيام" },
-      "7d": { total: "إجمالي الزيادة آخر أسبوع", awake: "زادوا Elo آخر أسبوع", sleeping: "نايمين آخر أسبوع", gainers: "اللي زادوا Elo آخر أسبوع", sleepers: "نايمين آخر أسبوع" },
-      "30d": { total: "إجمالي الزيادة آخر شهر", awake: "زادوا Elo آخر شهر", sleeping: "نايمين آخر شهر", gainers: "اللي زادوا Elo آخر شهر", sleepers: "نايمين آخر شهر" }
+    var LABELS = {
+      ar: {
+        "1h": { total: "إجمالي الزيادة آخر ساعة", awake: "زادوا Elo آخر ساعة", sleeping: "نايمين آخر ساعة", gainers: "اللي زادوا Elo آخر ساعة", sleepers: "نايمين آخر ساعة" },
+        "3h": { total: "إجمالي الزيادة آخر 3 ساعات", awake: "زادوا Elo آخر 3 ساعات", sleeping: "نايمين آخر 3 ساعات", gainers: "اللي زادوا Elo آخر 3 ساعات", sleepers: "نايمين آخر 3 ساعات" },
+        "6h": { total: "إجمالي الزيادة آخر 6 ساعات", awake: "زادوا Elo آخر 6 ساعات", sleeping: "نايمين آخر 6 ساعات", gainers: "اللي زادوا Elo آخر 6 ساعات", sleepers: "نايمين آخر 6 ساعات" },
+        "12h": { total: "إجمالي الزيادة آخر 12 ساعة", awake: "زادوا Elo آخر 12 ساعة", sleeping: "نايمين آخر 12 ساعة", gainers: "اللي زادوا Elo آخر 12 ساعة", sleepers: "نايمين آخر 12 ساعة" },
+        "18h": { total: "إجمالي الزيادة آخر 18 ساعة", awake: "زادوا Elo آخر 18 ساعة", sleeping: "نايمين آخر 18 ساعة", gainers: "اللي زادوا Elo آخر 18 ساعة", sleepers: "نايمين آخر 18 ساعة" },
+        "1d": { total: "إجمالي الزيادة النهارده", awake: "زادوا Elo النهارده", sleeping: "نايمين النهارده", gainers: "اللي زادوا Elo النهارده", sleepers: "نايمين النهارده" },
+        "2d": { total: "إجمالي الزيادة آخر يومين", awake: "زادوا Elo آخر يومين", sleeping: "نايمين آخر يومين", gainers: "اللي زادوا Elo آخر يومين", sleepers: "نايمين آخر يومين" },
+        "3d": { total: "إجمالي الزيادة آخر 3 أيام", awake: "زادوا Elo آخر 3 أيام", sleeping: "نايمين آخر 3 أيام", gainers: "اللي زادوا Elo آخر 3 أيام", sleepers: "نايمين آخر 3 أيام" },
+        "4d": { total: "إجمالي الزيادة آخر 4 أيام", awake: "زادوا Elo آخر 4 أيام", sleeping: "نايمين آخر 4 أيام", gainers: "اللي زادوا Elo آخر 4 أيام", sleepers: "نايمين آخر 4 أيام" },
+        "5d": { total: "إجمالي الزيادة آخر 5 أيام", awake: "زادوا Elo آخر 5 أيام", sleeping: "نايمين آخر 5 أيام", gainers: "اللي زادوا Elo آخر 5 أيام", sleepers: "نايمين آخر 5 أيام" },
+        "6d": { total: "إجمالي الزيادة آخر 6 أيام", awake: "زادوا Elo آخر 6 أيام", sleeping: "نايمين آخر 6 أيام", gainers: "اللي زادوا Elo آخر 6 أيام", sleepers: "نايمين آخر 6 أيام" },
+        "7d": { total: "إجمالي الزيادة آخر أسبوع", awake: "زادوا Elo آخر أسبوع", sleeping: "نايمين آخر أسبوع", gainers: "اللي زادوا Elo آخر أسبوع", sleepers: "نايمين آخر أسبوع" },
+        "30d": { total: "إجمالي الزيادة آخر شهر", awake: "زادوا Elo آخر شهر", sleeping: "نايمين آخر شهر", gainers: "اللي زادوا Elo آخر شهر", sleepers: "نايمين آخر شهر" }
+      },
+      en: {
+        "1h": { total: "Total gain in the last hour", awake: "Gained Elo in the last hour", sleeping: "Sleeping in the last hour", gainers: "Gained Elo in the last hour", sleepers: "Sleeping in the last hour" },
+        "3h": { total: "Total gain in the last 3 hours", awake: "Gained Elo in the last 3 hours", sleeping: "Sleeping in the last 3 hours", gainers: "Gained Elo in the last 3 hours", sleepers: "Sleeping in the last 3 hours" },
+        "6h": { total: "Total gain in the last 6 hours", awake: "Gained Elo in the last 6 hours", sleeping: "Sleeping in the last 6 hours", gainers: "Gained Elo in the last 6 hours", sleepers: "Sleeping in the last 6 hours" },
+        "12h": { total: "Total gain in the last 12 hours", awake: "Gained Elo in the last 12 hours", sleeping: "Sleeping in the last 12 hours", gainers: "Gained Elo in the last 12 hours", sleepers: "Sleeping in the last 12 hours" },
+        "18h": { total: "Total gain in the last 18 hours", awake: "Gained Elo in the last 18 hours", sleeping: "Sleeping in the last 18 hours", gainers: "Gained Elo in the last 18 hours", sleepers: "Sleeping in the last 18 hours" },
+        "1d": { total: "Total gain today", awake: "Gained Elo today", sleeping: "Sleeping today", gainers: "Gained Elo today", sleepers: "Sleeping today" },
+        "2d": { total: "Total gain in the last 2 days", awake: "Gained Elo in the last 2 days", sleeping: "Sleeping in the last 2 days", gainers: "Gained Elo in the last 2 days", sleepers: "Sleeping in the last 2 days" },
+        "3d": { total: "Total gain in the last 3 days", awake: "Gained Elo in the last 3 days", sleeping: "Sleeping in the last 3 days", gainers: "Gained Elo in the last 3 days", sleepers: "Sleeping in the last 3 days" },
+        "4d": { total: "Total gain in the last 4 days", awake: "Gained Elo in the last 4 days", sleeping: "Sleeping in the last 4 days", gainers: "Gained Elo in the last 4 days", sleepers: "Sleeping in the last 4 days" },
+        "5d": { total: "Total gain in the last 5 days", awake: "Gained Elo in the last 5 days", sleeping: "Sleeping in the last 5 days", gainers: "Gained Elo in the last 5 days", sleepers: "Sleeping in the last 5 days" },
+        "6d": { total: "Total gain in the last 6 days", awake: "Gained Elo in the last 6 days", sleeping: "Sleeping in the last 6 days", gainers: "Gained Elo in the last 6 days", sleepers: "Sleeping in the last 6 days" },
+        "7d": { total: "Total gain last week", awake: "Gained Elo last week", sleeping: "Sleeping last week", gainers: "Gained Elo last week", sleepers: "Sleeping last week" },
+        "30d": { total: "Total gain last month", awake: "Gained Elo last month", sleeping: "Sleeping last month", gainers: "Gained Elo last month", sleepers: "Sleeping last month" }
+      }
     };
 
     var currentPeriod = "1d";
     var currentSort = "desc";
+    var currentLang = "ar";
+    try { currentLang = localStorage.getItem("cz_lang") || "ar"; } catch (e) {}
+    if (currentLang !== "en" && currentLang !== "ar") currentLang = "ar";
+
+    var footerEl = document.getElementById("siteFooter");
+    var arFooterHtml = footerEl ? footerEl.innerHTML : "";
+    var infoItems = Array.prototype.slice.call(document.querySelectorAll(".info-list li"));
+    var arInfoHtmls = infoItems.map(function (li) { return li.innerHTML; });
+    var lastReadingText = "";
+    if (infoItems.length) {
+      var __parts = infoItems[infoItems.length - 1].textContent.split("محفوظة:");
+      lastReadingText = __parts.length > 1 ? __parts.slice(1).join(":").trim() : "";
+    }
+    var EN_FOOTER = "<b>CHAMPIONZ ELO TRACKER</b> — ChampionZ guild data from Electus Online<br>Automatic monitoring every ~31 minutes • All gain numbers = each player's gain since the last reset • Displayed total guild Elo is <b>not the real number</b><br><div class='made-by'>Made by Reaper</div>";
+    var EN_INFO = [
+      "<b>Gain:</b> the difference between a player's Elo now and the last reading before the period started (last reset).",
+      "<b>Total gain:</b> the sum of all players' gains in the period — not total guild Elo.",
+      "<b>Sleeping:</b> gained nothing since the last reset. New members count from their first recorded reading: if they gained after that they join the gainers, otherwise they count as sleeping — so the count always equals gainers + sleepers.",
+      "<b>Total guild Elo</b> shown is <b>not the real number</b> — it sums only the players visible on the guild page and is affected by players who are offline or not in the guild.",
+      "Monitoring takes a reading automatically <b>every ~31 minutes</b>.",
+      "<b>Period filters</b> above (last hour and 3/6/12/18 hours, today, and last 2/3/4/5/6 days, week and month) switch the cards and gainer/sleeper lists to the chosen period — gains are measured from the last reading before the period started. The <b>Most gain / Least gain</b> buttons sort the player table. The <b>each player's gain each day</b> table shows every player's gain per day individually.",
+      "Latest saved reading: <b>" + lastReadingText + "</b>"
+    ];
+
+    function applyLang(lang) {
+      currentLang = lang === "en" ? "en" : "ar";
+      try { localStorage.setItem("cz_lang", currentLang); } catch (e) {}
+      document.documentElement.setAttribute("lang", currentLang);
+      document.documentElement.setAttribute("dir", currentLang === "en" ? "ltr" : "rtl");
+      document.querySelectorAll("[data-en]").forEach(function (el) {
+        var v = currentLang === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ar");
+        if (v != null) el.textContent = v;
+      });
+      infoItems.forEach(function (li, i) {
+        li.innerHTML = currentLang === "en" ? (EN_INFO[i] || li.innerHTML) : arInfoHtmls[i];
+      });
+      if (footerEl) footerEl.innerHTML = currentLang === "en" ? EN_FOOTER : arFooterHtml;
+      var awakeSub = document.getElementById("statAwakeSub");
+      var membersEl = document.getElementById("statMembers");
+      var memberCount = membersEl ? membersEl.textContent : "0";
+      if (awakeSub) {
+        awakeSub.innerHTML = currentLang === "en"
+          ? 'of <span id="statMembers">' + memberCount + "</span> members"
+          : 'من <span id="statMembers">' + memberCount + "</span> عضو";
+      }
+      document.querySelectorAll(".lang-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-lang") === currentLang);
+      });
+      renderPeriod(currentPeriod);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+    });
+
+    applyLang(currentLang);
 
     function initials(name) {
       var clean = String(name || "").replace(/[^a-zA-Z0-9]/g, "");
@@ -1065,7 +1163,7 @@ _TEMPLATE = """<!DOCTYPE html>
     function lastGainText(r) {
       if (!r.last_gain_at) return "—";
       var t = String(r.last_gain_at).replace("T", " ").slice(0, 16);
-      if (r.last_gain_hours_ago != null) t += " (منذ " + r.last_gain_hours_ago + " س)";
+      if (r.last_gain_hours_ago != null) t += currentLang === "en" ? " (" + r.last_gain_hours_ago + " h ago)" : " (منذ " + r.last_gain_hours_ago + " س)";
       return t;
     }
 
@@ -1074,7 +1172,8 @@ _TEMPLATE = """<!DOCTYPE html>
       var p = periods[key];
       if (!p) return;
       currentPeriod = key;
-      var labels = PERIOD_LABELS[key] || PERIOD_LABELS["1d"];
+      var L = currentLang === "en";
+      var labels = (LABELS[currentLang] || LABELS.ar)[key] || (LABELS[currentLang] || LABELS.ar)["1d"];
       var gainers = p.gainers || [];
       var sleepers = p.sleepers || [];
       var maxDelta = 0;
@@ -1085,7 +1184,7 @@ _TEMPLATE = """<!DOCTYPE html>
         if (el) el.textContent = value;
       }
       setText("statTotalGainLabel", labels.total);
-      setText("statTotalGainSub", "مجموع زيادات اللاعبين في الفترة");
+      setText("statTotalGainSub", L ? "Sum of all players' gains in this period" : "مجموع زيادات اللاعبين في الفترة");
       setText("statTotalGain", "+" + (p.total_gain || 0));
       setText("statAwakeLabel", labels.awake);
       setText("statAwake", String(gainers.length));
@@ -1093,8 +1192,8 @@ _TEMPLATE = """<!DOCTYPE html>
       setText("statSleeping", String(sleepers.length));
       var elMembers = document.getElementById("statMembers");
       if (elMembers) elMembers.textContent = String(p.member_count || 0);
-      setText("statSnapshots", (p.snapshots_count || 0) + " قراءة في الفترة");
-      setText("periodNote", "الفترة: من " + (p.from_date || "") + " إلى " + (p.to_date || ""));
+      setText("statSnapshots", (p.snapshots_count || 0) + (L ? " readings in this period" : " قراءة في الفترة"));
+      setText("periodNote", L ? "Period: " + (p.from_date || "") + " to " + (p.to_date || "") : "الفترة: من " + (p.from_date || "") + " إلى " + (p.to_date || ""));
 
       var asc = currentSort === "asc";
       var displayRows;
@@ -1129,27 +1228,31 @@ _TEMPLATE = """<!DOCTYPE html>
               '<td class="last-cell">' + esc(lastGainText(r)) + "</td></tr>";
           }).join("");
         } else {
-          body.innerHTML = '<tr><td colspan="4" class="empty-state">لسه محدش زاد Elo في الفترة دي</td></tr>';
+          body.innerHTML = '<tr><td colspan="4" class="empty-state">' + (L ? "Nobody gained Elo in this period yet" : "لسه محدش زاد Elo في الفترة دي") + "</td></tr>";
         }
       }
       setText("gainersTitle", labels.gainers);
-      setText("gainersBadge", asc ? displayRows.length + " عضو — من الأقل للأعلى" : gainers.length + " لاعب زاد");
-      setText("gainersSub", asc ? "ترتيب من الأقل زيادة — النايمين والجدد في الأول" : "ترتيب من الأكثر زيادة عن آخر ريسيت");
+      setText("gainersBadge", asc
+        ? displayRows.length + (L ? " members — lowest to highest" : " عضو — من الأقل للأعلى")
+        : gainers.length + (L ? " players gained" : " لاعب زاد"));
+      setText("gainersSub", asc
+        ? (L ? "Ranked by least gain — sleepers and new members first" : "ترتيب من الأقل زيادة — النايمين والجدد في الأول")
+        : (L ? "Ranked by most gain since the last reset" : "ترتيب من الأكثر زيادة عن آخر ريسيت"));
 
       var list = document.getElementById("sleepersList");
       if (list) {
         if (sleepers.length) {
           list.innerHTML = sleepers.map(function (r) {
-            var last = r.last_gain_at ? lastGainText(r) : "مفيش زيادة مسجلة";
+            var last = r.last_gain_at ? lastGainText(r) : (L ? "No recorded gain" : "مفيش زيادة مسجلة");
             var grant = r.grant_name ? '<span class="grant-pill">' + esc(r.grant_name) + "</span>" : "";
-            return '<div class="sleeper-card"><div class="avatar avatar-dim">' + esc(initials(r.character)) + '</div><div class="sleeper-info"><div class="sleeper-name">' + esc(r.character) + " " + grant + '</div><div class="sleeper-last">آخر زيادة: ' + esc(last) + '</div></div><div class="sleeper-elo"><span class="delta-flat">0</span><small>زيادة</small></div></div>';
+            return '<div class="sleeper-card"><div class="avatar avatar-dim">' + esc(initials(r.character)) + '</div><div class="sleeper-info"><div class="sleeper-name">' + esc(r.character) + " " + grant + '</div><div class="sleeper-last">' + esc((L ? "Last gain: " : "آخر زيادة: ") + last) + '</div></div><div class="sleeper-elo"><span class="delta-flat">0</span><small>زيادة</small></div></div>';
           }).join("");
         } else {
-          list.innerHTML = '<div class="empty-state">مفيش حد نايم في الفترة دي — الجيلد كله شغال 🔥</div>';
+          list.innerHTML = '<div class="empty-state">' + (L ? "Nobody is sleeping in this period — the whole guild is active 🔥" : "مفيش حد نايم في الفترة دي — الجيلد كله شغال 🔥") + "</div>";
         }
       }
       setText("sleepersTitle", labels.sleepers);
-      setText("sleepersBadge", sleepers.length + " نايم");
+      setText("sleepersBadge", sleepers.length + (L ? " sleeping" : " نايم"));
 
       document.querySelectorAll(".filter-btn").forEach(function (b) {
         b.classList.toggle("active", b.getAttribute("data-period") === key);
