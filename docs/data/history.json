@@ -739,5 +739,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 52,
+    "at_local": "2026-12-26T14:20:45+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "14:00",
+    "total_elo": 97297,
+    "member_count": 16,
+    "delta": 21,
+    "gain": 21,
+    "top_gainer": {
+      "character": "SunEyeS",
+      "status": "up",
+      "delta": 21,
+      "prev_elo": 1978,
+      "elo": 1999,
+      "level": 107,
+      "item_points": 1254,
+      "grant_name": ""
+    }
   }
 ]
