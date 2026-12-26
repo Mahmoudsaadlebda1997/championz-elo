@@ -305,8 +305,10 @@ def build_today_report(conn: sqlite3.Connection, date_str: str | None = None) ->
         [r for r in present_rows if r["status"] == "down"],
         key=lambda r: (r["delta"] or 0, r["character"].lower()),
     )
+    # "same" plus "new" (joined after the baseline, so no recorded gain yet):
+    # counting new members as sleeping keeps gainers+sleepers == members.
     sleepers = sorted(
-        [r for r in present_rows if r["status"] == "same"],
+        [r for r in present_rows if r["status"] in ("same", "new")],
         key=lambda r: (-(r["elo"] or 0), r["character"].lower()),
     )
     new_members = [r for r in present_rows if r["status"] == "new"]
@@ -568,8 +570,10 @@ def build_period_report(conn: sqlite3.Connection, days: int) -> dict[str, Any]:
         [r for r in present_rows if r["status"] == "down"],
         key=lambda r: (r["delta"] or 0, r["character"].lower()),
     )
+    # "same" plus "new" (joined after the baseline, so no recorded gain yet):
+    # counting new members as sleeping keeps gainers+sleepers == members.
     sleepers = sorted(
-        [r for r in present_rows if r["status"] == "same"],
+        [r for r in present_rows if r["status"] in ("same", "new")],
         key=lambda r: (-(r["elo"] or 0), r["character"].lower()),
     )
 
