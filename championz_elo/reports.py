@@ -578,6 +578,7 @@ def _period_rows(conn: sqlite3.Connection, start_snapshot: db.SnapshotRow, lates
 
 
 PERIOD_DEFS: list[tuple[str, tuple[str, int]]] = [
+    ("1h", ("hours", 1)),
     ("3h", ("hours", 3)),
     ("6h", ("hours", 6)),
     ("12h", ("hours", 12)),
