@@ -16,15 +16,16 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: championz-elo-check
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 40
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -51,3 +52,18 @@ jobs:
             git commit -m "chore: Elo check $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
           fi
+
+      # GitHub-only self-chain: scheduled runs have repeatedly been dropped by
+      # GitHub's scheduler for this repo (0 schedule events ever), so each
+      # manually dispatched run waits ~25 min and dispatches the next run.
+      # Push-triggered runs do not chain. The cron schedule above remains as
+      # a backup one-off collect if it ever fires.
+      - name: Wait for next Electus update window
+        if: github.event_name == 'workflow_dispatch'
+        run: sleep 1500
+
+      - name: Schedule next check
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run elo-check.yml --ref main --repo ${{ github.repository }}
