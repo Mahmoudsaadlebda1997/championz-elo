@@ -575,5 +575,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 42,
+    "at_local": "2026-12-26T09:45:15+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "09:00",
+    "total_elo": 96498,
+    "member_count": 16,
+    "delta": 491,
+    "gain": 491,
+    "top_gainer": {
+      "character": "BUM",
+      "status": "up",
+      "delta": 103,
+      "prev_elo": 10009,
+      "elo": 10112,
+      "level": 107,
+      "item_points": 1258,
+      "grant_name": ""
+    }
   }
 ]
