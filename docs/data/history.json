@@ -1,16 +1,5 @@
 [
   {
-    "id": 2,
-    "at_local": "2026-12-26T00:35:48+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "00:00",
-    "total_elo": 93355,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 3,
     "at_local": "2026-12-26T00:56:09+02:00",
     "local_date": "2026-12-26",
@@ -1096,5 +1085,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 74,
+    "at_local": "2026-12-26T23:25:24+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "23:00",
+    "total_elo": 104264,
+    "member_count": 16,
+    "delta": 14,
+    "gain": 14,
+    "top_gainer": {
+      "character": "Lucifer",
+      "status": "up",
+      "delta": 14,
+      "prev_elo": 10283,
+      "elo": 10297,
+      "level": 108,
+      "item_points": 1280,
+      "grant_name": ""
+    }
   }
 ]
