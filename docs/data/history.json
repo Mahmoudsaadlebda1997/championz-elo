@@ -1,16 +1,5 @@
 [
   {
-    "id": 1,
-    "at_local": "2026-12-26T00:35:27+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "00:00",
-    "total_elo": 93355,
-    "member_count": 16,
-    "delta": null,
-    "gain": null,
-    "top_gainer": null
-  },
-  {
     "id": 2,
     "at_local": "2026-12-26T00:35:48+02:00",
     "local_date": "2026-12-26",
@@ -1096,5 +1085,16 @@
       "item_points": 1284,
       "grant_name": "qq"
     }
+  },
+  {
+    "id": 73,
+    "at_local": "2026-12-26T23:00:05+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "23:00",
+    "total_elo": 104250,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
