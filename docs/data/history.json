@@ -912,5 +912,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 62,
+    "at_local": "2026-12-26T18:31:12+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "18:00",
+    "total_elo": 99140,
+    "member_count": 16,
+    "delta": 421,
+    "gain": 421,
+    "top_gainer": {
+      "character": "Bonjour",
+      "status": "up",
+      "delta": 82,
+      "prev_elo": 7556,
+      "elo": 7638,
+      "level": 108,
+      "item_points": 1260,
+      "grant_name": ""
+    }
   }
 ]
