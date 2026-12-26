@@ -498,3 +498,142 @@ def build_daily_archive(conn: sqlite3.Connection, limit: int = 30) -> list[dict[
         prev_last = latest
 
     return list(reversed(days[-limit:]))
+
+
+def _period_rows(conn: sqlite3.Connection, start_snapshot: db.SnapshotRow, latest: db.SnapshotRow) -> list[dict[str, Any]]:
+    """Diff rows between two snapshots, enriched with last-gain info."""
+    start_members = db.get_members(conn, start_snapshot.id)
+    latest_members = db.get_members(conn, latest.id)
+    diff_rows = diff_members(start_members, latest_members)
+    last_gain = _last_gain_map(conn, latest.id)
+    latest_dt = datetime.fromisoformat(latest.captured_at)
+    rows: list[dict[str, Any]] = []
+    for r in diff_rows:
+        gain_info = last_gain.get(r["character"])
+        hours_ago = None
+        if gain_info:
+            try:
+                gain_dt = datetime.fromisoformat(gain_info["captured_at"])
+                hours_ago = round(max(0.0, (latest_dt - gain_dt).total_seconds() / 3600), 1)
+            except ValueError:
+                pass
+        row = dict(r)
+        row["last_gain_at"] = gain_info["at_local"] if gain_info else None
+        row["last_gain_hours_ago"] = hours_ago
+        row["last_gain_delta"] = gain_info["delta"] if gain_info else None
+        rows.append(row)
+    return rows
+
+
+def build_period_report(conn: sqlite3.Connection, days: int) -> dict[str, Any]:
+    """Elo gains over the last `days` local days (1 = today, 3, 7 = week).
+
+    Baseline is the last snapshot before the window starts (state right before
+    the first day of the window), matching the daily-reset semantics of
+    build_today_report / build_daily_archive.
+    """
+    from datetime import timedelta
+
+    today_str = tz.local_now().strftime("%Y-%m-%d")
+    start_date = (datetime.strptime(today_str, "%Y-%m-%d") - timedelta(days=days - 1)).strftime("%Y-%m-%d")
+    snapshots = db.list_snapshots(conn)
+    window = [s for s in snapshots if start_date <= s.local_date <= today_str]
+    latest = db.latest_snapshot(conn)
+    empty = {
+        "days": days,
+        "from_date": start_date,
+        "to_date": today_str,
+        "total_gain": 0,
+        "gainers": [],
+        "losers": [],
+        "sleepers": [],
+        "rows": [],
+        "member_count": latest.member_count if latest else 0,
+        "total_elo": latest.total_elo if latest else 0,
+        "snapshots_count": 0,
+    }
+    if not window or latest is None:
+        return empty
+
+    baseline = db.latest_snapshot(conn, before_date=start_date)
+    start = baseline or window[0]
+    rows = _period_rows(conn, start, latest)
+
+    present_rows = [r for r in rows if r["status"] != "left"]
+    gainers = sorted(
+        [r for r in present_rows if r["status"] == "up"],
+        key=lambda r: (-(r["delta"] or 0), r["character"].lower()),
+    )
+    losers = sorted(
+        [r for r in present_rows if r["status"] == "down"],
+        key=lambda r: (r["delta"] or 0, r["character"].lower()),
+    )
+    sleepers = sorted(
+        [r for r in present_rows if r["status"] == "same"],
+        key=lambda r: (-(r["elo"] or 0), r["character"].lower()),
+    )
+
+    return {
+        "days": days,
+        "from_date": start_date,
+        "to_date": today_str,
+        "total_gain": sum(int(r["delta"] or 0) for r in gainers),
+        "gainers": gainers,
+        "losers": losers,
+        "sleepers": sleepers,
+        "rows": rows,
+        "member_count": latest.member_count,
+        "total_elo": latest.total_elo,
+        "snapshots_count": len(window),
+        "baseline_at": start.captured_at_local,
+    }
+
+
+def build_player_daily(conn: sqlite3.Connection, limit: int = 7) -> dict[str, Any]:
+    """Per-player Elo gain for each of the last `limit` recorded days.
+
+    Each day's gain is measured against the last snapshot before that day
+    (the pre-reset state), consistent with build_daily_archive.
+    """
+    snapshots = db.list_snapshots(conn)
+    if not snapshots:
+        return {"dates": [], "rows": []}
+
+    by_date: dict[str, list[db.SnapshotRow]] = {}
+    for snap in snapshots:
+        by_date.setdefault(snap.local_date, []).append(snap)
+    dates = sorted(by_date)[-limit:]
+
+    # Index of each snapshot in the full chronological list, for baselines.
+    position = {snap.id: i for i, snap in enumerate(snapshots)}
+
+    def baseline_before(date_str: str) -> db.SnapshotRow | None:
+        first_id = by_date[date_str][0].id
+        idx = position[first_id]
+        return snapshots[idx - 1] if idx > 0 else None
+
+    gains_by_date: dict[str, dict[str, Any]] = {}
+    for date_str in dates:
+        baseline = baseline_before(date_str) or by_date[date_str][0]
+        latest = by_date[date_str][-1]
+        rows = diff_members(db.get_members(conn, baseline.id), db.get_members(conn, latest.id))
+        gains_by_date[date_str] = {r["character"]: r["delta"] for r in rows}
+
+    latest_snap = snapshots[-1]
+    latest_members = db.get_members(conn, latest_snap.id)
+    player_rows: list[dict[str, Any]] = []
+    for name, member in latest_members.items():
+        days_map = {d: gains_by_date[d].get(name) for d in dates}
+        total = sum(v for v in days_map.values() if v is not None)
+        player_rows.append(
+            {
+                "character": name,
+                "elo": member.get("elo"),
+                "level": member.get("level"),
+                "grant_name": member.get("grant_name") or "",
+                "total_gain": total,
+                "days": days_map,
+            }
+        )
+    player_rows.sort(key=lambda r: (-r["total_gain"], r["character"].lower()))
+    return {"dates": dates, "rows": player_rows}
