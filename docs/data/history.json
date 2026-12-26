@@ -431,5 +431,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 33,
+    "at_local": "2026-12-26T06:31:33+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "06:00",
+    "total_elo": 95175,
+    "member_count": 16,
+    "delta": 248,
+    "gain": 248,
+    "top_gainer": {
+      "character": "Lucifer",
+      "status": "up",
+      "delta": 75,
+      "prev_elo": 9471,
+      "elo": 9546,
+      "level": 107,
+      "item_points": 1268,
+      "grant_name": ""
+    }
   }
 ]
