@@ -140,7 +140,7 @@
   },
   {
     "id": 12,
-    "at_local": "2026-12-26T01:37:08+02:00",
+    "at_local": "2026-12-26T01:42:09+02:00",
     "local_date": "2026-12-26",
     "local_hour": "01:00",
     "total_elo": 94639,
@@ -148,5 +148,45 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 13,
+    "at_local": "2026-12-26T02:13:09+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "02:00",
+    "total_elo": 95343,
+    "member_count": 16,
+    "delta": 704,
+    "gain": 704,
+    "top_gainer": {
+      "character": "CLARO",
+      "status": "up",
+      "delta": 152,
+      "prev_elo": 7986,
+      "elo": 8138,
+      "level": 107,
+      "item_points": 1272,
+      "grant_name": "S5R"
+    }
+  },
+  {
+    "id": 14,
+    "at_local": "2026-12-26T02:44:09+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "02:00",
+    "total_elo": 95540,
+    "member_count": 16,
+    "delta": 197,
+    "gain": 197,
+    "top_gainer": {
+      "character": "iAsR0CK",
+      "status": "up",
+      "delta": 116,
+      "prev_elo": 5664,
+      "elo": 5780,
+      "level": 107,
+      "item_points": 1256,
+      "grant_name": "OROSPUCOCUGU"
+    }
   }
 ]
