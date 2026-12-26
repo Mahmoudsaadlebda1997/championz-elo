@@ -790,5 +790,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 55,
+    "at_local": "2026-12-26T15:36:45+02:00",
+    "local_date": "2026-12-26",
+    "local_hour": "15:00",
+    "total_elo": 97862,
+    "member_count": 16,
+    "delta": 353,
+    "gain": 353,
+    "top_gainer": {
+      "character": "Bardolph",
+      "status": "up",
+      "delta": 108,
+      "prev_elo": 7596,
+      "elo": 7704,
+      "level": 107,
+      "item_points": 1262,
+      "grant_name": "8"
+    }
   }
 ]
