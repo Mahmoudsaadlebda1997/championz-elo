@@ -1,16 +1,5 @@
 [
   {
-    "id": 4,
-    "at_local": "2026-12-26T00:58:05+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "00:00",
-    "total_elo": 93355,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 5,
     "at_local": "2026-12-26T00:59:51+02:00",
     "local_date": "2026-12-26",
@@ -1113,6 +1102,26 @@
       "level": 108,
       "item_points": 1260,
       "grant_name": ""
+    }
+  },
+  {
+    "id": 76,
+    "at_local": "2026-12-27T00:16:05+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "00:00",
+    "total_elo": 105005,
+    "member_count": 16,
+    "delta": 404,
+    "gain": 404,
+    "top_gainer": {
+      "character": "CLARO",
+      "status": "up",
+      "delta": 62,
+      "prev_elo": 9355,
+      "elo": 9417,
+      "level": 108,
+      "item_points": 1265,
+      "grant_name": "S5R"
     }
   }
 ]
