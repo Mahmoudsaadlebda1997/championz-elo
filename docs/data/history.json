@@ -1,25 +1,5 @@
 [
   {
-    "id": 50,
-    "at_local": "2026-12-26T13:30:15+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "13:00",
-    "total_elo": 97276,
-    "member_count": 16,
-    "delta": 115,
-    "gain": 115,
-    "top_gainer": {
-      "character": "SunEyeS",
-      "status": "up",
-      "delta": 90,
-      "prev_elo": 1888,
-      "elo": 1978,
-      "level": 107,
-      "item_points": 1254,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 51,
     "at_local": "2026-12-26T13:55:30+02:00",
     "local_date": "2026-12-26",
@@ -1194,6 +1174,26 @@
       "level": 109,
       "item_points": 1274,
       "grant_name": "8"
+    }
+  },
+  {
+    "id": 122,
+    "at_local": "2026-12-27T18:29:41+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "18:00",
+    "total_elo": 110955,
+    "member_count": 16,
+    "delta": 342,
+    "gain": 342,
+    "top_gainer": {
+      "character": "JungleRules",
+      "status": "up",
+      "delta": 124,
+      "prev_elo": 6427,
+      "elo": 6551,
+      "level": 108,
+      "item_points": 1262,
+      "grant_name": "NoRiskNoFun"
     }
   }
 ]
