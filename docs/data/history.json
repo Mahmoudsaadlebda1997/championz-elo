@@ -1,25 +1,5 @@
 [
   {
-    "id": 42,
-    "at_local": "2026-12-26T09:45:15+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "09:00",
-    "total_elo": 96498,
-    "member_count": 16,
-    "delta": 491,
-    "gain": 491,
-    "top_gainer": {
-      "character": "BUM",
-      "status": "up",
-      "delta": 103,
-      "prev_elo": 10009,
-      "elo": 10112,
-      "level": 107,
-      "item_points": 1258,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 43,
     "at_local": "2026-12-26T10:51:37+02:00",
     "local_date": "2026-12-26",
@@ -1194,6 +1174,26 @@
       "level": 109,
       "item_points": 1260,
       "grant_name": ""
+    }
+  },
+  {
+    "id": 114,
+    "at_local": "2026-12-27T15:24:42+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "15:00",
+    "total_elo": 109874,
+    "member_count": 16,
+    "delta": 318,
+    "gain": 318,
+    "top_gainer": {
+      "character": "Bardolph",
+      "status": "up",
+      "delta": 104,
+      "prev_elo": 8351,
+      "elo": 8455,
+      "level": 109,
+      "item_points": 1262,
+      "grant_name": "8"
     }
   }
 ]
