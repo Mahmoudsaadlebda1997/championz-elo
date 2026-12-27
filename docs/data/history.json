@@ -1,25 +1,5 @@
 [
   {
-    "id": 52,
-    "at_local": "2026-12-26T14:20:45+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "14:00",
-    "total_elo": 97297,
-    "member_count": 16,
-    "delta": 21,
-    "gain": 21,
-    "top_gainer": {
-      "character": "SunEyeS",
-      "status": "up",
-      "delta": 21,
-      "prev_elo": 1978,
-      "elo": 1999,
-      "level": 107,
-      "item_points": 1254,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 53,
     "at_local": "2026-12-26T14:46:11+02:00",
     "local_date": "2026-12-26",
@@ -1195,5 +1175,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 124,
+    "at_local": "2026-12-27T19:20:20+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "19:00",
+    "total_elo": 112725,
+    "member_count": 16,
+    "delta": 1770,
+    "gain": 1770,
+    "top_gainer": {
+      "character": "6IX9INE",
+      "status": "up",
+      "delta": 200,
+      "prev_elo": 4853,
+      "elo": 5053,
+      "level": 109,
+      "item_points": 1278,
+      "grant_name": "1stCommando"
+    }
   }
 ]
