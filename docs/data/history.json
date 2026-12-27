@@ -1,16 +1,5 @@
 [
   {
-    "id": 20,
-    "at_local": "2026-12-26T03:56:58+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "03:00",
-    "total_elo": 93699,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 21,
     "at_local": "2026-12-26T04:22:12+02:00",
     "local_date": "2026-12-26",
@@ -1149,6 +1138,26 @@
       "level": 107,
       "item_points": 1274,
       "grant_name": "ISIS"
+    }
+  },
+  {
+    "id": 92,
+    "at_local": "2026-12-27T06:40:51+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "06:00",
+    "total_elo": 107916,
+    "member_count": 16,
+    "delta": 42,
+    "gain": 42,
+    "top_gainer": {
+      "character": "CLARO",
+      "status": "up",
+      "delta": 36,
+      "prev_elo": 9868,
+      "elo": 9904,
+      "level": 108,
+      "item_points": 1261,
+      "grant_name": "S5R"
     }
   }
 ]
