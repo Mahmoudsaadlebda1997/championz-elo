@@ -1,25 +1,5 @@
 [
   {
-    "id": 43,
-    "at_local": "2026-12-26T10:51:37+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "10:00",
-    "total_elo": 96927,
-    "member_count": 16,
-    "delta": 429,
-    "gain": 429,
-    "top_gainer": {
-      "character": "LeBlanc",
-      "status": "up",
-      "delta": 175,
-      "prev_elo": 5301,
-      "elo": 5476,
-      "level": 105,
-      "item_points": 1254,
-      "grant_name": "Ethereal"
-    }
-  },
-  {
     "id": 44,
     "at_local": "2026-12-26T10:58:28+02:00",
     "local_date": "2026-12-26",
@@ -1195,5 +1175,16 @@
       "item_points": 1262,
       "grant_name": "8"
     }
+  },
+  {
+    "id": 115,
+    "at_local": "2026-12-27T15:50:01+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "15:00",
+    "total_elo": 109874,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
