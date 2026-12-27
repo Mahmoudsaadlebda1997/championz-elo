@@ -1,25 +1,5 @@
 [
   {
-    "id": 57,
-    "at_local": "2026-12-26T16:27:16+02:00",
-    "local_date": "2026-12-26",
-    "local_hour": "16:00",
-    "total_elo": 98161,
-    "member_count": 16,
-    "delta": 99,
-    "gain": 99,
-    "top_gainer": {
-      "character": "JungleRules",
-      "status": "up",
-      "delta": 42,
-      "prev_elo": 6025,
-      "elo": 6067,
-      "level": 107,
-      "item_points": 1270,
-      "grant_name": "NoRiskNoFun"
-    }
-  },
-  {
     "id": 58,
     "at_local": "2026-12-26T16:49:47+02:00",
     "local_date": "2026-12-26",
@@ -1186,5 +1166,16 @@
       "item_points": 1268,
       "grant_name": ""
     }
+  },
+  {
+    "id": 129,
+    "at_local": "2026-12-27T21:09:33+02:00",
+    "local_date": "2026-12-27",
+    "local_hour": "21:00",
+    "total_elo": 76884,
+    "member_count": 10,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
