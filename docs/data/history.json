@@ -1,16 +1,5 @@
 [
   {
-    "id": 97,
-    "at_local": "2026-12-27T08:29:37+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "08:00",
-    "total_elo": 108098,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 98,
     "at_local": "2026-12-27T08:54:52+02:00",
     "local_date": "2026-12-27",
@@ -1150,5 +1139,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 169,
+    "at_local": "2026-12-28T13:26:29+02:00",
+    "local_date": "2026-12-28",
+    "local_hour": "13:00",
+    "total_elo": 115655,
+    "member_count": 15,
+    "delta": 1,
+    "gain": 1,
+    "top_gainer": {
+      "character": "6IX9INE",
+      "status": "up",
+      "delta": 1,
+      "prev_elo": 5479,
+      "elo": 5480,
+      "level": 110,
+      "item_points": 1278,
+      "grant_name": "BABA"
+    }
   }
 ]
