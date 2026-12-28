@@ -1,25 +1,5 @@
 [
   {
-    "id": 101,
-    "at_local": "2026-12-27T10:10:52+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "10:00",
-    "total_elo": 108566,
-    "member_count": 16,
-    "delta": 36,
-    "gain": 36,
-    "top_gainer": {
-      "character": "LeBlanc",
-      "status": "up",
-      "delta": 24,
-      "prev_elo": 6248,
-      "elo": 6272,
-      "level": 106,
-      "item_points": 1148,
-      "grant_name": "Ethereal"
-    }
-  },
-  {
     "id": 102,
     "at_local": "2026-12-27T10:36:14+02:00",
     "local_date": "2026-12-27",
@@ -1150,5 +1130,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 173,
+    "at_local": "2026-12-28T14:49:11+02:00",
+    "local_date": "2026-12-28",
+    "local_hour": "14:00",
+    "total_elo": 116140,
+    "member_count": 15,
+    "delta": 459,
+    "gain": 459,
+    "top_gainer": {
+      "character": "iAsR0CK",
+      "status": "up",
+      "delta": 156,
+      "prev_elo": 6999,
+      "elo": 7155,
+      "level": 110,
+      "item_points": 1268,
+      "grant_name": "OROSPUCOCUGU"
+    }
   }
 ]
