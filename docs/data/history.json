@@ -1,25 +1,5 @@
 [
   {
-    "id": 86,
-    "at_local": "2026-12-27T04:09:02+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "04:00",
-    "total_elo": 107109,
-    "member_count": 16,
-    "delta": 818,
-    "gain": 818,
-    "top_gainer": {
-      "character": "Freya",
-      "status": "up",
-      "delta": 182,
-      "prev_elo": 6501,
-      "elo": 6683,
-      "level": 107,
-      "item_points": 1274,
-      "grant_name": "ISIS"
-    }
-  },
-  {
     "id": 87,
     "at_local": "2026-12-27T04:34:18+02:00",
     "local_date": "2026-12-27",
@@ -1168,5 +1148,16 @@
       "item_points": 1266,
       "grant_name": ""
     }
+  },
+  {
+    "id": 158,
+    "at_local": "2026-12-28T09:04:44+02:00",
+    "local_date": "2026-12-28",
+    "local_hour": "09:00",
+    "total_elo": 114391,
+    "member_count": 15,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
