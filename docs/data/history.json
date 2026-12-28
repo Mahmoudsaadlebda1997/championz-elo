@@ -1,25 +1,5 @@
 [
   {
-    "id": 76,
-    "at_local": "2026-12-27T00:16:05+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "00:00",
-    "total_elo": 105005,
-    "member_count": 16,
-    "delta": 404,
-    "gain": 404,
-    "top_gainer": {
-      "character": "CLARO",
-      "status": "up",
-      "delta": 62,
-      "prev_elo": 9355,
-      "elo": 9417,
-      "level": 108,
-      "item_points": 1265,
-      "grant_name": "S5R"
-    }
-  },
-  {
     "id": 77,
     "at_local": "2026-12-27T00:41:26+02:00",
     "local_date": "2026-12-27",
@@ -1177,5 +1157,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 148,
+    "at_local": "2026-12-28T04:55:06+02:00",
+    "local_date": "2026-12-28",
+    "local_hour": "04:00",
+    "total_elo": 113241,
+    "member_count": 15,
+    "delta": 287,
+    "gain": 287,
+    "top_gainer": {
+      "character": "Lucifer",
+      "status": "up",
+      "delta": 141,
+      "prev_elo": 11612,
+      "elo": 11753,
+      "level": 110,
+      "item_points": 1280,
+      "grant_name": ""
+    }
   }
 ]
