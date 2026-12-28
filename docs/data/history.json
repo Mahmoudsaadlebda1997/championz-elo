@@ -1,25 +1,5 @@
 [
   {
-    "id": 106,
-    "at_local": "2026-12-27T12:17:34+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "12:00",
-    "total_elo": 109048,
-    "member_count": 16,
-    "delta": 210,
-    "gain": 210,
-    "top_gainer": {
-      "character": "Bonjour",
-      "status": "up",
-      "delta": 180,
-      "prev_elo": 8399,
-      "elo": 8579,
-      "level": 109,
-      "item_points": 1260,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 107,
     "at_local": "2026-12-27T12:43:08+02:00",
     "local_date": "2026-12-27",
@@ -1141,5 +1121,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 178,
+    "at_local": "2026-12-28T16:55:49+02:00",
+    "local_date": "2026-12-28",
+    "local_hour": "16:00",
+    "total_elo": 116387,
+    "member_count": 15,
+    "delta": 75,
+    "gain": 75,
+    "top_gainer": {
+      "character": "CLARO",
+      "status": "up",
+      "delta": 29,
+      "prev_elo": 11178,
+      "elo": 11207,
+      "level": 110,
+      "item_points": 1271,
+      "grant_name": "AboTreka"
+    }
   }
 ]
