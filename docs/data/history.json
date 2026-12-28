@@ -1,25 +1,5 @@
 [
   {
-    "id": 126,
-    "at_local": "2026-12-27T19:57:39+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "19:00",
-    "total_elo": 75982,
-    "member_count": 10,
-    "delta": -36743,
-    "gain": 250,
-    "top_gainer": {
-      "character": "Lucifer",
-      "status": "up",
-      "delta": 116,
-      "prev_elo": 10803,
-      "elo": 10919,
-      "level": 110,
-      "item_points": 1283,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 127,
     "at_local": "2026-12-27T20:23:14+02:00",
     "local_date": "2026-12-27",
@@ -1159,5 +1139,16 @@
       "item_points": 1267,
       "grant_name": "AboTreka"
     }
+  },
+  {
+    "id": 198,
+    "at_local": "2026-12-29T01:00:11+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "01:00",
+    "total_elo": 133878,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
