@@ -1,25 +1,5 @@
 [
   {
-    "id": 124,
-    "at_local": "2026-12-27T19:20:20+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "19:00",
-    "total_elo": 112725,
-    "member_count": 16,
-    "delta": 1770,
-    "gain": 1770,
-    "top_gainer": {
-      "character": "6IX9INE",
-      "status": "up",
-      "delta": 200,
-      "prev_elo": 4853,
-      "elo": 5053,
-      "level": 109,
-      "item_points": 1278,
-      "grant_name": "1stCommando"
-    }
-  },
-  {
     "id": 125,
     "at_local": "2026-12-27T19:45:51+02:00",
     "local_date": "2026-12-27",
@@ -1159,5 +1139,16 @@
       "item_points": 1285,
       "grant_name": "qq"
     }
+  },
+  {
+    "id": 196,
+    "at_local": "2026-12-29T00:25:44+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "00:00",
+    "total_elo": 133534,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
