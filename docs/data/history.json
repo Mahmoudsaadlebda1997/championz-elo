@@ -1,25 +1,5 @@
 [
   {
-    "id": 180,
-    "at_local": "2026-12-28T17:46:19+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "17:00",
-    "total_elo": 116805,
-    "member_count": 15,
-    "delta": 366,
-    "gain": 366,
-    "top_gainer": {
-      "character": "Bonjour",
-      "status": "up",
-      "delta": 81,
-      "prev_elo": 9626,
-      "elo": 9707,
-      "level": 110,
-      "item_points": 1268,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 181,
     "at_local": "2026-12-28T18:11:40+02:00",
     "local_date": "2026-12-28",
@@ -1177,5 +1157,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 252,
+    "at_local": "2026-12-29T23:33:51+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "23:00",
+    "total_elo": 145750,
+    "member_count": 16,
+    "delta": 231,
+    "gain": 231,
+    "top_gainer": {
+      "character": "Simply1337",
+      "status": "up",
+      "delta": 202,
+      "prev_elo": 9664,
+      "elo": 9866,
+      "level": 110,
+      "item_points": 1285,
+      "grant_name": "qq"
+    }
   }
 ]
