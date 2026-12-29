@@ -1,25 +1,5 @@
 [
   {
-    "id": 131,
-    "at_local": "2026-12-27T22:00:06+02:00",
-    "local_date": "2026-12-27",
-    "local_hour": "22:00",
-    "total_elo": 163102,
-    "member_count": 16,
-    "delta": 85661,
-    "gain": 3,
-    "top_gainer": {
-      "character": "Bardolph",
-      "status": "up",
-      "delta": 1,
-      "prev_elo": 9136,
-      "elo": 9137,
-      "level": 109,
-      "item_points": 1274,
-      "grant_name": "8"
-    }
-  },
-  {
     "id": 132,
     "at_local": "2026-12-27T22:25:21+02:00",
     "local_date": "2026-12-27",
@@ -1159,5 +1139,16 @@
       "item_points": 1268,
       "grant_name": "MOMOTIMO"
     }
+  },
+  {
+    "id": 203,
+    "at_local": "2026-12-29T03:06:51+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "03:00",
+    "total_elo": 135496,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
