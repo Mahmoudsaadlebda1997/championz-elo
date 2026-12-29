@@ -1,16 +1,5 @@
 [
   {
-    "id": 176,
-    "at_local": "2026-12-28T16:05:18+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "16:00",
-    "total_elo": 116312,
-    "member_count": 15,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 177,
     "at_local": "2026-12-28T16:30:34+02:00",
     "local_date": "2026-12-28",
@@ -1176,6 +1165,26 @@
       "level": 110,
       "item_points": 1285,
       "grant_name": "qq"
+    }
+  },
+  {
+    "id": 248,
+    "at_local": "2026-12-29T21:53:09+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "21:00",
+    "total_elo": 144795,
+    "member_count": 16,
+    "delta": 195,
+    "gain": 195,
+    "top_gainer": {
+      "character": "DevilMyCry",
+      "status": "up",
+      "delta": 170,
+      "prev_elo": 4865,
+      "elo": 5035,
+      "level": 110,
+      "item_points": 1267,
+      "grant_name": "300"
     }
   }
 ]
