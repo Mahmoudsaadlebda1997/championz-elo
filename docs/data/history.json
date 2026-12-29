@@ -1,16 +1,5 @@
 [
   {
-    "id": 158,
-    "at_local": "2026-12-28T09:04:44+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "09:00",
-    "total_elo": 114391,
-    "member_count": 15,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 159,
     "at_local": "2026-12-28T09:30:01+02:00",
     "local_date": "2026-12-28",
@@ -1159,5 +1148,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 230,
+    "at_local": "2026-12-29T14:34:06+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "14:00",
+    "total_elo": 140544,
+    "member_count": 16,
+    "delta": 342,
+    "gain": 342,
+    "top_gainer": {
+      "character": "SunEyeS",
+      "status": "up",
+      "delta": 150,
+      "prev_elo": 4804,
+      "elo": 4954,
+      "level": 110,
+      "item_points": 1268,
+      "grant_name": "111"
+    }
   }
 ]
