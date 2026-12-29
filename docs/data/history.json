@@ -1,25 +1,5 @@
 [
   {
-    "id": 182,
-    "at_local": "2026-12-28T18:37:14+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "18:00",
-    "total_elo": 120054,
-    "member_count": 15,
-    "delta": 3249,
-    "gain": 3249,
-    "top_gainer": {
-      "character": "Bonjour",
-      "status": "up",
-      "delta": 486,
-      "prev_elo": 9707,
-      "elo": 10193,
-      "level": 110,
-      "item_points": 1268,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 183,
     "at_local": "2026-12-28T19:02:34+02:00",
     "local_date": "2026-12-28",
@@ -1186,5 +1166,16 @@
       "item_points": 1265,
       "grant_name": ""
     }
+  },
+  {
+    "id": 254,
+    "at_local": "2026-12-30T00:24:37+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "00:00",
+    "total_elo": 146355,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
