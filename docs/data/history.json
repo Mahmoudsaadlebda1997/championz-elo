@@ -1,16 +1,5 @@
 [
   {
-    "id": 160,
-    "at_local": "2026-12-28T09:55:17+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "09:00",
-    "total_elo": 114942,
-    "member_count": 15,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 161,
     "at_local": "2026-12-28T10:20:37+02:00",
     "local_date": "2026-12-28",
@@ -1159,5 +1148,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 232,
+    "at_local": "2026-12-29T15:24:43+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "15:00",
+    "total_elo": 140932,
+    "member_count": 16,
+    "delta": 388,
+    "gain": 388,
+    "top_gainer": {
+      "character": "LeBlanc",
+      "status": "up",
+      "delta": 186,
+      "prev_elo": 7829,
+      "elo": 8015,
+      "level": 109,
+      "item_points": 1269,
+      "grant_name": ""
+    }
   }
 ]
