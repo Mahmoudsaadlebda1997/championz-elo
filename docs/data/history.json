@@ -1,25 +1,5 @@
 [
   {
-    "id": 138,
-    "at_local": "2026-12-28T00:53:21+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "00:00",
-    "total_elo": 111337,
-    "member_count": 15,
-    "delta": 561,
-    "gain": 561,
-    "top_gainer": {
-      "character": "Reaper",
-      "status": "up",
-      "delta": 95,
-      "prev_elo": 7670,
-      "elo": 7765,
-      "level": 109,
-      "item_points": 1263,
-      "grant_name": "MOMOTIMO"
-    }
-  },
-  {
     "id": 139,
     "at_local": "2026-12-28T01:16:37+02:00",
     "local_date": "2026-12-28",
@@ -1150,5 +1130,16 @@
       "item_points": 1284,
       "grant_name": ""
     }
+  },
+  {
+    "id": 210,
+    "at_local": "2026-12-29T06:26:13+02:00",
+    "local_date": "2026-12-29",
+    "local_hour": "06:00",
+    "total_elo": 137724,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
