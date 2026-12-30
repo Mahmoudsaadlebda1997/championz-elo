@@ -1,25 +1,5 @@
 [
   {
-    "id": 207,
-    "at_local": "2026-12-29T05:14:00+02:00",
-    "local_date": "2026-12-29",
-    "local_hour": "05:00",
-    "total_elo": 137517,
-    "member_count": 16,
-    "delta": 768,
-    "gain": 768,
-    "top_gainer": {
-      "character": "Lucifer",
-      "status": "up",
-      "delta": 157,
-      "prev_elo": 13198,
-      "elo": 13355,
-      "level": 110,
-      "item_points": 1284,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 208,
     "at_local": "2026-12-29T05:35:40+02:00",
     "local_date": "2026-12-29",
@@ -1177,5 +1157,16 @@
       "item_points": 1260,
       "grant_name": "MOMOTIMO"
     }
+  },
+  {
+    "id": 279,
+    "at_local": "2026-12-30T10:34:08+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "10:00",
+    "total_elo": 152728,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
