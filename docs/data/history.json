@@ -1,16 +1,5 @@
 [
   {
-    "id": 196,
-    "at_local": "2026-12-29T00:25:44+02:00",
-    "local_date": "2026-12-29",
-    "local_hour": "00:00",
-    "total_elo": 133534,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 197,
     "at_local": "2026-12-29T00:51:01+02:00",
     "local_date": "2026-12-29",
@@ -1167,6 +1156,26 @@
       "level": 110,
       "item_points": 1277,
       "grant_name": "ISIS"
+    }
+  },
+  {
+    "id": 268,
+    "at_local": "2026-12-30T05:55:59+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "05:00",
+    "total_elo": 151488,
+    "member_count": 16,
+    "delta": 540,
+    "gain": 540,
+    "top_gainer": {
+      "character": "Born",
+      "status": "up",
+      "delta": 154,
+      "prev_elo": 6425,
+      "elo": 6579,
+      "level": 109,
+      "item_points": 1266,
+      "grant_name": "11"
     }
   }
 ]
