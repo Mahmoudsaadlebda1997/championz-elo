@@ -1,16 +1,5 @@
 [
   {
-    "id": 191,
-    "at_local": "2026-12-28T22:25:35+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "22:00",
-    "total_elo": 132311,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 192,
     "at_local": "2026-12-28T22:44:37+02:00",
     "local_date": "2026-12-28",
@@ -1168,5 +1157,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 263,
+    "at_local": "2026-12-30T03:52:26+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "03:00",
+    "total_elo": 150164,
+    "member_count": 16,
+    "delta": 1087,
+    "gain": 1087,
+    "top_gainer": {
+      "character": "Simply1337",
+      "status": "up",
+      "delta": 246,
+      "prev_elo": 10145,
+      "elo": 10391,
+      "level": 110,
+      "item_points": 1282,
+      "grant_name": "qq"
+    }
   }
 ]
