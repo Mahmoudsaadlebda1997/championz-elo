@@ -1,16 +1,5 @@
 [
   {
-    "id": 241,
-    "at_local": "2026-12-29T18:56:05+02:00",
-    "local_date": "2026-12-29",
-    "local_hour": "18:00",
-    "total_elo": 141665,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 242,
     "at_local": "2026-12-29T19:21:25+02:00",
     "local_date": "2026-12-29",
@@ -1167,6 +1156,26 @@
       "level": 110,
       "item_points": 1273,
       "grant_name": "AboTreka"
+    }
+  },
+  {
+    "id": 313,
+    "at_local": "2026-12-31T00:13:57+02:00",
+    "local_date": "2026-12-31",
+    "local_hour": "00:00",
+    "total_elo": 158349,
+    "member_count": 16,
+    "delta": 516,
+    "gain": 516,
+    "top_gainer": {
+      "character": "BUM",
+      "status": "up",
+      "delta": 104,
+      "prev_elo": 13876,
+      "elo": 13980,
+      "level": 110,
+      "item_points": 1268,
+      "grant_name": ""
     }
   }
 ]
