@@ -1,25 +1,5 @@
 [
   {
-    "id": 186,
-    "at_local": "2026-12-28T20:19:06+02:00",
-    "local_date": "2026-12-28",
-    "local_hour": "20:00",
-    "total_elo": 130509,
-    "member_count": 16,
-    "delta": 1597,
-    "gain": 1597,
-    "top_gainer": {
-      "character": "Freya",
-      "status": "up",
-      "delta": 479,
-      "prev_elo": 7807,
-      "elo": 8286,
-      "level": 110,
-      "item_points": 1275,
-      "grant_name": "ISIS"
-    }
-  },
-  {
     "id": 187,
     "at_local": "2026-12-28T20:44:26+02:00",
     "local_date": "2026-12-28",
@@ -1177,5 +1157,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 258,
+    "at_local": "2026-12-30T02:05:53+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "02:00",
+    "total_elo": 148691,
+    "member_count": 16,
+    "delta": 671,
+    "gain": 671,
+    "top_gainer": {
+      "character": "Reaper",
+      "status": "up",
+      "delta": 134,
+      "prev_elo": 9348,
+      "elo": 9482,
+      "level": 110,
+      "item_points": 1268,
+      "grant_name": "MOMOTIMO"
+    }
   }
 ]
