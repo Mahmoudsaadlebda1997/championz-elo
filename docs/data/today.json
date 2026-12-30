@@ -3,42 +3,42 @@
   "guild": "ChampionZ",
   "guild_url": "https://electus.online/en/guild/ChampionZ",
   "has_data": true,
-  "snapshots_count": 22,
+  "snapshots_count": 23,
   "first_at": "2026-12-30T00:24:37+02:00",
-  "last_at": "2026-12-30T08:53:02+02:00",
-  "last_local": "2026-12-30T08:53:02+02:00",
+  "last_at": "2026-12-30T09:18:18+02:00",
+  "last_local": "2026-12-30T09:18:18+02:00",
   "baseline_at": "2026-12-29T23:59:17+02:00",
   "member_count": 16,
-  "total_elo": 152276,
-  "total_elo_delta": 5921,
-  "total_gain_today": 5921,
+  "total_elo": 152680,
+  "total_elo_delta": 6325,
+  "total_gain_today": 6325,
   "total_item_points": 20328,
   "gainers": [
     {
       "character": "Simply1337",
       "status": "up",
-      "delta": 898,
+      "delta": 949,
       "prev_elo": 9960,
-      "elo": 10858,
+      "elo": 10909,
       "level": 110,
       "item_points": 1285,
       "grant_name": "qq",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 64
+      "last_gain_delta": 51
     },
     {
       "character": "CLARO",
       "status": "up",
-      "delta": 835,
+      "delta": 904,
       "prev_elo": 13563,
-      "elo": 14398,
+      "elo": 14467,
       "level": 110,
       "item_points": 1273,
       "grant_name": "AboTreka",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 51
+      "last_gain_delta": 69
     },
     {
       "character": "Lucifer",
@@ -50,8 +50,34 @@
       "item_points": 1284,
       "grant_name": "",
       "last_gain_at": "2026-12-30T05:55:59+02:00",
-      "last_gain_hours_ago": 3.0,
+      "last_gain_hours_ago": 3.4,
       "last_gain_delta": 91
+    },
+    {
+      "character": "Reaper",
+      "status": "up",
+      "delta": 505,
+      "prev_elo": 9348,
+      "elo": 9853,
+      "level": 110,
+      "item_points": 1260,
+      "grant_name": "MOMOTIMO",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
+      "last_gain_hours_ago": 0.0,
+      "last_gain_delta": 115
+    },
+    {
+      "character": "iAsR0CK",
+      "status": "up",
+      "delta": 442,
+      "prev_elo": 8390,
+      "elo": 8832,
+      "level": 110,
+      "item_points": 1254,
+      "grant_name": "OROSPUCOCUGU",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
+      "last_gain_hours_ago": 0.0,
+      "last_gain_delta": 93
     },
     {
       "character": "Born",
@@ -63,7 +89,7 @@
       "item_points": 1266,
       "grant_name": "11",
       "last_gain_at": "2026-12-30T05:55:59+02:00",
-      "last_gain_hours_ago": 3.0,
+      "last_gain_hours_ago": 3.4,
       "last_gain_delta": 154
     },
     {
@@ -76,34 +102,8 @@
       "item_points": 1268,
       "grant_name": "",
       "last_gain_at": "2026-12-30T06:46:33+02:00",
-      "last_gain_hours_ago": 2.1,
+      "last_gain_hours_ago": 2.5,
       "last_gain_delta": 26
-    },
-    {
-      "character": "Reaper",
-      "status": "up",
-      "delta": 390,
-      "prev_elo": 9348,
-      "elo": 9738,
-      "level": 110,
-      "item_points": 1260,
-      "grant_name": "MOMOTIMO",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
-      "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 22
-    },
-    {
-      "character": "iAsR0CK",
-      "status": "up",
-      "delta": 349,
-      "prev_elo": 8390,
-      "elo": 8739,
-      "level": 110,
-      "item_points": 1254,
-      "grant_name": "OROSPUCOCUGU",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
-      "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 151
     },
     {
       "character": "Freya",
@@ -115,7 +115,7 @@
       "item_points": 1277,
       "grant_name": "ISIS",
       "last_gain_at": "2026-12-30T05:55:59+02:00",
-      "last_gain_hours_ago": 3.0,
+      "last_gain_hours_ago": 3.4,
       "last_gain_delta": 17
     },
     {
@@ -128,7 +128,7 @@
       "item_points": 1268,
       "grant_name": "",
       "last_gain_at": "2026-12-30T02:05:53+02:00",
-      "last_gain_hours_ago": 6.8,
+      "last_gain_hours_ago": 7.2,
       "last_gain_delta": 36
     },
     {
@@ -141,7 +141,7 @@
       "item_points": 1255,
       "grant_name": "",
       "last_gain_at": "2026-12-30T02:56:29+02:00",
-      "last_gain_hours_ago": 5.9,
+      "last_gain_hours_ago": 6.4,
       "last_gain_delta": 100
     },
     {
@@ -154,7 +154,7 @@
       "item_points": 1288,
       "grant_name": "",
       "last_gain_at": "2026-12-30T02:05:53+02:00",
-      "last_gain_hours_ago": 6.8,
+      "last_gain_hours_ago": 7.2,
       "last_gain_delta": 68
     },
     {
@@ -167,7 +167,7 @@
       "item_points": 1272,
       "grant_name": "8",
       "last_gain_at": "2026-12-30T02:56:29+02:00",
-      "last_gain_hours_ago": 5.9,
+      "last_gain_hours_ago": 6.4,
       "last_gain_delta": 100
     },
     {
@@ -180,7 +180,7 @@
       "item_points": 1267,
       "grant_name": "300",
       "last_gain_at": "2026-12-30T03:52:26+02:00",
-      "last_gain_hours_ago": 5.0,
+      "last_gain_hours_ago": 5.4,
       "last_gain_delta": 11
     },
     {
@@ -193,34 +193,34 @@
       "item_points": 1265,
       "grant_name": "111",
       "last_gain_at": "2026-12-30T02:05:53+02:00",
-      "last_gain_hours_ago": 6.8,
+      "last_gain_hours_ago": 7.2,
       "last_gain_delta": 49
     },
     {
       "character": "6IX9INE",
       "status": "up",
-      "delta": 152,
+      "delta": 193,
       "prev_elo": 6549,
-      "elo": 6701,
+      "elo": 6742,
       "level": 110,
       "item_points": 1280,
       "grant_name": "BABA",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 28
+      "last_gain_delta": 41
     },
     {
       "character": "LeBlanc",
       "status": "up",
-      "delta": 26,
+      "delta": 61,
       "prev_elo": 8015,
-      "elo": 8041,
+      "elo": 8076,
       "level": 109,
       "item_points": 1266,
       "grant_name": "",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 26
+      "last_gain_delta": 35
     }
   ],
   "losers": [],
@@ -231,15 +231,15 @@
     {
       "character": "6IX9INE",
       "status": "up",
-      "delta": 152,
+      "delta": 193,
       "prev_elo": 6549,
-      "elo": 6701,
+      "elo": 6742,
       "level": 110,
       "item_points": 1280,
       "grant_name": "BABA",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 28
+      "last_gain_delta": 41
     },
     {
       "character": "Bardolph",
@@ -251,7 +251,7 @@
       "item_points": 1272,
       "grant_name": "8",
       "last_gain_at": "2026-12-30T02:56:29+02:00",
-      "last_gain_hours_ago": 5.9,
+      "last_gain_hours_ago": 6.4,
       "last_gain_delta": 100
     },
     {
@@ -264,7 +264,7 @@
       "item_points": 1255,
       "grant_name": "",
       "last_gain_at": "2026-12-30T02:56:29+02:00",
-      "last_gain_hours_ago": 5.9,
+      "last_gain_hours_ago": 6.4,
       "last_gain_delta": 100
     },
     {
@@ -277,7 +277,7 @@
       "item_points": 1266,
       "grant_name": "11",
       "last_gain_at": "2026-12-30T05:55:59+02:00",
-      "last_gain_hours_ago": 3.0,
+      "last_gain_hours_ago": 3.4,
       "last_gain_delta": 154
     },
     {
@@ -290,21 +290,21 @@
       "item_points": 1268,
       "grant_name": "",
       "last_gain_at": "2026-12-30T02:05:53+02:00",
-      "last_gain_hours_ago": 6.8,
+      "last_gain_hours_ago": 7.2,
       "last_gain_delta": 36
     },
     {
       "character": "CLARO",
       "status": "up",
-      "delta": 835,
+      "delta": 904,
       "prev_elo": 13563,
-      "elo": 14398,
+      "elo": 14467,
       "level": 110,
       "item_points": 1273,
       "grant_name": "AboTreka",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 51
+      "last_gain_delta": 69
     },
     {
       "character": "DevilMyCry",
@@ -316,7 +316,7 @@
       "item_points": 1267,
       "grant_name": "300",
       "last_gain_at": "2026-12-30T03:52:26+02:00",
-      "last_gain_hours_ago": 5.0,
+      "last_gain_hours_ago": 5.4,
       "last_gain_delta": 11
     },
     {
@@ -329,21 +329,21 @@
       "item_points": 1277,
       "grant_name": "ISIS",
       "last_gain_at": "2026-12-30T05:55:59+02:00",
-      "last_gain_hours_ago": 3.0,
+      "last_gain_hours_ago": 3.4,
       "last_gain_delta": 17
     },
     {
       "character": "iAsR0CK",
       "status": "up",
-      "delta": 349,
+      "delta": 442,
       "prev_elo": 8390,
-      "elo": 8739,
+      "elo": 8832,
       "level": 110,
       "item_points": 1254,
       "grant_name": "OROSPUCOCUGU",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 151
+      "last_gain_delta": 93
     },
     {
       "character": "JungleRules",
@@ -355,21 +355,21 @@
       "item_points": 1268,
       "grant_name": "",
       "last_gain_at": "2026-12-30T06:46:33+02:00",
-      "last_gain_hours_ago": 2.1,
+      "last_gain_hours_ago": 2.5,
       "last_gain_delta": 26
     },
     {
       "character": "LeBlanc",
       "status": "up",
-      "delta": 26,
+      "delta": 61,
       "prev_elo": 8015,
-      "elo": 8041,
+      "elo": 8076,
       "level": 109,
       "item_points": 1266,
       "grant_name": "",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 26
+      "last_gain_delta": 35
     },
     {
       "character": "Lucifer",
@@ -381,7 +381,7 @@
       "item_points": 1284,
       "grant_name": "",
       "last_gain_at": "2026-12-30T05:55:59+02:00",
-      "last_gain_hours_ago": 3.0,
+      "last_gain_hours_ago": 3.4,
       "last_gain_delta": 91
     },
     {
@@ -394,34 +394,34 @@
       "item_points": 1288,
       "grant_name": "",
       "last_gain_at": "2026-12-30T02:05:53+02:00",
-      "last_gain_hours_ago": 6.8,
+      "last_gain_hours_ago": 7.2,
       "last_gain_delta": 68
     },
     {
       "character": "Reaper",
       "status": "up",
-      "delta": 390,
+      "delta": 505,
       "prev_elo": 9348,
-      "elo": 9738,
+      "elo": 9853,
       "level": 110,
       "item_points": 1260,
       "grant_name": "MOMOTIMO",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 22
+      "last_gain_delta": 115
     },
     {
       "character": "Simply1337",
       "status": "up",
-      "delta": 898,
+      "delta": 949,
       "prev_elo": 9960,
-      "elo": 10858,
+      "elo": 10909,
       "level": 110,
       "item_points": 1285,
       "grant_name": "qq",
-      "last_gain_at": "2026-12-30T08:53:02+02:00",
+      "last_gain_at": "2026-12-30T09:18:18+02:00",
       "last_gain_hours_ago": 0.0,
-      "last_gain_delta": 64
+      "last_gain_delta": 51
     },
     {
       "character": "SunEyeS",
@@ -433,7 +433,7 @@
       "item_points": 1265,
       "grant_name": "111",
       "last_gain_at": "2026-12-30T02:05:53+02:00",
-      "last_gain_hours_ago": 6.8,
+      "last_gain_hours_ago": 7.2,
       "last_gain_delta": 49
     }
   ],
@@ -460,7 +460,8 @@
       "07:37",
       "08:02",
       "08:27",
-      "08:53"
+      "08:53",
+      "09:18"
     ],
     "columns": [
       {
@@ -1870,12 +1871,76 @@
         "total_gain": 342,
         "gainers_count": 6,
         "sleepers_count": 10
+      },
+      {
+        "label": "09:18",
+        "snapshot_id": 276,
+        "captured_at_local": "2026-12-30T09:18:18+02:00",
+        "deltas": {
+          "6IX9INE": 41,
+          "Bardolph": 0,
+          "Bonjour": 0,
+          "Born": 0,
+          "BUM": 0,
+          "CLARO": 69,
+          "DevilMyCry": 0,
+          "Freya": 0,
+          "iAsR0CK": 93,
+          "JungleRules": 0,
+          "LeBlanc": 35,
+          "Lucifer": 0,
+          "MADA": 0,
+          "Reaper": 115,
+          "Simply1337": 51,
+          "SunEyeS": 0
+        },
+        "statuses": {
+          "6IX9INE": "up",
+          "Bardolph": "same",
+          "Bonjour": "same",
+          "Born": "same",
+          "BUM": "same",
+          "CLARO": "up",
+          "DevilMyCry": "same",
+          "Freya": "same",
+          "iAsR0CK": "up",
+          "JungleRules": "same",
+          "LeBlanc": "up",
+          "Lucifer": "same",
+          "MADA": "same",
+          "Reaper": "up",
+          "Simply1337": "up",
+          "SunEyeS": "same"
+        },
+        "elo_totals": {
+          "Lucifer": 14566,
+          "CLARO": 14467,
+          "BUM": 13459,
+          "Bonjour": 12162,
+          "Bardolph": 11245,
+          "Simply1337": 10909,
+          "Reaper": 9853,
+          "Freya": 9094,
+          "iAsR0CK": 8832,
+          "JungleRules": 8404,
+          "LeBlanc": 8076,
+          "MADA": 7367,
+          "6IX9INE": 6742,
+          "Born": 6579,
+          "SunEyeS": 5567,
+          "DevilMyCry": 5358
+        },
+        "guild_delta": 404,
+        "interval_gain": 404,
+        "total_gain": 404,
+        "gainers_count": 6,
+        "sleepers_count": 10
       }
     ],
     "rows": [
       {
         "character": "6IX9INE",
-        "elo": 6701,
+        "elo": 6742,
         "values": [
           0,
           30,
@@ -1898,7 +1963,8 @@
           0,
           0,
           0,
-          28
+          28,
+          41
         ],
         "statuses": [
           "same",
@@ -1922,6 +1988,7 @@
           "same",
           "same",
           "same",
+          "up",
           "up"
         ]
       },
@@ -1950,6 +2017,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -1960,6 +2028,7 @@
           "up",
           "same",
           "up",
+          "same",
           "same",
           "same",
           "same",
@@ -2002,6 +2071,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2012,6 +2082,7 @@
           "up",
           "same",
           "up",
+          "same",
           "same",
           "same",
           "same",
@@ -2054,6 +2125,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2072,6 +2144,7 @@
           "same",
           "up",
           "up",
+          "same",
           "same",
           "same",
           "same",
@@ -2106,6 +2179,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2130,12 +2204,13 @@
           "same",
           "same",
           "same",
+          "same",
           "same"
         ]
       },
       {
         "character": "CLARO",
-        "elo": 14398,
+        "elo": 14467,
         "values": [
           0,
           28,
@@ -2158,7 +2233,8 @@
           0,
           20,
           0,
-          51
+          51,
+          69
         ],
         "statuses": [
           "same",
@@ -2182,6 +2258,7 @@
           "same",
           "up",
           "same",
+          "up",
           "up"
         ]
       },
@@ -2210,6 +2287,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2223,6 +2301,7 @@
           "same",
           "same",
           "up",
+          "same",
           "same",
           "same",
           "same",
@@ -2262,6 +2341,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2286,12 +2366,13 @@
           "same",
           "same",
           "same",
+          "same",
           "same"
         ]
       },
       {
         "character": "iAsR0CK",
-        "elo": 8739,
+        "elo": 8832,
         "values": [
           0,
           5,
@@ -2314,7 +2395,8 @@
           0,
           6,
           0,
-          151
+          151,
+          93
         ],
         "statuses": [
           "same",
@@ -2338,6 +2420,7 @@
           "same",
           "up",
           "same",
+          "up",
           "up"
         ]
       },
@@ -2366,6 +2449,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2390,12 +2474,13 @@
           "same",
           "same",
           "same",
+          "same",
           "same"
         ]
       },
       {
         "character": "LeBlanc",
-        "elo": 8041,
+        "elo": 8076,
         "values": [
           0,
           0,
@@ -2418,7 +2503,8 @@
           0,
           0,
           0,
-          26
+          26,
+          35
         ],
         "statuses": [
           "same",
@@ -2442,6 +2528,7 @@
           "same",
           "same",
           "same",
+          "up",
           "up"
         ]
       },
@@ -2470,6 +2557,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2488,6 +2576,7 @@
           "same",
           "up",
           "up",
+          "same",
           "same",
           "same",
           "same",
@@ -2522,6 +2611,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2546,12 +2636,13 @@
           "same",
           "same",
           "same",
+          "same",
           "same"
         ]
       },
       {
         "character": "Reaper",
-        "elo": 9738,
+        "elo": 9853,
         "values": [
           0,
           0,
@@ -2574,7 +2665,8 @@
           0,
           53,
           0,
-          22
+          22,
+          115
         ],
         "statuses": [
           "same",
@@ -2598,12 +2690,13 @@
           "same",
           "up",
           "same",
+          "up",
           "up"
         ]
       },
       {
         "character": "Simply1337",
-        "elo": 10858,
+        "elo": 10909,
         "values": [
           0,
           56,
@@ -2626,7 +2719,8 @@
           0,
           0,
           0,
-          64
+          64,
+          51
         ],
         "statuses": [
           "same",
@@ -2650,6 +2744,7 @@
           "same",
           "same",
           "same",
+          "up",
           "up"
         ]
       },
@@ -2678,6 +2773,7 @@
           0,
           0,
           0,
+          0,
           0
         ],
         "statuses": [
@@ -2686,6 +2782,7 @@
           "up",
           "same",
           "up",
+          "same",
           "same",
           "same",
           "same",
@@ -2838,27 +2935,33 @@
         "guild_delta": 342,
         "total_gain": 342,
         "gainers_count": 6
+      },
+      {
+        "label": "09:18",
+        "guild_delta": 404,
+        "total_gain": 404,
+        "gainers_count": 6
       }
     ]
   },
   "daily_archive": [
     {
       "date": "2026-12-30",
-      "total_gain": 5921,
-      "net_delta": 5921,
+      "total_gain": 6325,
+      "net_delta": 6325,
       "gainers_count": 16,
       "losers_count": 0,
       "sleepers_count": 0,
       "member_count": 16,
-      "snapshots_count": 22,
+      "snapshots_count": 23,
       "first_at": "2026-12-30T00:24:37+02:00",
-      "last_at": "2026-12-30T08:53:02+02:00",
+      "last_at": "2026-12-30T09:18:18+02:00",
       "top_gainer": {
         "character": "Simply1337",
         "status": "up",
-        "delta": 898,
+        "delta": 949,
         "prev_elo": 9960,
-        "elo": 10858,
+        "elo": 10909,
         "level": 110,
         "item_points": 1285,
         "grant_name": "qq"
@@ -2961,87 +3064,87 @@
   "periods": {
     "1h": {
       "period": "1h",
-      "from_date": "2026-12-30 07:53",
-      "to_date": "2026-12-30 08:53",
-      "total_gain": 421,
+      "from_date": "2026-12-30 08:18",
+      "to_date": "2026-12-30 09:18",
+      "total_gain": 746,
       "gainers": [
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 157,
-          "prev_elo": 8582,
-          "elo": 8739,
+          "delta": 244,
+          "prev_elo": 8588,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 75,
-          "prev_elo": 9663,
-          "elo": 9738,
+          "delta": 137,
+          "prev_elo": 9716,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 71,
-          "prev_elo": 14327,
-          "elo": 14398,
+          "delta": 120,
+          "prev_elo": 14347,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 64,
+          "delta": 115,
           "prev_elo": 10794,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 28,
+          "delta": 69,
           "prev_elo": 6673,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         }
       ],
       "losers": [],
@@ -3056,7 +3159,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -3069,7 +3172,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
@@ -3082,7 +3185,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -3095,7 +3198,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -3108,7 +3211,7 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
@@ -3121,7 +3224,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
@@ -3134,7 +3237,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -3147,7 +3250,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -3160,7 +3263,7 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         },
         {
@@ -3173,7 +3276,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -3181,15 +3284,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 28,
+          "delta": 69,
           "prev_elo": 6673,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -3201,7 +3304,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -3214,7 +3317,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -3227,7 +3330,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -3240,21 +3343,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 71,
-          "prev_elo": 14327,
-          "elo": 14398,
+          "delta": 120,
+          "prev_elo": 14347,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -3266,7 +3369,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -3279,21 +3382,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 157,
-          "prev_elo": 8582,
-          "elo": 8739,
+          "delta": 244,
+          "prev_elo": 8588,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -3305,21 +3408,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -3331,7 +3434,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -3344,34 +3447,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 75,
-          "prev_elo": 9663,
-          "elo": 9738,
+          "delta": 137,
+          "prev_elo": 9716,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 64,
+          "delta": 115,
           "prev_elo": 10794,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -3383,154 +3486,128 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
+      "total_elo": 152680,
       "snapshots_count": 3,
-      "baseline_at": "2026-12-30T07:37:09+02:00"
+      "baseline_at": "2026-12-30T08:02:29+02:00"
     },
     "3h": {
       "period": "3h",
-      "from_date": "2026-12-30 05:53",
-      "to_date": "2026-12-30 08:53",
-      "total_gain": 1328,
+      "from_date": "2026-12-30 06:18",
+      "to_date": "2026-12-30 09:18",
+      "total_gain": 1192,
       "gainers": [
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 349,
-          "prev_elo": 10509,
-          "elo": 10858,
+          "delta": 330,
+          "prev_elo": 10579,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
-        },
-        {
-          "character": "CLARO",
-          "status": "up",
-          "delta": 215,
-          "prev_elo": 14183,
-          "elo": 14398,
-          "level": 110,
-          "item_points": 1273,
-          "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
           "last_gain_delta": 51
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 157,
+          "delta": 250,
           "prev_elo": 8582,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 157,
-          "prev_elo": 9581,
-          "elo": 9738,
+          "delta": 239,
+          "prev_elo": 9614,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
-          "character": "Born",
+          "character": "CLARO",
           "status": "up",
-          "delta": 154,
-          "prev_elo": 6425,
-          "elo": 6579,
+          "delta": 217,
+          "prev_elo": 14250,
+          "elo": 14467,
           "level": 110,
-          "item_points": 1266,
-          "grant_name": "11",
-          "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
-          "last_gain_delta": 154
-        },
-        {
-          "character": "Lucifer",
-          "status": "up",
-          "delta": 91,
-          "prev_elo": 14475,
-          "elo": 14566,
-          "level": 110,
-          "item_points": 1284,
-          "grant_name": "",
-          "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
-          "last_gain_delta": 91
+          "item_points": 1273,
+          "grant_name": "AboTreka",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 69
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 86,
-          "prev_elo": 6615,
-          "elo": 6701,
+          "delta": 69,
+          "prev_elo": 6673,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
+        },
+        {
+          "character": "LeBlanc",
+          "status": "up",
+          "delta": 61,
+          "prev_elo": 8015,
+          "elo": 8076,
+          "level": 109,
+          "item_points": 1266,
+          "grant_name": "",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
           "status": "up",
-          "delta": 76,
-          "prev_elo": 8328,
+          "delta": 26,
+          "prev_elo": 8378,
           "elo": 8404,
           "level": 110,
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
-        },
-        {
-          "character": "LeBlanc",
-          "status": "up",
-          "delta": 26,
-          "prev_elo": 8015,
-          "elo": 8041,
-          "level": 109,
-          "item_points": 1266,
-          "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
-        },
-        {
-          "character": "Freya",
-          "status": "up",
-          "delta": 17,
-          "prev_elo": 9077,
-          "elo": 9094,
-          "level": 110,
-          "item_points": 1277,
-          "grant_name": "ISIS",
-          "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
-          "last_gain_delta": 17
         }
       ],
       "losers": [],
       "sleepers": [
+        {
+          "character": "Lucifer",
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 14566,
+          "elo": 14566,
+          "level": 110,
+          "item_points": 1284,
+          "grant_name": "",
+          "last_gain_at": "2026-12-30T05:55:59+02:00",
+          "last_gain_hours_ago": 3.4,
+          "last_gain_delta": 91
+        },
         {
           "character": "BUM",
           "status": "same",
@@ -3541,7 +3618,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
@@ -3554,7 +3631,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -3567,8 +3644,21 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
+        },
+        {
+          "character": "Freya",
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 9094,
+          "elo": 9094,
+          "level": 110,
+          "item_points": 1277,
+          "grant_name": "ISIS",
+          "last_gain_at": "2026-12-30T05:55:59+02:00",
+          "last_gain_hours_ago": 3.4,
+          "last_gain_delta": 17
         },
         {
           "character": "MADA",
@@ -3580,8 +3670,21 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
+        },
+        {
+          "character": "Born",
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 6579,
+          "elo": 6579,
+          "level": 110,
+          "item_points": 1266,
+          "grant_name": "11",
+          "last_gain_at": "2026-12-30T05:55:59+02:00",
+          "last_gain_hours_ago": 3.4,
+          "last_gain_delta": 154
         },
         {
           "character": "SunEyeS",
@@ -3593,7 +3696,7 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         },
         {
@@ -3606,7 +3709,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -3614,15 +3717,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 86,
-          "prev_elo": 6615,
-          "elo": 6701,
+          "delta": 69,
+          "prev_elo": 6673,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -3634,7 +3737,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -3647,20 +3750,20 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Born",
-          "status": "up",
-          "delta": 154,
-          "prev_elo": 6425,
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 6579,
           "elo": 6579,
           "level": 110,
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -3673,21 +3776,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 215,
-          "prev_elo": 14183,
-          "elo": 14398,
+          "delta": 217,
+          "prev_elo": 14250,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -3699,72 +3802,72 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
           "character": "Freya",
-          "status": "up",
-          "delta": 17,
-          "prev_elo": 9077,
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 9094,
           "elo": 9094,
           "level": 110,
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 157,
+          "delta": 250,
           "prev_elo": 8582,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
           "status": "up",
-          "delta": 76,
-          "prev_elo": 8328,
+          "delta": 26,
+          "prev_elo": 8378,
           "elo": 8404,
           "level": 110,
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
-          "status": "up",
-          "delta": 91,
-          "prev_elo": 14475,
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 14566,
           "elo": 14566,
           "level": 110,
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -3777,34 +3880,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 157,
-          "prev_elo": 9581,
-          "elo": 9738,
+          "delta": 239,
+          "prev_elo": 9614,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 349,
-          "prev_elo": 10509,
-          "elo": 10858,
+          "delta": 330,
+          "prev_elo": 10579,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -3816,46 +3919,46 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
+      "total_elo": 152680,
       "snapshots_count": 8,
-      "baseline_at": "2026-12-30T05:30:41+02:00"
+      "baseline_at": "2026-12-30T05:55:59+02:00"
     },
     "6h": {
       "period": "6h",
-      "from_date": "2026-12-30 02:53",
-      "to_date": "2026-12-30 08:53",
-      "total_gain": 3585,
+      "from_date": "2026-12-30 03:18",
+      "to_date": "2026-12-30 09:18",
+      "total_gain": 3782,
       "gainers": [
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 736,
+          "delta": 787,
           "prev_elo": 10122,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 604,
+          "delta": 673,
           "prev_elo": 13794,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Born",
@@ -3867,21 +3970,34 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
           "character": "JungleRules",
           "status": "up",
-          "delta": 394,
-          "prev_elo": 8010,
+          "delta": 387,
+          "prev_elo": 8017,
           "elo": 8404,
           "level": 110,
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 371,
+          "prev_elo": 9482,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "Lucifer",
@@ -3893,7 +4009,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -3906,86 +4022,47 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "Reaper",
-          "status": "up",
-          "delta": 256,
-          "prev_elo": 9482,
-          "elo": 9738,
-          "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 157,
+          "delta": 250,
           "prev_elo": 8582,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 122,
+          "delta": 163,
           "prev_elo": 6579,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
-        },
-        {
-          "character": "Bardolph",
-          "status": "up",
-          "delta": 100,
-          "prev_elo": 11145,
-          "elo": 11245,
-          "level": 110,
-          "item_points": 1272,
-          "grant_name": "8",
-          "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
-          "last_gain_delta": 100
-        },
-        {
-          "character": "Bonjour",
-          "status": "up",
-          "delta": 100,
-          "prev_elo": 12062,
-          "elo": 12162,
-          "level": 110,
-          "item_points": 1255,
-          "grant_name": "",
-          "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
-          "last_gain_delta": 100
+          "last_gain_delta": 41
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "DevilMyCry",
@@ -3997,7 +4074,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -4013,8 +4090,34 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
+        },
+        {
+          "character": "Bonjour",
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 12162,
+          "elo": 12162,
+          "level": 110,
+          "item_points": 1255,
+          "grant_name": "",
+          "last_gain_at": "2026-12-30T02:56:29+02:00",
+          "last_gain_hours_ago": 6.4,
+          "last_gain_delta": 100
+        },
+        {
+          "character": "Bardolph",
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 11245,
+          "elo": 11245,
+          "level": 110,
+          "item_points": 1272,
+          "grant_name": "8",
+          "last_gain_at": "2026-12-30T02:56:29+02:00",
+          "last_gain_hours_ago": 6.4,
+          "last_gain_delta": 100
         },
         {
           "character": "MADA",
@@ -4026,7 +4129,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -4039,7 +4142,7 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
@@ -4047,40 +4150,40 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 122,
+          "delta": 163,
           "prev_elo": 6579,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
-          "status": "up",
-          "delta": 100,
-          "prev_elo": 11145,
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 11245,
           "elo": 11245,
           "level": 110,
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Bonjour",
-          "status": "up",
-          "delta": 100,
-          "prev_elo": 12062,
+          "status": "same",
+          "delta": 0,
+          "prev_elo": 12162,
           "elo": 12162,
           "level": 110,
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -4093,7 +4196,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -4106,21 +4209,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 604,
+          "delta": 673,
           "prev_elo": 13794,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -4132,7 +4235,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -4145,47 +4248,47 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 157,
+          "delta": 250,
           "prev_elo": 8582,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
           "status": "up",
-          "delta": 394,
-          "prev_elo": 8010,
+          "delta": 387,
+          "prev_elo": 8017,
           "elo": 8404,
           "level": 110,
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -4197,7 +4300,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -4210,34 +4313,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 256,
+          "delta": 371,
           "prev_elo": 9482,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 736,
+          "delta": 787,
           "prev_elo": 10122,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -4249,46 +4352,46 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
+      "total_elo": 152680,
       "snapshots_count": 16,
-      "baseline_at": "2026-12-30T02:31:12+02:00"
+      "baseline_at": "2026-12-30T02:56:29+02:00"
     },
     "12h": {
       "period": "12h",
-      "from_date": "2026-12-29 20:53",
-      "to_date": "2026-12-30 08:53",
-      "total_gain": 8562,
+      "from_date": "2026-12-29 21:18",
+      "to_date": "2026-12-30 09:18",
+      "total_gain": 8966,
       "gainers": [
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 1418,
+          "delta": 1469,
           "prev_elo": 9440,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 1058,
+          "delta": 1127,
           "prev_elo": 13340,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -4300,7 +4403,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -4313,8 +4416,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 598,
+          "prev_elo": 9255,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "Born",
@@ -4326,7 +4442,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -4339,7 +4455,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -4352,21 +4468,8 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
-        },
-        {
-          "character": "Reaper",
-          "status": "up",
-          "delta": 483,
-          "prev_elo": 9255,
-          "elo": 9738,
-          "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
         },
         {
           "character": "Bonjour",
@@ -4378,8 +4481,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
+        },
+        {
+          "character": "iAsR0CK",
+          "status": "up",
+          "delta": 442,
+          "prev_elo": 8390,
+          "elo": 8832,
+          "level": 110,
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -4391,21 +4507,8 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 349,
-          "prev_elo": 8390,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "Freya",
@@ -4417,7 +4520,7 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
@@ -4430,8 +4533,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
+        },
+        {
+          "character": "6IX9INE",
+          "status": "up",
+          "delta": 247,
+          "prev_elo": 6495,
+          "elo": 6742,
+          "level": 110,
+          "item_points": 1280,
+          "grant_name": "BABA",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -4443,34 +4559,21 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
-        },
-        {
-          "character": "6IX9INE",
-          "status": "up",
-          "delta": 206,
-          "prev_elo": 6495,
-          "elo": 6701,
-          "level": 110,
-          "item_points": 1280,
-          "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         }
       ],
       "losers": [],
@@ -4479,15 +4582,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 206,
+          "delta": 247,
           "prev_elo": 6495,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -4499,7 +4602,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -4512,7 +4615,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -4525,7 +4628,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -4538,21 +4641,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 1058,
+          "delta": 1127,
           "prev_elo": 13340,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -4564,7 +4667,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -4577,21 +4680,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 349,
+          "delta": 442,
           "prev_elo": 8390,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -4603,21 +4706,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -4629,7 +4732,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -4642,34 +4745,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 483,
+          "delta": 598,
           "prev_elo": 9255,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 1418,
+          "delta": 1469,
           "prev_elo": 9440,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -4681,46 +4784,46 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
+      "total_elo": 152680,
       "snapshots_count": 30,
-      "baseline_at": "2026-12-29T20:37:19+02:00"
+      "baseline_at": "2026-12-29T21:02:36+02:00"
     },
     "18h": {
       "period": "18h",
-      "from_date": "2026-12-29 14:53",
-      "to_date": "2026-12-30 08:53",
-      "total_gain": 11732,
+      "from_date": "2026-12-29 15:18",
+      "to_date": "2026-12-30 09:18",
+      "total_gain": 12136,
       "gainers": [
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 1647,
+          "delta": 1698,
           "prev_elo": 9211,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 1396,
+          "delta": 1465,
           "prev_elo": 13002,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -4732,7 +4835,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -4745,7 +4848,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
@@ -4758,7 +4861,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -4771,7 +4874,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -4784,21 +4887,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 634,
+          "delta": 749,
           "prev_elo": 9104,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "SunEyeS",
@@ -4810,7 +4913,7 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         },
         {
@@ -4823,7 +4926,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -4836,21 +4939,34 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 349,
+          "delta": 442,
           "prev_elo": 8390,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
+        },
+        {
+          "character": "6IX9INE",
+          "status": "up",
+          "delta": 348,
+          "prev_elo": 6394,
+          "elo": 6742,
+          "level": 110,
+          "item_points": 1280,
+          "grant_name": "BABA",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 41
         },
         {
           "character": "Freya",
@@ -4862,21 +4978,8 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "6IX9INE",
-          "status": "up",
-          "delta": 307,
-          "prev_elo": 6394,
-          "elo": 6701,
-          "level": 110,
-          "item_points": 1280,
-          "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
         },
         {
           "character": "Bardolph",
@@ -4888,21 +4991,21 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 212,
+          "delta": 247,
           "prev_elo": 7829,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         }
       ],
       "losers": [],
@@ -4911,15 +5014,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 307,
+          "delta": 348,
           "prev_elo": 6394,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -4931,7 +5034,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -4944,7 +5047,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -4957,7 +5060,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -4970,21 +5073,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 1396,
+          "delta": 1465,
           "prev_elo": 13002,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -4996,7 +5099,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -5009,21 +5112,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 349,
+          "delta": 442,
           "prev_elo": 8390,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -5035,21 +5138,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 212,
+          "delta": 247,
           "prev_elo": 7829,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -5061,7 +5164,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -5074,34 +5177,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 634,
+          "delta": 749,
           "prev_elo": 9104,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 1647,
+          "delta": 1698,
           "prev_elo": 9211,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -5113,46 +5216,46 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
+      "total_elo": 152680,
       "snapshots_count": 45,
-      "baseline_at": "2026-12-29T14:34:06+02:00"
+      "baseline_at": "2026-12-29T14:59:23+02:00"
     },
     "1d": {
       "period": "1d",
       "from_date": "2026-12-30",
       "to_date": "2026-12-30",
-      "total_gain": 5921,
+      "total_gain": 6325,
       "gainers": [
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 898,
+          "delta": 949,
           "prev_elo": 9960,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 835,
+          "delta": 904,
           "prev_elo": 13563,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -5164,8 +5267,34 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 505,
+          "prev_elo": 9348,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
+        },
+        {
+          "character": "iAsR0CK",
+          "status": "up",
+          "delta": 442,
+          "prev_elo": 8390,
+          "elo": 8832,
+          "level": 110,
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 93
         },
         {
           "character": "Born",
@@ -5177,7 +5306,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -5190,34 +5319,8 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
-        },
-        {
-          "character": "Reaper",
-          "status": "up",
-          "delta": 390,
-          "prev_elo": 9348,
-          "elo": 9738,
-          "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 349,
-          "prev_elo": 8390,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "Freya",
@@ -5229,7 +5332,7 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
@@ -5242,7 +5345,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
@@ -5255,7 +5358,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5268,7 +5371,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -5281,7 +5384,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5294,7 +5397,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -5307,34 +5410,34 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 152,
+          "delta": 193,
           "prev_elo": 6549,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         }
       ],
       "losers": [],
@@ -5343,15 +5446,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 152,
+          "delta": 193,
           "prev_elo": 6549,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -5363,7 +5466,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5376,7 +5479,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5389,7 +5492,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -5402,21 +5505,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 835,
+          "delta": 904,
           "prev_elo": 13563,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -5428,7 +5531,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -5441,21 +5544,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 349,
+          "delta": 442,
           "prev_elo": 8390,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -5467,21 +5570,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 26,
+          "delta": 61,
           "prev_elo": 8015,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -5493,7 +5596,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -5506,34 +5609,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 390,
+          "delta": 505,
           "prev_elo": 9348,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 898,
+          "delta": 949,
           "prev_elo": 9960,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -5545,46 +5648,46 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 22,
+      "total_elo": 152680,
+      "snapshots_count": 23,
       "baseline_at": "2026-12-29T23:59:17+02:00"
     },
     "2d": {
       "period": "2d",
       "from_date": "2026-12-29",
       "to_date": "2026-12-30",
-      "total_gain": 19277,
+      "total_gain": 19681,
       "gainers": [
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 2573,
+          "delta": 2624,
           "prev_elo": 8285,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 2197,
+          "delta": 2266,
           "prev_elo": 12201,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -5596,7 +5699,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -5609,8 +5712,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 1252,
+          "prev_elo": 8601,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "Born",
@@ -5622,7 +5738,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -5635,21 +5751,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         },
         {
-          "character": "Reaper",
+          "character": "iAsR0CK",
           "status": "up",
-          "delta": 1137,
-          "prev_elo": 8601,
-          "elo": 9738,
+          "delta": 1150,
+          "prev_elo": 7682,
+          "elo": 8832,
           "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 93
         },
         {
           "character": "MADA",
@@ -5661,21 +5777,8 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 1057,
-          "prev_elo": 7682,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "BUM",
@@ -5687,7 +5790,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
@@ -5700,7 +5803,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
@@ -5713,7 +5816,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5726,8 +5829,21 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
+        },
+        {
+          "character": "6IX9INE",
+          "status": "up",
+          "delta": 781,
+          "prev_elo": 5961,
+          "elo": 6742,
+          "level": 110,
+          "item_points": 1280,
+          "grant_name": "BABA",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 41
         },
         {
           "character": "Freya",
@@ -5739,34 +5855,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "6IX9INE",
-          "status": "up",
-          "delta": 740,
-          "prev_elo": 5961,
-          "elo": 6701,
-          "level": 110,
-          "item_points": 1280,
-          "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 355,
+          "delta": 390,
           "prev_elo": 7686,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         }
       ],
       "losers": [],
@@ -5775,15 +5878,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 740,
+          "delta": 781,
           "prev_elo": 5961,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -5795,7 +5898,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5808,7 +5911,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -5821,7 +5924,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -5834,21 +5937,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 2197,
+          "delta": 2266,
           "prev_elo": 12201,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -5860,7 +5963,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -5873,21 +5976,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 1057,
+          "delta": 1150,
           "prev_elo": 7682,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -5899,21 +6002,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 355,
+          "delta": 390,
           "prev_elo": 7686,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -5925,7 +6028,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -5938,34 +6041,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 1137,
+          "delta": 1252,
           "prev_elo": 8601,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 2573,
+          "delta": 2624,
           "prev_elo": 8285,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -5977,33 +6080,33 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 81,
+      "total_elo": 152680,
+      "snapshots_count": 82,
       "baseline_at": "2026-12-28T23:35:10+02:00"
     },
     "3d": {
       "period": "3d",
       "from_date": "2026-12-28",
       "to_date": "2026-12-30",
-      "total_gain": 34844,
+      "total_gain": 35248,
       "gainers": [
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 3814,
+          "delta": 3883,
           "prev_elo": 10584,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -6015,21 +6118,21 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 3039,
+          "delta": 3090,
           "prev_elo": 7819,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "Bonjour",
@@ -6041,21 +6144,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 2357,
+          "delta": 2450,
           "prev_elo": 6382,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "Born",
@@ -6067,8 +6170,21 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 2216,
+          "prev_elo": 7637,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "MADA",
@@ -6080,7 +6196,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -6093,21 +6209,8 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
-        },
-        {
-          "character": "Reaper",
-          "status": "up",
-          "delta": 2101,
-          "prev_elo": 7637,
-          "elo": 9738,
-          "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
         },
         {
           "character": "Bardolph",
@@ -6119,7 +6222,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6132,7 +6235,7 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
@@ -6145,22 +6248,22 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 1510,
+          "delta": 1551,
           "prev_elo": 5191,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
           "is_new_member": true,
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "DevilMyCry",
@@ -6172,8 +6275,21 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
+        },
+        {
+          "character": "LeBlanc",
+          "status": "up",
+          "delta": 1258,
+          "prev_elo": 6818,
+          "elo": 8076,
+          "level": 109,
+          "item_points": 1266,
+          "grant_name": "",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
@@ -6186,20 +6302,7 @@
           "grant_name": "",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
-          "last_gain_delta": 26
-        },
-        {
-          "character": "LeBlanc",
-          "status": "up",
-          "delta": 1223,
-          "prev_elo": 6818,
-          "elo": 8041,
-          "level": 109,
-          "item_points": 1266,
-          "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         }
       ],
@@ -6209,16 +6312,16 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 1510,
+          "delta": 1551,
           "prev_elo": 5191,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
           "is_new_member": true,
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -6230,7 +6333,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6243,7 +6346,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6256,7 +6359,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -6269,21 +6372,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 3814,
+          "delta": 3883,
           "prev_elo": 10584,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -6295,7 +6398,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -6308,21 +6411,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 2357,
+          "delta": 2450,
           "prev_elo": 6382,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -6335,21 +6438,21 @@
           "grant_name": "",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 1223,
+          "delta": 1258,
           "prev_elo": 6818,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -6361,7 +6464,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -6374,34 +6477,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 2101,
+          "delta": 2216,
           "prev_elo": 7637,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 3039,
+          "delta": 3090,
           "prev_elo": 7819,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -6413,33 +6516,33 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 140,
+      "total_elo": 152680,
+      "snapshots_count": 141,
       "baseline_at": "2026-12-27T23:41:24+02:00"
     },
     "4d": {
       "period": "4d",
       "from_date": "2026-12-27",
       "to_date": "2026-12-30",
-      "total_gain": 47675,
+      "total_gain": 48079,
       "gainers": [
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 5043,
+          "delta": 5112,
           "prev_elo": 9355,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -6451,7 +6554,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -6464,21 +6567,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 3773,
+          "delta": 3824,
           "prev_elo": 7085,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "Bardolph",
@@ -6490,7 +6593,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6503,7 +6606,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -6516,21 +6619,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 2810,
+          "delta": 2925,
           "prev_elo": 6928,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "MADA",
@@ -6542,21 +6645,21 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 2598,
+          "delta": 2691,
           "prev_elo": 6141,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "Freya",
@@ -6568,7 +6671,7 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
@@ -6581,7 +6684,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
@@ -6594,34 +6697,34 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2031,
+          "delta": 2072,
           "prev_elo": 4670,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2028,
+          "delta": 2063,
           "prev_elo": 6013,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
@@ -6633,7 +6736,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         }
       ],
@@ -6643,15 +6746,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2031,
+          "delta": 2072,
           "prev_elo": 4670,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -6663,7 +6766,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6676,7 +6779,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6689,7 +6792,7 @@
           "item_points": 1266,
           "grant_name": "11",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -6702,21 +6805,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 5043,
+          "delta": 5112,
           "prev_elo": 9355,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -6728,7 +6831,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -6741,21 +6844,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 2598,
+          "delta": 2691,
           "prev_elo": 6141,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -6767,21 +6870,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2028,
+          "delta": 2063,
           "prev_elo": 6013,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -6793,7 +6896,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -6806,34 +6909,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 2810,
+          "delta": 2925,
           "prev_elo": 6928,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 3773,
+          "delta": 3824,
           "prev_elo": 7085,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -6845,33 +6948,33 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 200,
+      "total_elo": 152680,
+      "snapshots_count": 201,
       "baseline_at": "2026-12-26T23:50:42+02:00"
     },
     "5d": {
       "period": "5d",
       "from_date": "2026-12-26",
       "to_date": "2026-12-30",
-      "total_gain": 61175,
+      "total_gain": 61579,
       "gainers": [
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -6883,7 +6986,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -6896,21 +6999,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "Bardolph",
@@ -6922,7 +7025,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -6936,7 +7039,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -6949,8 +7052,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 3793,
+          "prev_elo": 6060,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "BUM",
@@ -6962,21 +7078,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
-          "character": "Reaper",
+          "character": "iAsR0CK",
           "status": "up",
-          "delta": 3678,
-          "prev_elo": 6060,
-          "elo": 9738,
+          "delta": 3311,
+          "prev_elo": 5521,
+          "elo": 8832,
           "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 93
         },
         {
           "character": "MADA",
@@ -6988,7 +7104,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -7001,34 +7117,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 3218,
-          "prev_elo": 5521,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
@@ -7040,21 +7143,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "DevilMyCry",
@@ -7066,7 +7169,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -7076,15 +7179,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -7096,7 +7199,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -7109,7 +7212,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -7123,7 +7226,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -7136,21 +7239,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -7162,7 +7265,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -7175,21 +7278,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 3218,
+          "delta": 3311,
           "prev_elo": 5521,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -7201,7 +7304,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
@@ -7220,15 +7323,15 @@
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -7240,7 +7343,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -7253,34 +7356,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 3678,
+          "delta": 3793,
           "prev_elo": 6060,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -7292,33 +7395,33 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 275,
+      "total_elo": 152680,
+      "snapshots_count": 276,
       "baseline_at": "2026-12-26T00:35:27+02:00"
     },
     "6d": {
       "period": "6d",
       "from_date": "2026-12-25",
       "to_date": "2026-12-30",
-      "total_gain": 61175,
+      "total_gain": 61579,
       "gainers": [
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -7330,7 +7433,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -7343,21 +7446,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "Bardolph",
@@ -7369,7 +7472,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -7383,7 +7486,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -7396,8 +7499,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 3793,
+          "prev_elo": 6060,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "BUM",
@@ -7409,21 +7525,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
-          "character": "Reaper",
+          "character": "iAsR0CK",
           "status": "up",
-          "delta": 3678,
-          "prev_elo": 6060,
-          "elo": 9738,
+          "delta": 3311,
+          "prev_elo": 5521,
+          "elo": 8832,
           "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 93
         },
         {
           "character": "MADA",
@@ -7435,7 +7551,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -7448,34 +7564,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 3218,
-          "prev_elo": 5521,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
@@ -7487,21 +7590,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "DevilMyCry",
@@ -7513,7 +7616,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -7523,15 +7626,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -7543,7 +7646,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -7556,7 +7659,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -7570,7 +7673,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -7583,21 +7686,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -7609,7 +7712,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -7622,21 +7725,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 3218,
+          "delta": 3311,
           "prev_elo": 5521,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -7648,7 +7751,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
@@ -7667,15 +7770,15 @@
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -7687,7 +7790,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -7700,34 +7803,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 3678,
+          "delta": 3793,
           "prev_elo": 6060,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -7739,33 +7842,33 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 275,
+      "total_elo": 152680,
+      "snapshots_count": 276,
       "baseline_at": "2026-12-26T00:35:27+02:00"
     },
     "7d": {
       "period": "7d",
       "from_date": "2026-12-24",
       "to_date": "2026-12-30",
-      "total_gain": 61175,
+      "total_gain": 61579,
       "gainers": [
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -7777,7 +7880,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -7790,21 +7893,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "Bardolph",
@@ -7816,7 +7919,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -7830,7 +7933,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -7843,8 +7946,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 3793,
+          "prev_elo": 6060,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "BUM",
@@ -7856,21 +7972,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
-          "character": "Reaper",
+          "character": "iAsR0CK",
           "status": "up",
-          "delta": 3678,
-          "prev_elo": 6060,
-          "elo": 9738,
+          "delta": 3311,
+          "prev_elo": 5521,
+          "elo": 8832,
           "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 93
         },
         {
           "character": "MADA",
@@ -7882,7 +7998,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -7895,34 +8011,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 3218,
-          "prev_elo": 5521,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
@@ -7934,21 +8037,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "DevilMyCry",
@@ -7960,7 +8063,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -7970,15 +8073,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -7990,7 +8093,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -8003,7 +8106,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -8017,7 +8120,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -8030,21 +8133,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -8056,7 +8159,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -8069,21 +8172,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 3218,
+          "delta": 3311,
           "prev_elo": 5521,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -8095,7 +8198,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
@@ -8114,15 +8217,15 @@
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -8134,7 +8237,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -8147,34 +8250,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 3678,
+          "delta": 3793,
           "prev_elo": 6060,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -8186,33 +8289,33 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 275,
+      "total_elo": 152680,
+      "snapshots_count": 276,
       "baseline_at": "2026-12-26T00:35:27+02:00"
     },
     "30d": {
       "period": "30d",
       "from_date": "2026-12-01",
       "to_date": "2026-12-30",
-      "total_gain": 61175,
+      "total_gain": 61579,
       "gainers": [
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "Lucifer",
@@ -8224,7 +8327,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -8237,21 +8340,21 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "Bardolph",
@@ -8263,7 +8366,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -8277,7 +8380,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -8290,8 +8393,21 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
+        },
+        {
+          "character": "Reaper",
+          "status": "up",
+          "delta": 3793,
+          "prev_elo": 6060,
+          "elo": 9853,
+          "level": 110,
+          "item_points": 1260,
+          "grant_name": "MOMOTIMO",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
+          "last_gain_hours_ago": 0.0,
+          "last_gain_delta": 115
         },
         {
           "character": "BUM",
@@ -8303,21 +8419,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
-          "character": "Reaper",
+          "character": "iAsR0CK",
           "status": "up",
-          "delta": 3678,
-          "prev_elo": 6060,
-          "elo": 9738,
+          "delta": 3311,
+          "prev_elo": 5521,
+          "elo": 8832,
           "level": 110,
-          "item_points": 1260,
-          "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "item_points": 1254,
+          "grant_name": "OROSPUCOCUGU",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 93
         },
         {
           "character": "MADA",
@@ -8329,7 +8445,7 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
@@ -8342,34 +8458,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
-        },
-        {
-          "character": "iAsR0CK",
-          "status": "up",
-          "delta": 3218,
-          "prev_elo": 5521,
-          "elo": 8739,
-          "level": 110,
-          "item_points": 1254,
-          "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
-          "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
         },
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "JungleRules",
@@ -8381,21 +8484,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "DevilMyCry",
@@ -8407,7 +8510,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         }
       ],
@@ -8417,15 +8520,15 @@
         {
           "character": "6IX9INE",
           "status": "up",
-          "delta": 2650,
+          "delta": 2691,
           "prev_elo": 4051,
-          "elo": 6701,
+          "elo": 6742,
           "level": 110,
           "item_points": 1280,
           "grant_name": "BABA",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 28
+          "last_gain_delta": 41
         },
         {
           "character": "Bardolph",
@@ -8437,7 +8540,7 @@
           "item_points": 1272,
           "grant_name": "8",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -8450,7 +8553,7 @@
           "item_points": 1255,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:56:29+02:00",
-          "last_gain_hours_ago": 5.9,
+          "last_gain_hours_ago": 6.4,
           "last_gain_delta": 100
         },
         {
@@ -8464,7 +8567,7 @@
           "grant_name": "11",
           "is_new_member": true,
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 154
         },
         {
@@ -8477,21 +8580,21 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 36
         },
         {
           "character": "CLARO",
           "status": "up",
-          "delta": 6499,
+          "delta": 6568,
           "prev_elo": 7899,
-          "elo": 14398,
+          "elo": 14467,
           "level": 110,
           "item_points": 1273,
           "grant_name": "AboTreka",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 51
+          "last_gain_delta": 69
         },
         {
           "character": "DevilMyCry",
@@ -8503,7 +8606,7 @@
           "item_points": 1267,
           "grant_name": "300",
           "last_gain_at": "2026-12-30T03:52:26+02:00",
-          "last_gain_hours_ago": 5.0,
+          "last_gain_hours_ago": 5.4,
           "last_gain_delta": 11
         },
         {
@@ -8516,21 +8619,21 @@
           "item_points": 1277,
           "grant_name": "ISIS",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 17
         },
         {
           "character": "iAsR0CK",
           "status": "up",
-          "delta": 3218,
+          "delta": 3311,
           "prev_elo": 5521,
-          "elo": 8739,
+          "elo": 8832,
           "level": 110,
           "item_points": 1254,
           "grant_name": "OROSPUCOCUGU",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 151
+          "last_gain_delta": 93
         },
         {
           "character": "JungleRules",
@@ -8542,7 +8645,7 @@
           "item_points": 1268,
           "grant_name": "",
           "last_gain_at": "2026-12-30T06:46:33+02:00",
-          "last_gain_hours_ago": 2.1,
+          "last_gain_hours_ago": 2.5,
           "last_gain_delta": 26
         },
         {
@@ -8561,15 +8664,15 @@
         {
           "character": "LeBlanc",
           "status": "up",
-          "delta": 2848,
+          "delta": 2883,
           "prev_elo": 5193,
-          "elo": 8041,
+          "elo": 8076,
           "level": 109,
           "item_points": 1266,
           "grant_name": "",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 26
+          "last_gain_delta": 35
         },
         {
           "character": "Lucifer",
@@ -8581,7 +8684,7 @@
           "item_points": 1284,
           "grant_name": "",
           "last_gain_at": "2026-12-30T05:55:59+02:00",
-          "last_gain_hours_ago": 3.0,
+          "last_gain_hours_ago": 3.4,
           "last_gain_delta": 91
         },
         {
@@ -8594,34 +8697,34 @@
           "item_points": 1288,
           "grant_name": "",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 68
         },
         {
           "character": "Reaper",
           "status": "up",
-          "delta": 3678,
+          "delta": 3793,
           "prev_elo": 6060,
-          "elo": 9738,
+          "elo": 9853,
           "level": 110,
           "item_points": 1260,
           "grant_name": "MOMOTIMO",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 22
+          "last_gain_delta": 115
         },
         {
           "character": "Simply1337",
           "status": "up",
-          "delta": 4620,
+          "delta": 4671,
           "prev_elo": 6238,
-          "elo": 10858,
+          "elo": 10909,
           "level": 110,
           "item_points": 1285,
           "grant_name": "qq",
-          "last_gain_at": "2026-12-30T08:53:02+02:00",
+          "last_gain_at": "2026-12-30T09:18:18+02:00",
           "last_gain_hours_ago": 0.0,
-          "last_gain_delta": 64
+          "last_gain_delta": 51
         },
         {
           "character": "SunEyeS",
@@ -8633,13 +8736,13 @@
           "item_points": 1265,
           "grant_name": "111",
           "last_gain_at": "2026-12-30T02:05:53+02:00",
-          "last_gain_hours_ago": 6.8,
+          "last_gain_hours_ago": 7.2,
           "last_gain_delta": 49
         }
       ],
       "member_count": 16,
-      "total_elo": 152276,
-      "snapshots_count": 275,
+      "total_elo": 152680,
+      "snapshots_count": 276,
       "baseline_at": "2026-12-26T00:35:27+02:00"
     }
   },
@@ -8654,16 +8757,16 @@
     "rows": [
       {
         "character": "CLARO",
-        "elo": 14398,
+        "elo": 14467,
         "level": 110,
         "grant_name": "AboTreka",
-        "total_gain": 6499,
+        "total_gain": 6568,
         "days": {
           "2026-12-26": 1456,
           "2026-12-27": 1229,
           "2026-12-28": 1617,
           "2026-12-29": 1362,
-          "2026-12-30": 835
+          "2026-12-30": 904
         }
       },
       {
@@ -8696,16 +8799,16 @@
       },
       {
         "character": "Simply1337",
-        "elo": 10858,
+        "elo": 10909,
         "level": 110,
         "grant_name": "qq",
-        "total_gain": 4620,
+        "total_gain": 4671,
         "days": {
           "2026-12-26": 847,
           "2026-12-27": 734,
           "2026-12-28": 466,
           "2026-12-29": 1675,
-          "2026-12-30": 898
+          "2026-12-30": 949
         }
       },
       {
@@ -8751,6 +8854,20 @@
         }
       },
       {
+        "character": "Reaper",
+        "elo": 9853,
+        "level": 110,
+        "grant_name": "MOMOTIMO",
+        "total_gain": 3793,
+        "days": {
+          "2026-12-26": 868,
+          "2026-12-27": 709,
+          "2026-12-28": 964,
+          "2026-12-29": 747,
+          "2026-12-30": 505
+        }
+      },
+      {
         "character": "BUM",
         "elo": 13459,
         "level": 110,
@@ -8765,17 +8882,17 @@
         }
       },
       {
-        "character": "Reaper",
-        "elo": 9738,
+        "character": "iAsR0CK",
+        "elo": 8832,
         "level": 110,
-        "grant_name": "MOMOTIMO",
-        "total_gain": 3678,
+        "grant_name": "OROSPUCOCUGU",
+        "total_gain": 3311,
         "days": {
-          "2026-12-26": 868,
-          "2026-12-27": 709,
-          "2026-12-28": 964,
-          "2026-12-29": 747,
-          "2026-12-30": 390
+          "2026-12-26": 620,
+          "2026-12-27": 241,
+          "2026-12-28": 1300,
+          "2026-12-29": 708,
+          "2026-12-30": 442
         }
       },
       {
@@ -8807,31 +8924,17 @@
         }
       },
       {
-        "character": "iAsR0CK",
-        "elo": 8739,
-        "level": 110,
-        "grant_name": "OROSPUCOCUGU",
-        "total_gain": 3218,
-        "days": {
-          "2026-12-26": 620,
-          "2026-12-27": 241,
-          "2026-12-28": 1300,
-          "2026-12-29": 708,
-          "2026-12-30": 349
-        }
-      },
-      {
         "character": "LeBlanc",
-        "elo": 8041,
+        "elo": 8076,
         "level": 109,
         "grant_name": "",
-        "total_gain": 2848,
+        "total_gain": 2883,
         "days": {
           "2026-12-26": 820,
           "2026-12-27": 805,
           "2026-12-28": 868,
           "2026-12-29": 329,
-          "2026-12-30": 26
+          "2026-12-30": 61
         }
       },
       {
@@ -8850,16 +8953,16 @@
       },
       {
         "character": "6IX9INE",
-        "elo": 6701,
+        "elo": 6742,
         "level": 110,
         "grant_name": "BABA",
-        "total_gain": 2129,
+        "total_gain": 2170,
         "days": {
           "2026-12-26": 619,
           "2026-12-27": null,
           "2026-12-28": 770,
           "2026-12-29": 588,
-          "2026-12-30": 152
+          "2026-12-30": 193
         }
       },
       {
