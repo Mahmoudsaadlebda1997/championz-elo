@@ -1,25 +1,5 @@
 [
   {
-    "id": 220,
-    "at_local": "2026-12-29T10:19:53+02:00",
-    "local_date": "2026-12-29",
-    "local_hour": "10:00",
-    "total_elo": 139248,
-    "member_count": 16,
-    "delta": 37,
-    "gain": 37,
-    "top_gainer": {
-      "character": "LeBlanc",
-      "status": "up",
-      "delta": 14,
-      "prev_elo": 7718,
-      "elo": 7732,
-      "level": 108,
-      "item_points": 1269,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 221,
     "at_local": "2026-12-29T10:45:12+02:00",
     "local_date": "2026-12-29",
@@ -1168,5 +1148,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 292,
+    "at_local": "2026-12-30T15:40:44+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "15:00",
+    "total_elo": 153864,
+    "member_count": 16,
+    "delta": 118,
+    "gain": 118,
+    "top_gainer": {
+      "character": "Lucifer",
+      "status": "up",
+      "delta": 50,
+      "prev_elo": 14588,
+      "elo": 14638,
+      "level": 110,
+      "item_points": 1284,
+      "grant_name": ""
+    }
   }
 ]
