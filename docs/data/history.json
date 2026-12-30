@@ -1,25 +1,5 @@
 [
   {
-    "id": 211,
-    "at_local": "2026-12-29T06:51:38+02:00",
-    "local_date": "2026-12-29",
-    "local_hour": "06:00",
-    "total_elo": 137950,
-    "member_count": 16,
-    "delta": 226,
-    "gain": 226,
-    "top_gainer": {
-      "character": "MADA",
-      "status": "up",
-      "delta": 39,
-      "prev_elo": 6435,
-      "elo": 6474,
-      "level": 110,
-      "item_points": 1288,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 212,
     "at_local": "2026-12-29T06:57:14+02:00",
     "local_date": "2026-12-29",
@@ -1177,5 +1157,16 @@
       "item_points": 1255,
       "grant_name": ""
     }
+  },
+  {
+    "id": 283,
+    "at_local": "2026-12-30T11:52:37+02:00",
+    "local_date": "2026-12-30",
+    "local_hour": "11:00",
+    "total_elo": 153175,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
