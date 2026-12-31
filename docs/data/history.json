@@ -1,25 +1,5 @@
 [
   {
-    "id": 261,
-    "at_local": "2026-12-30T03:21:45+02:00",
-    "local_date": "2026-12-30",
-    "local_hour": "03:00",
-    "total_elo": 149077,
-    "member_count": 16,
-    "delta": 179,
-    "gain": 179,
-    "top_gainer": {
-      "character": "JungleRules",
-      "status": "up",
-      "delta": 126,
-      "prev_elo": 8017,
-      "elo": 8143,
-      "level": 110,
-      "item_points": 1271,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 262,
     "at_local": "2026-12-30T03:47:04+02:00",
     "local_date": "2026-12-30",
@@ -1167,6 +1147,26 @@
       "level": 110,
       "item_points": 1273,
       "grant_name": "AboTreka"
+    }
+  },
+  {
+    "id": 333,
+    "at_local": "2026-12-31T08:21:11+02:00",
+    "local_date": "2026-12-31",
+    "local_hour": "08:00",
+    "total_elo": 163256,
+    "member_count": 16,
+    "delta": 220,
+    "gain": 220,
+    "top_gainer": {
+      "character": "LeBlanc",
+      "status": "up",
+      "delta": 201,
+      "prev_elo": 8076,
+      "elo": 8277,
+      "level": 109,
+      "item_points": 1270,
+      "grant_name": ""
     }
   }
 ]
