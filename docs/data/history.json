@@ -1,25 +1,5 @@
 [
   {
-    "id": 285,
-    "at_local": "2026-12-30T12:43:07+02:00",
-    "local_date": "2026-12-30",
-    "local_hour": "12:00",
-    "total_elo": 153625,
-    "member_count": 16,
-    "delta": 174,
-    "gain": 174,
-    "top_gainer": {
-      "character": "6IX9INE",
-      "status": "up",
-      "delta": 152,
-      "prev_elo": 6833,
-      "elo": 6985,
-      "level": 110,
-      "item_points": 1280,
-      "grant_name": "BABA"
-    }
-  },
-  {
     "id": 286,
     "at_local": "2026-12-30T13:08:24+02:00",
     "local_date": "2026-12-30",
@@ -1175,6 +1155,26 @@
       "elo": 13934,
       "level": 110,
       "item_points": 1268,
+      "grant_name": ""
+    }
+  },
+  {
+    "id": 357,
+    "at_local": "2026-12-31T18:10:08+02:00",
+    "local_date": "2026-12-31",
+    "local_hour": "18:00",
+    "total_elo": 165633,
+    "member_count": 16,
+    "delta": 211,
+    "gain": 211,
+    "top_gainer": {
+      "character": "Lucifer",
+      "status": "up",
+      "delta": 47,
+      "prev_elo": 15560,
+      "elo": 15607,
+      "level": 110,
+      "item_points": 1287,
       "grant_name": ""
     }
   }
