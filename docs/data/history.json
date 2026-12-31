@@ -1,25 +1,5 @@
 [
   {
-    "id": 298,
-    "at_local": "2026-12-30T18:13:14+02:00",
-    "local_date": "2026-12-30",
-    "local_hour": "18:00",
-    "total_elo": 154716,
-    "member_count": 16,
-    "delta": 586,
-    "gain": 586,
-    "top_gainer": {
-      "character": "Bonjour",
-      "status": "up",
-      "delta": 98,
-      "prev_elo": 12439,
-      "elo": 12537,
-      "level": 110,
-      "item_points": 1268,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 299,
     "at_local": "2026-12-30T18:38:32+02:00",
     "local_date": "2026-12-30",
@@ -1194,6 +1174,26 @@
       "level": 110,
       "item_points": 1272,
       "grant_name": "OROSPUCOCUGU"
+    }
+  },
+  {
+    "id": 370,
+    "at_local": "2026-12-31T23:39:57+02:00",
+    "local_date": "2026-12-31",
+    "local_hour": "23:00",
+    "total_elo": 174065,
+    "member_count": 16,
+    "delta": 715,
+    "gain": 715,
+    "top_gainer": {
+      "character": "LeBlanc",
+      "status": "up",
+      "delta": 200,
+      "prev_elo": 8790,
+      "elo": 8990,
+      "level": 110,
+      "item_points": 1270,
+      "grant_name": ""
     }
   }
 ]
