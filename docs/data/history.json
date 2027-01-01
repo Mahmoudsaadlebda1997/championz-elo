@@ -1,16 +1,5 @@
 [
   {
-    "id": 329,
-    "at_local": "2026-12-31T06:39:46+02:00",
-    "local_date": "2026-12-31",
-    "local_hour": "06:00",
-    "total_elo": 162680,
-    "member_count": 16,
-    "delta": 0,
-    "gain": 0,
-    "top_gainer": null
-  },
-  {
     "id": 330,
     "at_local": "2026-12-31T07:05:17+02:00",
     "local_date": "2026-12-31",
@@ -1167,6 +1156,26 @@
       "level": 110,
       "item_points": 1284,
       "grant_name": "MoreHatters"
+    }
+  },
+  {
+    "id": 401,
+    "at_local": "2027-01-01T11:57:34+02:00",
+    "local_date": "2027-01-01",
+    "local_hour": "11:00",
+    "total_elo": 183268,
+    "member_count": 16,
+    "delta": 122,
+    "gain": 122,
+    "top_gainer": {
+      "character": "Reaper",
+      "status": "up",
+      "delta": 72,
+      "prev_elo": 12008,
+      "elo": 12080,
+      "level": 110,
+      "item_points": 1268,
+      "grant_name": "MOMOTIMO"
     }
   }
 ]
