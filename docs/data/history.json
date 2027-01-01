@@ -1,25 +1,5 @@
 [
   {
-    "id": 328,
-    "at_local": "2026-12-31T06:14:32+02:00",
-    "local_date": "2026-12-31",
-    "local_hour": "06:00",
-    "total_elo": 162680,
-    "member_count": 16,
-    "delta": 555,
-    "gain": 555,
-    "top_gainer": {
-      "character": "Lucifer",
-      "status": "up",
-      "delta": 104,
-      "prev_elo": 15399,
-      "elo": 15503,
-      "level": 110,
-      "item_points": 1287,
-      "grant_name": ""
-    }
-  },
-  {
     "id": 329,
     "at_local": "2026-12-31T06:39:46+02:00",
     "local_date": "2026-12-31",
@@ -1168,5 +1148,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 400,
+    "at_local": "2027-01-01T11:32:23+02:00",
+    "local_date": "2027-01-01",
+    "local_hour": "11:00",
+    "total_elo": 183146,
+    "member_count": 16,
+    "delta": 112,
+    "gain": 112,
+    "top_gainer": {
+      "character": "6IX9INE",
+      "status": "up",
+      "delta": 70,
+      "prev_elo": 7976,
+      "elo": 8046,
+      "level": 110,
+      "item_points": 1284,
+      "grant_name": "MoreHatters"
+    }
   }
 ]
