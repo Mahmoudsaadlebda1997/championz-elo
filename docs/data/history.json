@@ -1,25 +1,5 @@
 [
   {
-    "id": 372,
-    "at_local": "2027-01-01T00:12:05+02:00",
-    "local_date": "2027-01-01",
-    "local_hour": "00:00",
-    "total_elo": 174946,
-    "member_count": 16,
-    "delta": 881,
-    "gain": 881,
-    "top_gainer": {
-      "character": "6IX9INE",
-      "status": "up",
-      "delta": 248,
-      "prev_elo": 7438,
-      "elo": 7686,
-      "level": 110,
-      "item_points": 1284,
-      "grant_name": "BABA"
-    }
-  },
-  {
     "id": 373,
     "at_local": "2027-01-01T00:37:16+02:00",
     "local_date": "2027-01-01",
@@ -1177,5 +1157,16 @@
       "item_points": 1278,
       "grant_name": "AboTreka"
     }
+  },
+  {
+    "id": 444,
+    "at_local": "2027-01-02T05:17:30+02:00",
+    "local_date": "2027-01-02",
+    "local_hour": "05:00",
+    "total_elo": 194986,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
   }
 ]
