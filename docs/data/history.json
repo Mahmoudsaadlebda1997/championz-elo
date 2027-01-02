@@ -1,25 +1,5 @@
 [
   {
-    "id": 402,
-    "at_local": "2027-01-01T12:23:06+02:00",
-    "local_date": "2027-01-01",
-    "local_hour": "12:00",
-    "total_elo": 183401,
-    "member_count": 16,
-    "delta": 133,
-    "gain": 133,
-    "top_gainer": {
-      "character": "Freya",
-      "status": "up",
-      "delta": 100,
-      "prev_elo": 9998,
-      "elo": 10098,
-      "level": 110,
-      "item_points": 1281,
-      "grant_name": "ISIS"
-    }
-  },
-  {
     "id": 403,
     "at_local": "2027-01-01T12:48:23+02:00",
     "local_date": "2027-01-01",
@@ -1159,5 +1139,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 474,
+    "at_local": "2027-01-02T17:40:40+02:00",
+    "local_date": "2027-01-02",
+    "local_hour": "17:00",
+    "total_elo": 198441,
+    "member_count": 16,
+    "delta": 18,
+    "gain": 18,
+    "top_gainer": {
+      "character": "CLARO",
+      "status": "up",
+      "delta": 17,
+      "prev_elo": 19597,
+      "elo": 19614,
+      "level": 110,
+      "item_points": 1279,
+      "grant_name": "AboTreka"
+    }
   }
 ]
