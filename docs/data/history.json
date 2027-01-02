@@ -1,25 +1,5 @@
 [
   {
-    "id": 400,
-    "at_local": "2027-01-01T11:32:23+02:00",
-    "local_date": "2027-01-01",
-    "local_hour": "11:00",
-    "total_elo": 183146,
-    "member_count": 16,
-    "delta": 112,
-    "gain": 112,
-    "top_gainer": {
-      "character": "6IX9INE",
-      "status": "up",
-      "delta": 70,
-      "prev_elo": 7976,
-      "elo": 8046,
-      "level": 110,
-      "item_points": 1284,
-      "grant_name": "MoreHatters"
-    }
-  },
-  {
     "id": 401,
     "at_local": "2027-01-01T11:57:34+02:00",
     "local_date": "2027-01-01",
@@ -1168,5 +1148,25 @@
     "delta": 0,
     "gain": 0,
     "top_gainer": null
+  },
+  {
+    "id": 472,
+    "at_local": "2027-01-02T16:50:09+02:00",
+    "local_date": "2027-01-02",
+    "local_hour": "16:00",
+    "total_elo": 198423,
+    "member_count": 16,
+    "delta": 94,
+    "gain": 94,
+    "top_gainer": {
+      "character": "Bonjour",
+      "status": "up",
+      "delta": 70,
+      "prev_elo": 16909,
+      "elo": 16979,
+      "level": 110,
+      "item_points": 1268,
+      "grant_name": "1NT1K4M"
+    }
   }
 ]
