@@ -1,25 +1,5 @@
 [
   {
-    "id": 392,
-    "at_local": "2027-01-01T08:10:09+02:00",
-    "local_date": "2027-01-01",
-    "local_hour": "08:00",
-    "total_elo": 182321,
-    "member_count": 16,
-    "delta": 191,
-    "gain": 191,
-    "top_gainer": {
-      "character": "Born",
-      "status": "up",
-      "delta": 179,
-      "prev_elo": 8463,
-      "elo": 8642,
-      "level": 110,
-      "item_points": 1266,
-      "grant_name": "11"
-    }
-  },
-  {
     "id": 393,
     "at_local": "2027-01-01T08:35:24+02:00",
     "local_date": "2027-01-01",
@@ -1170,6 +1150,17 @@
   {
     "id": 463,
     "at_local": "2027-01-02T13:02:42+02:00",
+    "local_date": "2027-01-02",
+    "local_hour": "13:00",
+    "total_elo": 197818,
+    "member_count": 16,
+    "delta": 0,
+    "gain": 0,
+    "top_gainer": null
+  },
+  {
+    "id": 464,
+    "at_local": "2027-01-02T13:28:08+02:00",
     "local_date": "2027-01-02",
     "local_hour": "13:00",
     "total_elo": 197818,
